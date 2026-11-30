@@ -1,5 +1,10 @@
 import { lstat, readFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
 import { privateKeyToAccount } from 'viem/accounts';
+import { networkMode } from '@triad/core';
+
+// Where the key files live: .secrets on testnet, .secrets/mainnet on mainnet, so a testnet key never signs on mainnet.
+export const secretsDir = (root: string) => resolve(root, networkMode(process.env.TRIAD_NETWORK) === 'mainnet' ? '.secrets/mainnet' : '.secrets');
 
 // Loads an EVM key from an owner-only JSON file ({ private_key }). Only the address ever leaves this function's caller.
 export async function loadEvmAccount(path: string) {
@@ -10,9 +15,6 @@ export async function loadEvmAccount(path: string) {
   return privateKeyToAccount(key as `0x${string}`);
 }
 
-export const SEPOLIA_RPC = process.env.SEPOLIA_RPC_URL ?? 'https://ethereum-sepolia-rpc.publicnode.com';
-export const SEPOLIA_TEST_USDC = '0xcc194e1a843B658526D0D5C431f670028582Ae17' as const;
-
 // A Solana keypair file as solana-keygen writes it: a JSON array of the 64 secret-key bytes. Owner-only.
 export async function loadSolanaSigner(path: string) {
   const info = await lstat(path);
@@ -22,5 +24,3 @@ export async function loadSolanaSigner(path: string) {
   const { createKeyPairSignerFromBytes } = await import('@solana/kit');
   return createKeyPairSignerFromBytes(new Uint8Array(bytes as number[]));
 }
-
-export const SOLANA_DEVNET_RPC = process.env.SOLANA_RPC_URL ?? 'https://api.devnet.solana.com';

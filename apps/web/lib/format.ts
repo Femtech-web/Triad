@@ -1,9 +1,10 @@
-import type { Effect, OutcomeStatus } from '@triad/core';
+import type { Effect, OutcomeStatus, Purchase } from '@triad/core';
+import { TOKEN } from './network';
 
 export type Verdict = 'CLEAR' | 'HOLD' | 'BLOCK';
 
 export const short = (value: string, head = 10, tail = 6) => (value.length > head + tail + 1 ? `${value.slice(0, head)}…${value.slice(-tail)}` : value);
-export const usdc = (uusdc: string | bigint | number) => `${(Number(uusdc) / 1e6).toFixed(2)} test USDC`;
+export const usdc = (uusdc: string | bigint | number, token = TOKEN) => `${(Number(uusdc) / 1e6).toFixed(2)} ${token}`;
 export const verdictClass = (v: Verdict) => v.toLowerCase();
 
 export const EFFECT_LABEL: Record<Effect, string> = { block: 'blocks', hold_callback: 'needs callback', hold_evidence: 'needs evidence' };
@@ -35,7 +36,18 @@ export const CATEGORY_LABEL: Record<string, string> = {
 export const RELATION_LABEL: Record<string, string> = {
   same: 'trusted domain', subdomain: 'trusted subdomain', lookalike: 'look-alike', brand_in_other_domain: 'brand on another domain', free_mail: 'free mail', unrelated: 'unrelated domain',
 };
-export const SOLANA_TX = (sig: string) => `https://explorer.solana.com/tx/${sig}?cluster=devnet`;
+// How each answer was paid for, and where its records live: a purchase's own network decides, not the deployment's.
+export const PURCHASE_RAIL: Record<Purchase['rail'], { label: string; testnet: boolean }> = {
+  'sepolia-escrow': { label: 'Sepolia escrow', testnet: true }, 'solana-x402': { label: 'Solana devnet x402', testnet: true }, 'base-sepolia-x402': { label: 'Base Sepolia x402', testnet: true },
+  'ethereum-escrow': { label: 'Ethereum escrow', testnet: false }, 'solana-mainnet-x402': { label: 'Solana x402', testnet: false },
+};
+const TELEGRAPH_NODE = { testnet: 'https://devnode.telegraphprotocol.com', mainnet: process.env.NEXT_PUBLIC_TELEGRAPH_NODE || null };
+export const purchaseToken = (p: Purchase) => (PURCHASE_RAIL[p.rail].testnet ? 'test USDC' : 'USDC');
+export const signalUrl = (p: Purchase) => {
+  const node = TELEGRAPH_NODE[PURCHASE_RAIL[p.rail].testnet ? 'testnet' : 'mainnet'];
+  return node && p.signalHash ? `${node}/engine/v1/signal/${p.signalHash}` : null;
+};
+export const settlementUrl = (p: Purchase) => (p.settlementTx ? `https://explorer.solana.com/tx/${p.settlementTx}${PURCHASE_RAIL[p.rail].testnet ? '?cluster=devnet' : ''}` : null);
 
 export const money = (usd: number) => (usd >= 1e9 ? `$${(usd / 1e9).toFixed(2)}bn` : usd >= 1e6 ? `$${(usd / 1e6).toFixed(1)}m` : `$${Math.round(usd).toLocaleString('en-US')}`);
 // A shipment's cargo on paper: quantity in tonnes at the benchmark's dated reference price.

@@ -20,7 +20,7 @@ pub struct Release<'info> {
     /// Anyone may submit a valid authorization; only the signed payee is paid.
     #[account(mut)]
     pub relayer: Signer<'info>,
-    #[account(mut, seeds = [ESCROW_SEED, shipment_id.as_ref()], bump = escrow.bump, has_one = mint, has_one = buyer)]
+    #[account(mut, seeds = [ESCROW_SEED, buyer.key().as_ref(), shipment_id.as_ref()], bump = escrow.bump, has_one = mint, has_one = buyer)]
     pub escrow: Account<'info, Escrow>,
     /// CHECK: receives the vault's rent when it closes; must be the escrow's buyer (has_one above).
     #[account(mut)]
@@ -46,7 +46,7 @@ pub fn handler(ctx: Context<Release>, shipment_id: [u8; 32], evidence_hash: [u8;
     verify_release_signature(&ctx.accounts.instructions.to_account_info(), &escrow.release_officer, &message)?;
 
     let amount = escrow.amount;
-    let seeds: &[&[u8]] = &[ESCROW_SEED, shipment_id.as_ref(), &[escrow.bump]];
+    let seeds: &[&[u8]] = &[ESCROW_SEED, escrow.buyer.as_ref(), shipment_id.as_ref(), &[escrow.bump]];
     let signer = &[seeds];
     transfer_checked(
         CpiContext::new_with_signer(ctx.accounts.token_program.key(), TransferChecked {

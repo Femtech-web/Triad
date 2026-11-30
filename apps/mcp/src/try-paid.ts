@@ -8,10 +8,12 @@ import { createKeyPairSignerFromBytes } from '@solana/kit';
 import { decodePaymentResponseHeader } from '@x402/core/http';
 import { x402Client, x402HTTPClient } from '@x402/core/client';
 import { ExactSvmScheme } from '@x402/svm/exact/client';
+import { networkMode, SELL_NETWORKS } from '@triad/core';
 
 const base = (process.env.TRIAD_URL ?? 'https://triad-five-steel.vercel.app').replace(/\/$/, '');
-const network = 'solana:EtWTRABZaYq6iMfeYKouRu166VU2xqa1';
-const asset = '4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU';
+const solana = SELL_NETWORKS[networkMode(process.env.TRIAD_NETWORK)].find((n) => n.chain === 'solana')!;
+const network = solana.network as `${string}:${string}`;
+const asset = solana.asset;
 const signer = await createKeyPairSignerFromBytes(new Uint8Array(JSON.parse(await readFile(process.env.TRIAD_PAYER_KEYFILE!, 'utf8')) as number[]));
 const client = x402Client.fromConfig({
   schemes: [{ network, client: new ExactSvmScheme(signer, process.env.SOLANA_RPC_URL ? { rpcUrl: process.env.SOLANA_RPC_URL } : {}) }],
@@ -44,7 +46,7 @@ if (!paid.ok || !body.billing?.settled) process.exit(1);
 const record = {
   sale: 'one Triad payment check, sold over x402', endpoint: `${base}/api/v1/check`, network, asset,
   amountUusdc: offer.amount, payer: signer.address, payTo: offer.payTo, transaction: body.billing.transaction,
-  explorer: `https://explorer.solana.com/tx/${body.billing.transaction}?cluster=devnet`, settlement,
+  explorer: solana.explorer.replace('{tx}', body.billing.transaction ?? ''), settlement,
   decision: body.decision, evidence_sha256: body.evidence_sha256, signedBy: body.attestation?.signer ?? null, at: new Date().toISOString(),
 };
 const out = resolve(import.meta.dirname, '../../../docs/results/x402-sales', `${record.at.slice(0, 16).replace(/:/g, '')}Z.json`);

@@ -1,6 +1,7 @@
 import 'server-only';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import type { Rail } from '@triad/core';
 import type { EvidenceFile } from '@triad/evidence';
 
 // The public record, as synced from the repository by scripts/web/sync-data.mjs. Read on the server only.
@@ -32,7 +33,7 @@ export function sales(): StoredSale[] {
   return list('sales').map((file) => ({ file, ...readJson<Omit<StoredSale, 'file'>>(join(DATA, 'sales', file)) }));
 }
 
-export function deployment(network: 'sepolia' | 'solana-devnet'): { address?: string; programId?: string; transaction?: string } | null {
+export function deployment(network: Rail): { address?: string; programId?: string; transaction?: string } | null {
   const path = join(DATA, 'deployments', `${network}.json`);
   return existsSync(path) ? readJson(path) : null;
 }

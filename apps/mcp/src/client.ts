@@ -6,6 +6,8 @@ import { ExactEvmScheme } from '@x402/evm/exact/client';
 import { ExactSvmScheme } from '@x402/svm/exact/client';
 import { recoverMessageAddress } from 'viem';
 import { privateKeyToAccount } from 'viem/accounts';
+import { SELL_NETWORKS } from '@triad/core';
+import type { NetworkMode } from '@triad/core';
 import { attestationMessage, contentProblems, evidenceHashWeb } from '@triad/evidence/canonical';
 import type { Attestation, EvidenceFile } from '@triad/evidence/canonical';
 
@@ -13,10 +15,6 @@ import type { Attestation, EvidenceFile } from '@triad/evidence/canonical';
 // hash so the trusted contact's answer can be recorded against them later in the session.
 
 export const ISSUER = '0xE107c20e529d13b8ac6E1Bad05224664dc912dCf';
-const SOLANA_DEVNET = 'solana:EtWTRABZaYq6iMfeYKouRu166VU2xqa1';
-const DEVNET_USDC = '4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU';
-const MONAD_TESTNET = 'eip155:10143';
-const MONAD_USDC = '0x534b2f3A21130d7a60830c2Df862319e593943A3';
 const MAX_PAYMENT_UUSDC = 100_000n;
 
 export interface Issued { evidence: EvidenceFile; evidence_sha256: string; seal?: string; attestation?: Attestation | null }
@@ -31,21 +29,24 @@ export interface CheckAnswer extends Issued {
   paidChecks: number; billing: Record<string, unknown>;
 }
 
-export interface TriadClientOptions { baseUrl: string; payerKeyFile?: string; rpcUrl?: string }
+export interface TriadClientOptions { baseUrl: string; payerKeyFile?: string; rpcUrl?: string; network?: NetworkMode }
 
-export function createTriadClient({ baseUrl, payerKeyFile, rpcUrl }: TriadClientOptions) {
+export function createTriadClient({ baseUrl, payerKeyFile, rpcUrl, network: mode = 'testnet' }: TriadClientOptions) {
   const decisions = new Map<string, Issued>();
   let payer: Promise<{ client: x402Client; http: x402HTTPClient }> | null = null;
 
-  // The key decides the network: a Solana keypair (a JSON byte array) pays on Solana devnet, an EVM key file
-  // ({ "private_key": "0x..." }) pays on Monad testnet.
+  // The key decides the chain: a Solana keypair (a JSON byte array) pays on Solana, an EVM key file
+  // ({ "private_key": "0x..." }) pays on Monad; the network (devnet and testnet, or mainnet) is the client's.
   const loadPayer = () => {
     if (!payerKeyFile) return null;
     payer ??= (async () => {
       const key = JSON.parse(await readFile(payerKeyFile, 'utf8')) as number[] | { private_key: `0x${string}` };
-      const [network, asset, scheme] = Array.isArray(key)
-        ? [SOLANA_DEVNET, DEVNET_USDC, new ExactSvmScheme(await createKeyPairSignerFromBytes(new Uint8Array(key)), rpcUrl ? { rpcUrl } : {})] as const
-        : [MONAD_TESTNET, MONAD_USDC, new ExactEvmScheme(toClientEvmSigner(privateKeyToAccount(key.private_key)))] as const;
+      const on = SELL_NETWORKS[mode].find((n) => n.chain === (Array.isArray(key) ? 'solana' : 'evm'))!;
+      const network = on.network as `${string}:${string}`;
+      const asset = on.asset;
+      const scheme = Array.isArray(key)
+        ? new ExactSvmScheme(await createKeyPairSignerFromBytes(new Uint8Array(key)), rpcUrl ? { rpcUrl } : {})
+        : new ExactEvmScheme(toClientEvmSigner(privateKeyToAccount(key.private_key)));
       const client = x402Client.fromConfig({
         schemes: [{ network, client: scheme }],
         spendControls: { allowedAssets: [{ network, asset, maxAmountPerPayment: MAX_PAYMENT_UUSDC.toString() }] },
@@ -72,7 +73,7 @@ export function createTriadClient({ baseUrl, payerKeyFile, rpcUrl }: TriadClient
     let reply = await post<T & { error?: string }>(path, input, payUpFront ? { 'payment-signature': 'terms' } : {});
     if (reply.status === 402) {
       const pay = loadPayer();
-      if (!pay) throw new Error(`The free allowance is used and no payer is configured: ${(reply.data as { error?: string }).error ?? 'payment required'}. Set TRIAD_PAYER_KEYFILE to a Solana devnet keypair or an EVM key file holding test USDC on Monad testnet.`);
+      if (!pay) throw new Error(`The free allowance is used and no payer is configured: ${(reply.data as { error?: string }).error ?? 'payment required'}. Set TRIAD_PAYER_KEYFILE to a Solana keypair or an EVM key file holding USDC on ${SELL_NETWORKS[mode].map((n) => n.name).join(' or ')}.`);
       const { client, http } = await pay;
       const required = JSON.parse(Buffer.from(reply.response.headers.get('payment-required') ?? '', 'base64').toString('utf8')) as Parameters<typeof client.createPaymentPayload>[0];
       const payload = await client.createPaymentPayload(required);

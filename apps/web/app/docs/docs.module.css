@@ -81,6 +81,7 @@
   .decisions { grid-template-columns: 1fr; }
   .pager { grid-template-columns: 1fr; }
   .table { display: block; overflow-x: auto; }
+  .table tbody th { white-space: normal; min-width: 96px; }
   .prose code { white-space: normal; }
   .prose .code code { white-space: pre; }
 }

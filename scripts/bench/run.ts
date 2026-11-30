@@ -10,9 +10,10 @@ import { resolve } from 'node:path';
 import { decide, detectChanges, planChecks } from '@triad/core';
 import type { CallbackResult } from '@triad/core';
 import { buildEvidence, evidenceHash } from '@triad/evidence';
-import { createEscrowClient, createEscrowTelegraphClient, createX402SolanaTelegraphClient, gather, loadDirectory, loadSdnListCached, TELEGRAPH_TESTNET } from '@triad/intel';
+import { createEscrowClient, createEscrowTelegraphClient, createX402SolanaTelegraphClient, escrowPolicy, gather, loadDirectory, loadSdnListCached, TELEGRAPH_TESTNET } from '@triad/intel';
 import type { TelegraphClient } from '@triad/intel';
-import { loadEvmAccount, loadSolanaSigner, SOLANA_DEVNET_RPC } from '../../apps/cli/src/keys.js';
+import { releaseRails } from '@triad/settle';
+import { loadEvmAccount, loadSolanaSigner } from '../../apps/cli/src/keys.js';
 import { askFrontier, baselineVerdict, frontierCaseFile, FRONTIER_QUOTA_EXHAUSTED } from './contestants.js';
 import type { Verdict } from './contestants.js';
 import type { BenchmarkCase } from './freeze.js';
@@ -50,9 +51,9 @@ async function runTriad(cases: BenchmarkCase[], send: boolean) {
   const rail = option('--rail') ?? 'solana';
   const budget = BigInt(maxCalls) * PRICE_UUSDC;
   const telegraph: TelegraphClient = rail === 'solana'
-    ? createX402SolanaTelegraphClient({ signer: await loadSolanaSigner(resolve(ROOT, '.secrets/solana-operator.json')), rpcUrl: SOLANA_DEVNET_RPC, maxTotalUusdc: budget })
+    ? createX402SolanaTelegraphClient({ signer: await loadSolanaSigner(resolve(ROOT, '.secrets/solana-operator.json')), rpcUrl: releaseRails('testnet').solana.rpc, maxTotalUusdc: budget })
     : createEscrowTelegraphClient(createEscrowClient({
-      policy: { node: TELEGRAPH_TESTNET.node, network: TELEGRAPH_TESTNET.sepolia.network, diamond: TELEGRAPH_TESTNET.sepolia.diamond, maxCallUusdc: TELEGRAPH_TESTNET.maxCallUusdc },
+      policy: escrowPolicy(TELEGRAPH_TESTNET),
       signer: await (async () => { const a = await loadEvmAccount(resolve(ROOT, '.secrets/evm-operator.json')); return { address: a.address, signMessage: (message: string) => a.signMessage({ message }) }; })(),
       maxTotalUusdc: budget,
     }));

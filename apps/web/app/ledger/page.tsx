@@ -1,9 +1,10 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { Pager, pageParam } from '@/components/pager';
 import { Verdict } from '@/components/verdict';
 import { usdc } from '@/lib/format';
 import { readLedger } from '@/lib/server/ledger';
-import { operatorAccount } from '@/lib/server/runtime';
+import { operatorAccount, telegraph } from '@/lib/server/runtime';
 import { noteSerial } from '@/lib/gates';
 import s from './ledger.module.css';
 
@@ -13,14 +14,14 @@ export const dynamic = 'force-dynamic';
 const SURFACE = { check: 'Payment check', lab: 'Attack lab' } as const;
 const STEP = { decision: 'decision', callback: 'after the call', retry: 'after a retry' } as const;
 
-function payer(): string | null {
-  try { return operatorAccount().address; } catch { return null; }
+function payerLedger(): string | null {
+  try { return `${telegraph().node}/v1/ledger/account/${operatorAccount().address.toLowerCase()}`; } catch { return null; }
 }
 
-export default async function LedgerPage() {
-  const ledger = await readLedger();
+export default async function LedgerPage({ searchParams }: { searchParams: Promise<{ page?: string | string[] }> }) {
+  const ledger = await readLedger(pageParam((await searchParams).page));
   const { stats } = ledger;
-  const operator = payer();
+  const operatorLedger = payerLedger();
   return (
     <>
       <section className={`wrap ${s.intro}`}>
@@ -37,12 +38,12 @@ export default async function LedgerPage() {
             <div className={`card ${s.stat}`}><span className={s.statLabel}>Decisions made</span><span className={s.statValue}>{stats.decisions.toLocaleString('en-US')}</span><span className={s.statNote}>{stats.last24h} in the last 24 hours{stats.since ? ` · since ${stats.since.slice(0, 10)}` : ''}</span></div>
             <div className={`card ${s.stat}`}><span className={s.statLabel}>Verdicts</span><span className={s.verdicts}>{(['BLOCK', 'HOLD', 'CLEAR'] as const).map((v) => <span key={v}><Verdict verdict={v} /> {stats.byDecision[v] ?? 0}</span>)}</span><span className={s.statNote}>{stats.bySurface.check ?? 0} from payment checks, {stats.bySurface.lab ?? 0} from the attack lab</span></div>
             <div className={`card ${s.stat}`}><span className={s.statLabel}>Calls answered</span><span className={s.statValue}>{stats.callbacks}</span><span className={s.statNote}>a held decision decided again on the trusted contact’s answer</span></div>
-            <div className={`card ${s.stat}`}><span className={s.statLabel}>Intelligence bought</span><span className={s.statValue}>{stats.paidAnswers} <small>answers</small></span><span className={s.statNote}>{usdc(Math.round(stats.spendUsdc * 1e6))} through Telegraph{operator ? <> · <a href={`https://devnode.telegraphprotocol.com/v1/ledger/account/${operator.toLowerCase()}`} target="_blank" rel="noreferrer">payer’s ledger on Telegraph ↗</a></> : null}</span></div>
+            <div className={`card ${s.stat}`}><span className={s.statLabel}>Intelligence bought</span><span className={s.statValue}>{stats.paidAnswers} <small>answers</small></span><span className={s.statNote}>{usdc(Math.round(stats.spendUsdc * 1e6))} through Telegraph{operatorLedger ? <> · <a href={operatorLedger} target="_blank" rel="noreferrer">payer’s ledger on Telegraph ↗</a></> : null}</span></div>
           </section>
 
-          <section className={`wrap ${s.feed}`}>
+          <section id="decisions" className={`wrap ${s.feed}`}>
             <div className={s.feedHead}>
-              <h2 className="h2">Latest</h2>
+              <h2 className="h2">{ledger.page > 1 ? 'Earlier' : 'Latest'}</h2>
               <Link className="btn primary sm" href="/check">Check a payment change</Link>
             </div>
             {ledger.recent.length ? (
@@ -64,6 +65,7 @@ export default async function LedgerPage() {
                 </table>
               </div>
             ) : <p className={`card ${s.notice}`}>No decisions yet. <Link href="/check">Be the first: check a payment change.</Link></p>}
+            <Pager path="/ledger" anchor="decisions" page={ledger.page} pages={ledger.pages} />
           </section>
         </>
       )}

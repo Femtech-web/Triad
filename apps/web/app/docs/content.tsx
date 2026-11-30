@@ -54,7 +54,7 @@ function Welcome() {
         ['Agent API', <><code key="a">POST /api/v1/check</code> · <code key="s">POST /api/v1/screen</code></>],
         ['Use cases', <Link key="u" href="/docs/use-cases">Monad #15 · Tencent #01, #02, #03</Link>],
         ['Policy', <Link key="p" href="/docs/policy"><code>{POLICY_VERSION}</code>, {Object.keys(RULES).length} rules</Link>],
-        ['Escrow on Ethereum Sepolia', ext('https://sepolia.etherscan.io/address/0x313060d737a2ba1f2eb5e62278a61286bff8d7eb', <code>ShipmentEscrow 0x3130…8d7eb</code>)],
+        ['Escrow on Ethereum Sepolia', ext('https://sepolia.etherscan.io/address/0x1e18b3ce3a079f4ef0ccd93870de6d756e76b977', <code>ShipmentEscrow 0x1e18…b977</code>)],
         ['Escrow on Solana devnet', ext('https://explorer.solana.com/address/7hRAkLUZ2EMuFpsc3mtKfKnfxUJvcbgJqhWDShtxz567?cluster=devnet', <code>triad_escrow 7hRAkLUZ…xz567</code>)],
         ['Evidence signer (EIP-191)', <code key="i">0xE107c20e529d13b8ac6E1Bad05224664dc912dCf</code>],
         ['Triad’s Telegraph escrow', ext('https://devnode.telegraphprotocol.com/v1/ledger/account/0xb545a45454754d5c8687231B52704cc689D2739d', <code>0xb545…739d</code>)],
@@ -391,8 +391,8 @@ function Evidence() {
 }
 
 function Settlement() {
-  const evm = releases().find((r) => r.rail === 'sepolia');
-  const svm = releases().find((r) => r.rail === 'solana-devnet');
+  const evm = releases().findLast((r) => r.rail === 'sepolia');
+  const svm = releases().findLast((r) => r.rail === 'solana-devnet');
   return (
     <>
       <h1>Escrows on two chains</h1>
@@ -404,10 +404,10 @@ function Settlement() {
           <tr><th>Holding the payment</th><td><code>triad_escrow</code> (Anchor)</td><td><code>ShipmentEscrow</code> (Foundry, OpenZeppelin 5.6.1)</td></tr>
           <tr><th>Releasing it</th><td>ed25519 authorization, checked through instruction introspection</td><td>EIP-712 authorization, recovered on-chain</td></tr>
           <tr><th>Selling checks to agents</th><td>x402, $0.05 a check</td><td>–</td></tr>
-          <tr><th>First release</th><td>{svm ? ext(svm.explorer, <code>{svm.transaction.slice(0, 10)}…</code>) : '–'}</td><td>{evm ? ext(evm.explorer, <code>{evm.transaction.slice(0, 10)}…</code>) : '–'}</td></tr>
+          <tr><th>Latest release</th><td>{svm ? ext(svm.explorer, <code>{svm.transaction.slice(0, 10)}…</code>) : '–'}</td><td>{evm ? ext(evm.explorer, <code>{evm.transaction.slice(0, 10)}…</code>) : '–'}</td></tr>
         </tbody>
       </table>
-      <p>Both escrows pay exactly what was signed or revert, release a shipment once, and refund the buyer after the deadline. The signed message is pinned by test vectors shared across TypeScript, Solidity and Rust.</p>
+      <p>Both escrows pay exactly what was signed or revert, release a shipment once, and refund the buyer after the deadline. Each escrow belongs to one buyer and shipment, so nobody can block a buyer by funding their shipment id first. The signed message and the escrow address are pinned by test vectors shared across TypeScript, Solidity and Rust.</p>
       <h2 id="solana">Why Solana</h2>
       <p>Triad answers use case 4 of Telegraph’s Solana brief, <i>Verified Global Trade &amp; Autonomous Commerce</i>: a buyer-to-supplier workflow where independent intelligence finds a material problem, correctly holds or escalates the payment, and settles when the conditions are met. On Solana, Triad buys every check over x402, settles the trade from its own escrow, and sells its checks to other agents over x402.</p>
     </>
@@ -468,7 +468,7 @@ function Limits() {
         <li><b>Telegraph answers can be wrong.</b> That is why required checks need two sources and sanctions are anchored on the official list. Triad doesn’t re-verify sources beyond that.</li>
         <li><b>The verifier judges only what Triad can buy.</b> Sanctions claims are judged as listed or not on the lists Triad checks, so a claim about one particular list is judged the same way; registry claims as active or not; amounts, dates and references against the records the agent was given. Anything else is reported as resting on the agent alone, never passed.</li>
         <li><b>It can’t hear the call.</b> It tells you whom to call and on which number. The evidence file records the answer you entered and who answered.</li>
-        <li><b>Testnets only:</b> Ethereum Sepolia and Solana devnet, test USDC. Attack-lab releases are scaled to 0.01 test USDC.</li>
+        <li><b>Testnets only, for now:</b> Ethereum Sepolia and Solana devnet, test USDC. Attack-lab releases are scaled to 0.01 test USDC. Mainnet is <Link href="/docs/mainnet">one setting away</Link>.</li>
       </ul>
       <h2 id="faq">Questions</h2>
       <dl className={s.faq}>
@@ -520,7 +520,63 @@ benchmark/          triad-v1 frozen cases and results; the independent look-alik
   );
 }
 
+function Mainnet() {
+  return (
+    <>
+      <h1>Going to mainnet</h1>
+      <p className={s.lead}>Triad runs on testnet until Telegraph’s mainnet opens. Moving it takes one setting, <code>TRIAD_NETWORK=mainnet</code>, plus the addresses Telegraph publishes at launch. Until those are set, Triad buys nothing on mainnet.</p>
+      <table className={s.table}>
+        <thead><tr><th /><th>Testnet, live today</th><th>Mainnet</th></tr></thead>
+        <tbody>
+          <tr><th>Buying from Telegraph</th><td>Escrow on Sepolia; x402 on Solana devnet</td><td>Escrow on Ethereum in Circle USDC; x402 on Solana</td></tr>
+          <tr><th>Releasing trade payments</th><td><code>ShipmentEscrow</code> on Sepolia, <code>triad_escrow</code> on devnet</td><td>The same contracts on Ethereum and Solana</td></tr>
+          <tr><th>Selling checks to agents</th><td>Solana devnet and Monad testnet</td><td>Solana and Monad, Circle USDC on both</td></tr>
+        </tbody>
+      </table>
+      <p>The app, CLI, MCP server and scripts all read the same setting. Anything other than <code>testnet</code> or <code>mainnet</code> stops them at startup. Every mainnet address was checked on-chain, and so was each facilitator’s list of the networks it settles.</p>
+      <h2 id="fails-closed">What fails closed</h2>
+      <ul>
+        <li><b>Telegraph not configured:</b> no purchase until <code>TELEGRAPH_NODE</code> and <code>TELEGRAPH_DIAMOND</code> are set. A dev node, plain http or a testnet chain id there is refused.</li>
+        <li><b>Testnet offers:</b> each payment offer is matched against the mainnet pins before anything is signed, so a node offering its Sepolia escrow is refused, as is any offer above the per-call cap.</li>
+        <li><b>Testnet keys:</b> the deployed app reads keys only from its environment, and the CLI from <code>.secrets/mainnet/</code>. The testnet keys in <code>.secrets/</code> are never used.</li>
+        <li><b>Selling:</b> nothing is sold until Triad’s receiving wallets are named, and free checks drop to zero. Until then the paid API answers 503 instead of paying a default address.</li>
+        <li><b>Attack-lab releases:</b> off unless <code>TRIAD_PUBLIC_RELEASE=on</code>.</li>
+        <li><b>Spend:</b> the prepaid Telegraph escrow balance is the hard ceiling on what Triad can spend.</li>
+      </ul>
+      <h2 id="settings">Settings</h2>
+      <KV rows={[
+        [<code key="1">TRIAD_NETWORK</code>, <><code>mainnet</code>. The one switch; <code>testnet</code> by default.</>],
+        [<code key="2">TELEGRAPH_NODE</code>, 'Telegraph’s mainnet node, from its launch announcement.'],
+        [<code key="3">TELEGRAPH_DIAMOND</code>, 'The escrow contract Triad prepays into.'],
+        [<code key="4">TELEGRAPH_ESCROW_NETWORK</code>, <>Only if the escrow isn’t on Ethereum; <code>TELEGRAPH_USDC</code> likewise.</>],
+        [<code key="5">TELEGRAPH_MAX_CALL_UUSDC</code>, 'The most one call may cost, in micro-USDC; 50000 by default.'],
+        [<code key="6">TRIAD_EVM_*_KEY</code>, 'Fresh operator, release-officer and issuer keys.'],
+        [<code key="7">TRIAD_X402_PAY_TO</code>, <>Triad’s wallet on Solana; <code>TRIAD_MONAD_PAY_TO</code> on Monad.</>],
+        [<code key="8">TRIAD_PRICE</code>, <>$0.05 a check by default; <code>TRIAD_FREE_PER_DAY</code> is 0 on mainnet.</>],
+        [<code key="9">ETHEREUM_RPC_URL</code>, <>Your own RPCs, with <code>SOLANA_MAINNET_RPC_URL</code> and <code>MONAD_RPC_URL</code>.</>],
+      ]} />
+      <h2 id="preflight">The preflight</h2>
+      <p><code>pnpm network:check</code> checks a network from end to end without spending anything. It reads Telegraph’s payment challenge and runs it through the same checks a purchase uses. It confirms the Diamond takes the pinned USDC and reads the escrow balance. It asks each facilitator what it settles, and reads each USDC contract and both escrows on-chain. Testnet passes 13 of 13 today. Mainnet passes both selling networks and lists eight pending steps, with no failures:</p>
+      <Code>{`TRIAD_NETWORK=mainnet pnpm network:check
+PENDING telegraph  Telegraph mainnet is not configured: set TELEGRAPH_NODE and TELEGRAPH_DIAMOND …
+PASS    selling    Solana: facilitator.payai.network settles it; USDC EPjFWd…Dt1v checked on chain
+PASS    selling    Monad: x402-facilitator.molandak.org settles it; USDC 0x7547…b603 checked on chain
+PENDING release    ShipmentEscrow is not deployed on Ethereum …
+2 pass, 8 pending, 0 fail`}</Code>
+      <h2 id="steps">Going live</h2>
+      <ol>
+        <li>Set Telegraph’s node and Diamond.</li>
+        <li><code>TRIAD_NETWORK=mainnet pnpm keys</code> writes fresh keys to <code>.secrets/mainnet/</code>; give the app the same keys.</li>
+        <li>Deploy the escrows: <code>scripts/deploy/evm.ts</code> prints the cost and deploys only with <code>--send --mainnet</code>; <code>anchor deploy</code> on Solana.</li>
+        <li>Prepay Telegraph with <code>pnpm telegraph:deposit</code>, and name the receiving wallets.</li>
+        <li>Run the preflight until it reports nothing pending and no failures, then build the app with the same setting. Labels, explorer links and the ledger’s Telegraph link all follow it.</li>
+      </ol>
+      <Callout title="Fixed before mainnet">Our own review found that someone watching a <code>fund</code> transaction could fund the same shipment id first and block the buyer’s escrow. They couldn’t take any money. Both escrows now key each escrow by buyer and shipment, with a test on each chain. They were redeployed on testnet on 30 November and released live on both chains.</Callout>
+    </>
+  );
+}
+
 export const CONTENT: Record<string, () => React.JSX.Element> = {
   '': Welcome, 'how-it-works': HowItWorks, check: Check, 'attack-lab': AttackLab, extension: Extension, agents: Agents, mcp: Mcp, 'use-cases': UseCases,
-  gates: Gates, policy: Policy, telegraph: Telegraph, evidence: Evidence, settlement: Settlement, benchmark: Benchmark, ledger: Ledger, limits: Limits, 'self-hosting': SelfHosting,
+  gates: Gates, policy: Policy, telegraph: Telegraph, evidence: Evidence, settlement: Settlement, benchmark: Benchmark, ledger: Ledger, limits: Limits, 'self-hosting': SelfHosting, mainnet: Mainnet,
 };

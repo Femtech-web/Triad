@@ -1,10 +1,20 @@
 import { z } from 'zod';
+import type { NetworkMode } from './network.js';
 
 // The trusted record and the incoming instruction. Everything entering Triad is parsed through these schemas,
 // so the rest of the system works on validated, typed data.
 
-export const RAILS = ['sepolia', 'solana-devnet'] as const;
+// Where an escrow pays out: one chain family on one network. A record made on one network never releases on the other.
+export const RAILS = ['sepolia', 'solana-devnet', 'ethereum', 'solana'] as const;
 export type Rail = typeof RAILS[number];
+export const RAIL_INFO: Record<Rail, { chain: 'evm' | 'solana'; network: NetworkMode; name: string }> = {
+  sepolia: { chain: 'evm', network: 'testnet', name: 'Ethereum Sepolia' },
+  'solana-devnet': { chain: 'solana', network: 'testnet', name: 'Solana devnet' },
+  ethereum: { chain: 'evm', network: 'mainnet', name: 'Ethereum' },
+  solana: { chain: 'solana', network: 'mainnet', name: 'Solana' },
+};
+export const railOf = (chain: 'evm' | 'solana', network: NetworkMode): Rail =>
+  RAILS.find((r) => RAIL_INFO[r].chain === chain && RAIL_INFO[r].network === network)!;
 
 const id = z.string().regex(/^[a-z0-9][a-z0-9-]{1,63}$/, 'lowercase id');
 const email = z.string().email().max(254).transform((v) => v.toLowerCase());
@@ -31,7 +41,7 @@ export const partySchema = z.object({
 }).strict();
 export type Party = z.infer<typeof partySchema>;
 
-// Where money goes. On a testnet rail the account is the on-chain address the escrow pays; `bankRef` keeps the
+// Where money goes. On a rail the account is the on-chain address the escrow pays; `bankRef` keeps the
 // real-world bank details the change names, so a scenario can model both.
 export const payoutSchema = z.object({
   holderName: z.string().min(2).max(200),

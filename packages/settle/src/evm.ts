@@ -1,20 +1,21 @@
 import { hashTypedData, parseAbi } from 'viem';
 import type { Account, Address, Chain, Hex, PublicClient, Transport, WalletClient } from 'viem';
+import type { Rail } from '@triad/core';
 import type { ReleaseAuthorization } from './key.js';
 
-// The Sepolia rail: contracts/evm/src/ShipmentEscrow.sol. Its EIP-712 domain and type must match the contract exactly;
-// the shared vector in test/vectors.test.ts and the Foundry suite pin the same digest.
+// The EVM rail: contracts/evm/src/ShipmentEscrow.sol, on Sepolia or Ethereum. Its EIP-712 domain and type must match the contract exactly;
+// the shared vector in test/vectors.test.ts and the Foundry suite pin the same digest. Escrows are held per buyer and shipment.
 
 export const shipmentEscrowAbi = parseAbi([
   'function fund(bytes32 shipmentId, address token, uint256 amount, address releaseOfficer, uint64 refundAfter)',
-  'function release(bytes32 shipmentId, address payee, bytes32 evidenceHash, uint64 validUntil, bytes signature)',
+  'function release(address buyer, bytes32 shipmentId, address payee, bytes32 evidenceHash, uint64 validUntil, bytes signature)',
   'function refund(bytes32 shipmentId)',
-  'function escrows(bytes32 shipmentId) view returns (address buyer, address token, uint256 amount, address releaseOfficer, uint64 refundAfter, uint8 state)',
+  'function escrows(address buyer, bytes32 shipmentId) view returns (address buyer, address token, uint256 amount, address releaseOfficer, uint64 refundAfter, uint8 state)',
   'function releaseDigest(bytes32 shipmentId, address payee, uint256 amount, bytes32 evidenceHash, uint64 validUntil) view returns (bytes32)',
   'event Funded(bytes32 indexed shipmentId, address indexed buyer, address token, uint256 amount, address releaseOfficer, uint64 refundAfter)',
-  'event Released(bytes32 indexed shipmentId, address indexed payee, uint256 amount, bytes32 evidenceHash)',
+  'event Released(bytes32 indexed shipmentId, address indexed buyer, address indexed payee, uint256 amount, bytes32 evidenceHash)',
   'event Refunded(bytes32 indexed shipmentId, address indexed buyer, uint256 amount)',
-  'error AlreadyFunded()', 'error InvalidEscrow()', 'error NotFunded()', 'error AuthorizationExpired()', 'error NotReleaseOfficer()', 'error NotBuyer()', 'error RefundTooEarly()',
+  'error AlreadyFunded()', 'error InvalidEscrow()', 'error NotFunded()', 'error AuthorizationExpired()', 'error NotReleaseOfficer()', 'error RefundTooEarly()',
 ]);
 export const erc20Abi = parseAbi([
   'function approve(address spender, uint256 amount) returns (bool)',
@@ -42,9 +43,9 @@ export const evmReleaseDigest = (r: EvmRelease): Hex => hashTypedData(releaseTyp
 
 type TypedDataSigner = { address: Address; signTypedData: (data: ReturnType<typeof releaseTypedData>) => Promise<Hex> };
 
-export async function authorizeEvmRelease(officer: TypedDataSigner, r: EvmRelease): Promise<ReleaseAuthorization> {
+export async function authorizeEvmRelease(officer: TypedDataSigner, r: EvmRelease, rail: Rail = 'sepolia'): Promise<ReleaseAuthorization> {
   const signature = await officer.signTypedData(releaseTypedData(r));
-  return { rail: 'sepolia', shipmentKey: r.shipmentKey, payee: r.payee, amount: r.amount.toString(), evidenceHash: r.evidenceHash, validUntil: Number(r.validUntil), signer: officer.address, signature };
+  return { rail, shipmentKey: r.shipmentKey, payee: r.payee, amount: r.amount.toString(), evidenceHash: r.evidenceHash, validUntil: Number(r.validUntil), signer: officer.address, signature };
 }
 
 export function createEvmSettlement({ publicClient, wallet, escrow }: { publicClient: PublicClient; wallet: WalletClient<Transport, Chain, Account>; escrow: Address }) {
@@ -65,8 +66,8 @@ export function createEvmSettlement({ publicClient, wallet, escrow }: { publicCl
     }
   };
   return {
-    async read(shipmentKey: Hex) {
-      const [buyer, token, amount, releaseOfficer, refundAfter, state] = await publicClient.readContract({ address: escrow, abi: shipmentEscrowAbi, functionName: 'escrows', args: [shipmentKey] });
+    async read(buyer: Address, shipmentKey: Hex) {
+      const [, token, amount, releaseOfficer, refundAfter, state] = await publicClient.readContract({ address: escrow, abi: shipmentEscrowAbi, functionName: 'escrows', args: [buyer, shipmentKey] });
       return { buyer, token, amount, releaseOfficer, refundAfter, state: EVM_STATES[state] ?? 'None' };
     },
     async fund(f: { shipmentKey: Hex; token: Address; amount: bigint; releaseOfficer: Address; refundAfter: bigint }) {
@@ -74,9 +75,9 @@ export function createEvmSettlement({ publicClient, wallet, escrow }: { publicCl
       if (await allowance() < f.amount) await confirm(await wallet.writeContract({ address: f.token, abi: erc20Abi, functionName: 'approve', args: [escrow, f.amount] }));
       return afterFreshState(/insufficient allowance/i, () => wallet.writeContract({ address: escrow, abi: shipmentEscrowAbi, functionName: 'fund', args: [f.shipmentKey, f.token, f.amount, f.releaseOfficer, f.refundAfter] }));
     },
-    async release(a: ReleaseAuthorization) {
+    async release(a: ReleaseAuthorization, buyer: Address) {
       return afterFreshState(/NotFunded/, () => wallet.writeContract({ address: escrow, abi: shipmentEscrowAbi, functionName: 'release',
-        args: [a.shipmentKey, a.payee as Address, a.evidenceHash, BigInt(a.validUntil), a.signature as Hex] }));
+        args: [buyer, a.shipmentKey, a.payee as Address, a.evidenceHash, BigInt(a.validUntil), a.signature as Hex] }));
     },
     async refund(shipmentKey: Hex) {
       return confirm(await wallet.writeContract({ address: escrow, abi: shipmentEscrowAbi, functionName: 'refund', args: [shipmentKey] }));

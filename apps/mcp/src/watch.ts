@@ -9,7 +9,7 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { setTimeout as sleep } from 'node:timers/promises';
-import { decide } from '@triad/core';
+import { decide, networkMode } from '@triad/core';
 import { createTriadClient } from './client.js';
 import type { ScreenAnswer } from './client.js';
 import { askHunyuan } from './hunyuan.js';
@@ -68,6 +68,7 @@ const triad = createTriadClient({
   baseUrl: base,
   ...(process.env.TRIAD_PAYER_KEYFILE ? { payerKeyFile: process.env.TRIAD_PAYER_KEYFILE } : {}),
   ...(process.env.SOLANA_RPC_URL ? { rpcUrl: process.env.SOLANA_RPC_URL } : {}),
+  network: networkMode(process.env.TRIAD_NETWORK),
 });
 const outDir = resolve(import.meta.dirname, '../../../docs/results/watch');
 const day = (iso: string) => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });

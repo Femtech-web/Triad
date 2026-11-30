@@ -4,10 +4,15 @@
   "programId": "7hRAkLUZ2EMuFpsc3mtKfKnfxUJvcbgJqhWDShtxz567",
   "programData": "6noae585VLjrHZbhrrTagoqyk2BSBE7EznjKT4TSeX8k",
   "upgradeAuthority": "ATxmzqGTLjHXJo1gCVCgNxUUNyDU1yaLLYHRPCy1BvN4",
-  "transaction": "3UXB82GV1f3cB3gmj53t8iNTR4daxvZhF4xpV8DiG2uBQroaf9ijdJDDvVT36MXEfiw9YwQggqRJUBht4eF4tJcD",
-  "slot": 526082916,
-  "binarySha256": "e88314622fd8b6cec8e13b0ffb2b7a4d8c2eda932b839d454f94f67532b2575b",
+  "transaction": "5YJkxU51kgLA5qKYEr5Y3r8gExX81tE1BaSdEd8LFWRWcwg5B9ackssWcavZo8Abf181RGAg6cPr8f9RX1VfYjZf",
+  "slot": 528104491,
+  "binarySha256": "22016383b2eebd3dec530dec66d304045b88018c02c69bd73e1b36aa81b6e6da",
   "toolchain": "anchor-cli 1.0.2, anchor-lang 1.2.2",
   "explorer": "https://explorer.solana.com/address/7hRAkLUZ2EMuFpsc3mtKfKnfxUJvcbgJqhWDShtxz567?cluster=devnet",
-  "deployedAt": "2026-11-25T08:02:06Z"
+  "upgradedFrom": {
+    "binarySha256": "e88314622fd8b6cec8e13b0ffb2b7a4d8c2eda932b839d454f94f67532b2575b",
+    "record": "deployments/superseded/solana-devnet-2026-11-25.json"
+  },
+  "change": "Escrows are addressed by buyer and shipment, so nobody can take a buyer's shipment id by funding it first.",
+  "deployedAt": "2026-11-30T23:09:00Z"
 }

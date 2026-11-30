@@ -15,6 +15,7 @@
 .dropped { margin-top: 28px; }
 
 .tableHead { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 18px; }
+.table :global(.pager) { margin-top: 16px; }
 .scroll { overflow-x: auto; padding: 4px 0; }
 .table table { width: 100%; border-collapse: collapse; font-size: 14px; }
 .table th { text-align: left; font: 500 12.5px/1 var(--sans); color: var(--text-3); padding: 14px 16px; border-bottom: 1px solid var(--line); white-space: nowrap; }

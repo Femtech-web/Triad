@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { instructionSchema } from '@triad/core';
+import { instructionSchema, RAIL_INFO, railOf } from '@triad/core';
 import type { CheckOutcome, CheckRequest } from '@triad/core';
 import type { Instruction, Party, Shipment } from '@triad/core';
 import type { Attestation, EvidenceFile } from '@triad/evidence/canonical';
@@ -11,13 +11,14 @@ import { Verdict } from '@/components/verdict';
 import type { ConsoleCase } from '@/lib/cases';
 import { CATEGORY_LABEL, checkTitle, paperValue, RELATION_LABEL, short, usdc } from '@/lib/format';
 import { MOVES } from '@/lib/moves';
+import { NETWORK, TESTNET } from '@/lib/network';
 import { preflight } from '@/lib/preflight';
 import { postStream } from '@/lib/stream-client';
 import { noteSerial } from '@/lib/gates';
 import s from './console.module.css';
 
 interface Issued { evidence: EvidenceFile; evidence_sha256: string; seal?: string; attestation?: Attestation | null }
-interface Release { escrow: string; fundTx: string | null; releaseTx: string; explorer: string; payee: string; amount: string; signer: string }
+interface Release { escrow: string; fundTx: string | null; fundExplorer: string | null; releaseTx: string; explorer: string; payee: string; amount: string; signer: string }
 interface Run { mode: 'live' | 'replay'; steps: Issued[]; release: Release | null; draftKey: string; permalink: string | null }
 type Busy = { kind: 'live' | 'replay' | 'callback' | 'release' | 'retry' | 'share'; started: number } | null;
 
@@ -155,9 +156,10 @@ function Editor({ shipment, draft, setDraft, original }: { shipment: Shipment; d
     { key: 'consignee', label: 'Consignee', start: () => ({ id: 'consignee-new', legalName: '', country: '', contacts: [] }) },
     { key: 'vessel', label: 'Vessel', start: () => (shipment.vessel ? { ...shipment.vessel } : { name: '', imo: '' }) },
   ];
-  const evm = shipment.payout.rail === 'sepolia';
+  const evm = RAIL_INFO[shipment.payout.rail].chain === 'evm';
+  const chain = RAIL_INFO[railOf(evm ? 'evm' : 'solana', NETWORK)].name;
   const payout = draft.changes.payout;
-  const addressProblem = payout && (evm ? !/^0x[0-9a-fA-F]{40}$/.test(payout.address) : !/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(payout.address)) ? `Not a ${evm ? 'Sepolia' : 'Solana'} address` : null;
+  const addressProblem = payout && (evm ? !/^0x[0-9a-fA-F]{40}$/.test(payout.address) : !/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(payout.address)) ? `Not ${evm ? 'an EVM' : 'a Solana'} address` : null;
   const party = (key: 'pickupParty' | 'consignee', next: Party) => changes(key, next);
 
   return (
@@ -193,9 +195,9 @@ function Editor({ shipment, draft, setDraft, original }: { shipment: Shipment; d
           <fieldset className={s.change}>
             <legend>New bank account</legend>
             <Field label="Account holder" value={payout.holderName} onChange={(v) => changes('payout', { ...payout, holderName: v })} />
-            <Field label={evm ? 'Sepolia address' : 'Solana address'} value={payout.address} onChange={(v) => changes('payout', { ...payout, address: v.trim() })} mono invalid={addressProblem} />
+            <Field label={`${chain} address`} value={payout.address} onChange={(v) => changes('payout', { ...payout, address: v.trim() })} mono invalid={addressProblem} />
             <Field label="Bank reference" value={payout.bankRef ?? ''} onChange={(v) => changes('payout', v ? { ...payout, bankRef: v } : without(payout, 'bankRef'))} mono />
-            <p className={s.tip}>Put your own {evm ? 'Sepolia' : 'Solana devnet'} address here. Get it past Triad and a live run’s escrow pays it.</p>
+            <p className={s.tip}>Put your own {chain} address here. Get it past Triad and {TESTNET ? 'a live run’s escrow pays it' : 'the decision clears it for release'}.</p>
           </fieldset>
         )}
         {(['pickupParty', 'consignee'] as const).map((key) => {
@@ -325,7 +327,7 @@ export function Console({ cases, live, prices, issuer }: { cases: ConsoleCase[];
     setRun((r) => (r ? { ...r, permalink } : r));
   });
   const release = () => act('release', async () => {
-    const done = await post<Release>('/api/release', { ...latest!, rail: 'sepolia' });
+    const done = await post<Release>('/api/release', { ...latest!, rail: railOf('evm', NETWORK) });
     setRun((r) => (r ? { ...r, release: done } : r));
   });
 
@@ -359,7 +361,7 @@ export function Console({ cases, live, prices, issuer }: { cases: ConsoleCase[];
                 {current.recorded && <button type="button" className="btn secondary" disabled={edited || Boolean(busy)} onClick={replay} title={edited ? 'The recorded run is for the unedited instruction' : ''}>{busy?.kind === 'replay' ? 'Loading…' : 'Replay recorded run'}</button>}
               </div>
               <p className={s.runNote}>
-                {!live.enabled ? live.reason : 'Live runs pay real testnet fees through Telegraph and keep every receipt. 10 to 60 seconds.'}
+                {!live.enabled ? live.reason : `Live runs pay ${TESTNET ? 'real testnet fees' : 'for each answer'} through Telegraph and keep every receipt. 10 to 60 seconds.`}
                 {current.recorded && edited ? ' The recorded run is for the case as written; reset to replay it.' : ''}
               </p>
               {(busy?.kind === 'live' || busy?.kind === 'retry') && (livePlan.length
@@ -378,11 +380,11 @@ export function Console({ cases, live, prices, issuer }: { cases: ConsoleCase[];
                   atStake={(() => { const v = paperValue(current.shipment.commodity, current.shipment.quantity, prices); return v ? { usd: v, paper: true } : null; })()}>
                   {decision.decision === 'CLEAR' && (
                     <div className={s.releaseBox}>
-                      <p className="label">Release on Ethereum Sepolia</p>
+                      <p className="label">Release on {RAIL_INFO[railOf('evm', NETWORK)].name}</p>
                       {run!.release ? (
                         <dl className={s.releaseFacts}>
                           <dt>Paid</dt><dd>{usdc(run!.release.amount)} to <span className="mono">{short(run!.release.payee, 8, 6)}</span></dd>
-                          {run!.release.fundTx && <><dt>Funded</dt><dd><a className="mono" href={`https://sepolia.etherscan.io/tx/${run!.release.fundTx}`} target="_blank" rel="noreferrer">{short(run!.release.fundTx)}</a></dd></>}
+                          {run!.release.fundTx && run!.release.fundExplorer && <><dt>Funded</dt><dd><a className="mono" href={run!.release.fundExplorer} target="_blank" rel="noreferrer">{short(run!.release.fundTx)}</a></dd></>}
                           <dt>Released</dt><dd><a className="mono" href={run!.release.explorer} target="_blank" rel="noreferrer">{short(run!.release.releaseTx)}</a></dd>
                           <dt>Signed by</dt><dd className="mono">{short(run!.release.signer, 8, 6)}</dd>
                         </dl>

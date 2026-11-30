@@ -32,8 +32,8 @@ const STEPS = [
 
 export default function Home() {
   const sovcomflot = bestDecision('pickup-swap-sanctioned');
-  const evm = releases().find((r) => r.rail === 'sepolia');
-  const svm = releases().find((r) => r.rail === 'solana-devnet');
+  const evm = releases().findLast((r) => r.rail === 'sepolia');
+  const svm = releases().findLast((r) => r.rail === 'solana-devnet');
   const sepolia = deployment('sepolia');
   const solana = deployment('solana-devnet');
   const report = benchmarkReport();

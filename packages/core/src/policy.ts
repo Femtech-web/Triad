@@ -40,7 +40,8 @@ export interface RuleHit { rule: RuleId; effect: Effect; text: string; checkId?:
 // `conflict`: independent sources disagree. `unbound`: the answer never named the entity, so it can't be tied to it.
 export type OutcomeStatus = 'answered' | 'unavailable' | 'wrong_entity' | 'unreadable' | 'conflict' | 'unbound';
 export interface Purchase {
-  rail: 'sepolia-escrow' | 'solana-x402' | 'base-sepolia-x402';
+  // How Telegraph was paid. The testnet names are kept as recorded; the mainnet ones name their chain.
+  rail: 'sepolia-escrow' | 'solana-x402' | 'base-sepolia-x402' | 'ethereum-escrow' | 'solana-mainnet-x402';
   receiptHash: string | null;
   signalHash: string | null;
   amountUusdc: string;

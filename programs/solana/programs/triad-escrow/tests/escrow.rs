@@ -36,7 +36,7 @@ fn token_account(svm: &mut LiteSVM, address: Pubkey, mint: Pubkey, owner: Pubkey
     svm.set_account(address, Account { lamports: 2_039_280, data, owner: spl_token_interface::ID, executable: false, rent_epoch: 0 }).unwrap();
 }
 
-fn world() -> World {
+fn unfunded() -> World {
     let mut svm = LiteSVM::new();
     svm.add_program(triad_escrow::id(), include_bytes!("../../../target/deploy/triad_escrow.so")).unwrap();
     svm.set_sysvar(&Clock { unix_timestamp: NOW, ..Clock::default() });
@@ -50,24 +50,28 @@ fn world() -> World {
     token_account(&mut svm, get_associated_token_address(&buyer.pubkey(), &mint), mint, buyer.pubkey(), AMOUNT);
     token_account(&mut svm, get_associated_token_address(&seller, &mint), mint, seller, 0);
     token_account(&mut svm, get_associated_token_address(&attacker, &mint), mint, attacker, 0);
-    let mut w = World { svm, buyer, officer, mint, seller, attacker };
-    let officer = w.officer.pubkey();
-    let fund = fund_ix(&w, officer, NOW + 30 * 86_400);
+    World { svm, buyer, officer, mint, seller, attacker }
+}
+
+fn world() -> World {
+    let mut w = unfunded();
+    let (buyer, officer) = (w.buyer.pubkey(), w.officer.pubkey());
+    let fund = fund_ix(&w, buyer, officer, NOW + 30 * 86_400);
     send(&mut w, &[fund], None).expect("fund");
     w
 }
 
-fn escrow_address() -> Pubkey {
-    Pubkey::find_program_address(&[ESCROW_SEED, &SHIPMENT], &triad_escrow::id()).0
+fn escrow_address(buyer: &Pubkey) -> Pubkey {
+    Pubkey::find_program_address(&[ESCROW_SEED, buyer.as_ref(), &SHIPMENT], &triad_escrow::id()).0
 }
 
-fn fund_ix(w: &World, release_officer: Pubkey, refund_after: i64) -> Instruction {
-    let escrow = escrow_address();
+fn fund_ix(w: &World, buyer: Pubkey, release_officer: Pubkey, refund_after: i64) -> Instruction {
+    let escrow = escrow_address(&buyer);
     Instruction::new_with_bytes(
         triad_escrow::id(),
         &triad_escrow::instruction::Fund { shipment_id: SHIPMENT, amount: AMOUNT, release_officer, refund_after }.data(),
         triad_escrow::accounts::Fund {
-            buyer: w.buyer.pubkey(), mint: w.mint, buyer_token: get_associated_token_address(&w.buyer.pubkey(), &w.mint), escrow,
+            buyer, mint: w.mint, buyer_token: get_associated_token_address(&buyer, &w.mint), escrow,
             vault: get_associated_token_address(&escrow, &w.mint), token_program: spl_token_interface::ID,
             associated_token_program: spl_associated_token_account_interface::program::ID, system_program: anchor_lang::system_program::ID,
         }.to_account_metas(None),
@@ -75,7 +79,7 @@ fn fund_ix(w: &World, release_officer: Pubkey, refund_after: i64) -> Instruction
 }
 
 fn release_ix(w: &World, payee: Pubkey, evidence: [u8; 32], valid_until: i64) -> Instruction {
-    let escrow = escrow_address();
+    let escrow = escrow_address(&w.buyer.pubkey());
     Instruction::new_with_bytes(
         triad_escrow::id(),
         &triad_escrow::instruction::Release { shipment_id: SHIPMENT, evidence_hash: evidence, valid_until }.data(),
@@ -87,8 +91,9 @@ fn release_ix(w: &World, payee: Pubkey, evidence: [u8; 32], valid_until: i64) ->
     )
 }
 
+// Always the real buyer's escrow, whoever signs: a stranger pointing at it is the attack.
 fn refund_ix(w: &World, buyer: Pubkey) -> Instruction {
-    let escrow = escrow_address();
+    let escrow = escrow_address(&w.buyer.pubkey());
     Instruction::new_with_bytes(
         triad_escrow::id(),
         &triad_escrow::instruction::Refund { shipment_id: SHIPMENT }.data(),
@@ -119,7 +124,7 @@ fn balance(w: &World, owner: &Pubkey) -> u64 {
 }
 
 fn state(w: &World) -> Escrow {
-    Escrow::try_deserialize(&mut w.svm.get_account(&escrow_address()).unwrap().data.as_slice()).unwrap()
+    Escrow::try_deserialize(&mut w.svm.get_account(&escrow_address(&w.buyer.pubkey())).unwrap().data.as_slice()).unwrap()
 }
 
 #[test]
@@ -132,7 +137,7 @@ fn release_pays_the_signed_payee_once_and_records_the_evidence() {
     assert_eq!(balance(&w, &w.seller), AMOUNT);
     let escrow = state(&w);
     assert_eq!((escrow.state, escrow.evidence_hash), (EscrowState::Released, EVIDENCE));
-    assert!(w.svm.get_account(&get_associated_token_address(&escrow_address(), &w.mint)).map_or(true, |a| a.lamports == 0), "vault closed");
+    assert!(w.svm.get_account(&get_associated_token_address(&escrow_address(&w.buyer.pubkey()), &w.mint)).map_or(true, |a| a.lamports == 0), "vault closed");
     assert!(send(&mut w, &[auth, release], None).is_err(), "a shipment is released once");
 }
 
@@ -202,9 +207,41 @@ fn refund_only_by_the_buyer_after_the_deadline_and_never_after_release() {
 #[test]
 fn a_shipment_is_funded_once() {
     let mut w = world();
-    let officer = w.officer.pubkey();
-    let again = fund_ix(&w, officer, NOW + 86_400);
+    let (buyer, officer) = (w.buyer.pubkey(), w.officer.pubkey());
+    let again = fund_ix(&w, buyer, officer, NOW + 86_400);
     assert!(send(&mut w, &[again], None).is_err());
+}
+
+#[test]
+fn funding_a_shipment_id_first_blocks_nobody_else() {
+    let mut w = unfunded();
+    let front_runner = Keypair::new();
+    w.svm.airdrop(&front_runner.pubkey(), 1_000_000_000).unwrap();
+    let mint = w.mint;
+    token_account(&mut w.svm, get_associated_token_address(&front_runner.pubkey(), &mint), mint, front_runner.pubkey(), AMOUNT);
+    let first = fund_ix(&w, front_runner.pubkey(), front_runner.pubkey(), NOW + 86_400);
+    send(&mut w, &[first], Some(&front_runner)).expect("front-runner funds its own escrow");
+    let (buyer, officer) = (w.buyer.pubkey(), w.officer.pubkey());
+    let fund = fund_ix(&w, buyer, officer, NOW + 30 * 86_400);
+    send(&mut w, &[fund], None).expect("the buyer still funds the same shipment id");
+    assert_ne!(escrow_address(&buyer), escrow_address(&front_runner.pubkey()));
+    assert_eq!((state(&w).buyer, state(&w).release_officer), (buyer, officer));
+    let valid_until = NOW + 3_600;
+    let auth = authorization(&w.officer, w.seller, w.mint, AMOUNT, EVIDENCE, valid_until);
+    let release = release_ix(&w, w.seller, EVIDENCE, valid_until);
+    send(&mut w, &[auth, release], None).expect("release");
+    assert_eq!(balance(&w, &w.seller), AMOUNT);
+}
+
+#[test]
+fn the_escrow_address_matches_the_typescript_client() {
+    // Pinned in packages/settle/test/vectors.test.ts.
+    let hex = |s: &str| (0..s.len()).step_by(2).map(|i| u8::from_str_radix(&s[i..i + 2], 16).unwrap()).collect::<Vec<u8>>();
+    let key = hex("ea342a6c9f584e993feca5f6797b9e198c6d6bb89ec54b736046614130be2134");
+    let buyer: Pubkey = "ATxmzqGTLjHXJo1gCVCgNxUUNyDU1yaLLYHRPCy1BvN4".parse().unwrap();
+    let program: Pubkey = "7hRAkLUZ2EMuFpsc3mtKfKnfxUJvcbgJqhWDShtxz567".parse().unwrap();
+    let (escrow, _) = Pubkey::find_program_address(&[ESCROW_SEED, buyer.as_ref(), &key], &program);
+    assert_eq!(escrow.to_string(), "H5Q9LSeYSfw9EkYzHRRUvRnXGangjqBUnj6G1UJERwBA");
 }
 
 #[test]

@@ -30,7 +30,7 @@ export function LiveChecks({ plan, outcomes, elapsed }: { plan: CheckRequest[]; 
                       <span className={s.dot} data-tone={statusTone(src.status)} />
                       <span className={s.src}>{src.kind === 'official' ? 'OFAC SDN list' : src.name}</span>
                       <span className={s.detail}>{src.detail}</span>
-                      {src.purchase && <span className="mono muted">paid {(Number(src.purchase.amountUusdc) / 1e6).toFixed(2)} · {src.purchase.rail === 'sepolia-escrow' ? 'escrow' : 'x402'}{src.purchase.receiptHash ? ` · ${src.purchase.receiptHash.slice(0, 10)}…` : ''}</span>}
+                      {src.purchase && <span className="mono muted">paid {(Number(src.purchase.amountUusdc) / 1e6).toFixed(2)} · {src.purchase.rail.endsWith('-escrow') ? 'escrow' : 'x402'}{src.purchase.receiptHash ? ` · ${src.purchase.receiptHash.slice(0, 10)}…` : ''}</span>}
                     </li>
                   ))}
                 </ul>

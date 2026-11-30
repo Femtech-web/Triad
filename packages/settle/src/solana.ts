@@ -5,11 +5,13 @@ import {
 } from '@solana/kit';
 import type { Address, Instruction, Rpc, RpcSubscriptions, SolanaRpcApi, SolanaRpcSubscriptionsApi, TransactionSigner } from '@solana/kit';
 import { ASSOCIATED_TOKEN_PROGRAM_ADDRESS, findAssociatedTokenPda, getCreateAssociatedTokenIdempotentInstructionAsync, TOKEN_PROGRAM_ADDRESS } from '@solana-program/token';
+import type { Rail } from '@triad/core';
 import { fromHex, toHex } from './key.js';
 import type { ReleaseAuthorization } from './key.js';
 
 // The Solana rail: programs/solana/programs/triad-escrow. Encodings mirror the Rust program byte for byte; the shared
-// vectors in test/vectors.test.ts and the program's tests pin them. Discriminators come from the generated IDL.
+// vectors in test/vectors.test.ts and the program's tests pin them. Discriminators come from the generated IDL. Escrows are
+// addressed by buyer and shipment.
 
 export const ED25519_PROGRAM_ADDRESS = address('Ed25519SigVerify111111111111111111111111111');
 export const INSTRUCTIONS_SYSVAR_ADDRESS = address('Sysvar1nstructions1111111111111111111111111');
@@ -51,18 +53,18 @@ export function ed25519Instruction(message: Uint8Array, signature: Uint8Array, p
   return { programAddress: ED25519_PROGRAM_ADDRESS, accounts: [], data: concat(header, publicKey, signature, message) };
 }
 
-export async function escrowAddress(programAddress: Address, shipmentKey: Uint8Array): Promise<Address> {
-  return (await getProgramDerivedAddress({ programAddress, seeds: [getUtf8Encoder().encode('escrow'), shipmentKey] }))[0];
+export async function escrowAddress(programAddress: Address, buyer: Address, shipmentKey: Uint8Array): Promise<Address> {
+  return (await getProgramDerivedAddress({ programAddress, seeds: [getUtf8Encoder().encode('escrow'), addressBytes(buyer), shipmentKey] }))[0];
 }
 const ata = async (owner: Address, mint: Address) => (await findAssociatedTokenPda({ owner, mint, tokenProgram: TOKEN_PROGRAM_ADDRESS }))[0];
 
-export async function authorizeSolanaRelease(officer: { address: Address; keyPair: CryptoKeyPair }, r: SolanaRelease): Promise<ReleaseAuthorization> {
+export async function authorizeSolanaRelease(officer: { address: Address; keyPair: CryptoKeyPair }, r: SolanaRelease, rail: Rail = 'solana-devnet'): Promise<ReleaseAuthorization> {
   const signature = await signBytes(officer.keyPair.privateKey, releaseMessage(r));
-  return { rail: 'solana-devnet', shipmentKey: toHex(r.shipmentKey), payee: r.payee, amount: r.amount.toString(), evidenceHash: toHex(r.evidenceHash), validUntil: Number(r.validUntil), signer: officer.address, signature: toHex(new Uint8Array(signature)) };
+  return { rail, shipmentKey: toHex(r.shipmentKey), payee: r.payee, amount: r.amount.toString(), evidenceHash: toHex(r.evidenceHash), validUntil: Number(r.validUntil), signer: officer.address, signature: toHex(new Uint8Array(signature)) };
 }
 
 export async function fundInstruction(p: { programAddress: Address; buyer: TransactionSigner; mint: Address; shipmentKey: Uint8Array; amount: bigint; releaseOfficer: Address; refundAfter: bigint }): Promise<Instruction> {
-  const escrow = await escrowAddress(p.programAddress, p.shipmentKey);
+  const escrow = await escrowAddress(p.programAddress, p.buyer.address, p.shipmentKey);
   return {
     programAddress: p.programAddress,
     accounts: [
@@ -84,7 +86,7 @@ export async function releaseInstructions(p: { programAddress: Address; relayer:
   const shipmentKey = fromHex(a.shipmentKey);
   const evidenceHash = fromHex(a.evidenceHash);
   const payee = address(a.payee);
-  const escrow = await escrowAddress(p.programAddress, shipmentKey);
+  const escrow = await escrowAddress(p.programAddress, p.buyer, shipmentKey);
   const message = releaseMessage({ programAddress: p.programAddress, shipmentKey, payee, mint: p.mint, amount: BigInt(a.amount), evidenceHash, validUntil: BigInt(a.validUntil) });
   const release = {
     programAddress: p.programAddress,
@@ -106,7 +108,7 @@ export async function releaseInstructions(p: { programAddress: Address; relayer:
 }
 
 export async function refundInstruction(p: { programAddress: Address; buyer: TransactionSigner; mint: Address; shipmentKey: Uint8Array }): Promise<Instruction> {
-  const escrow = await escrowAddress(p.programAddress, p.shipmentKey);
+  const escrow = await escrowAddress(p.programAddress, p.buyer.address, p.shipmentKey);
   return {
     programAddress: p.programAddress,
     accounts: [
@@ -152,8 +154,8 @@ export function createSolanaSettlement({ rpc, rpcSubscriptions, programAddress, 
     return { signature: getSignatureFromTransaction(signed) };
   };
   return {
-    async read(shipmentKey: Uint8Array): Promise<SolanaEscrowState | null> {
-      const { value } = await rpc.getAccountInfo(await escrowAddress(programAddress, shipmentKey), { encoding: 'base64' }).send();
+    async read(buyer: Address, shipmentKey: Uint8Array): Promise<SolanaEscrowState | null> {
+      const { value } = await rpc.getAccountInfo(await escrowAddress(programAddress, buyer, shipmentKey), { encoding: 'base64' }).send();
       return value ? decodeEscrow(new Uint8Array(Buffer.from(value.data[0], 'base64'))) : null;
     },
     async fund(f: { mint: Address; shipmentKey: Uint8Array; amount: bigint; releaseOfficer: Address; refundAfter: bigint }) {

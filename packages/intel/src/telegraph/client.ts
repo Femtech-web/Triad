@@ -1,17 +1,11 @@
 import { z } from 'zod';
 import type { Purchase } from '@triad/core';
 import { createEscrowClient } from './escrow.js';
+import { TELEGRAPH_TESTNET } from './profile.js';
 
 // One interface over Telegraph's payment rails. A check asks an Intent, optionally naming a Miner by routing ID,
 // and gets back either a paid delivery with its receipt or the reason there was none. Nothing is retried here:
 // a second attempt is a second purchase and is the caller's decision.
-
-export const TELEGRAPH_TESTNET = {
-  node: 'https://devnode.telegraphprotocol.com',
-  sepolia: { network: 'eip155:11155111', diamond: '0x72a70e949362670Bf8bceAd24eFC5b8f950aa08b', usdc: '0xcc194e1a843B658526D0D5C431f670028582Ae17' },
-  solanaDevnet: { network: 'solana:EtWTRABZaYq6iMfeYKouRu166VU2xqa1', usdcMint: '4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU' },
-  maxCallUusdc: 50_000n,
-} as const;
 
 export const deliveredBodySchema = z.object({
   miner_id: z.union([z.string(), z.number()]).transform(String).optional(),
@@ -35,9 +29,9 @@ export interface TelegraphClient {
 
 export const askPath = (minerId?: string) => (minerId ? `/engine/v1/ask/${minerId}` : '/engine/v1/ask');
 
-export function createEscrowTelegraphClient(escrow: ReturnType<typeof createEscrowClient>): TelegraphClient {
+export function createEscrowTelegraphClient(escrow: ReturnType<typeof createEscrowClient>, rail: Purchase['rail'] = TELEGRAPH_TESTNET.escrow.rail): TelegraphClient {
   return {
-    rail: 'sepolia-escrow',
+    rail,
     async ask(intent, params, { minerId, signal }) {
       const started = Date.now();
       try {
@@ -47,7 +41,7 @@ export function createEscrowTelegraphClient(escrow: ReturnType<typeof createEscr
         const body = deliveredBodySchema.safeParse(result.body);
         if (!body.success) return { status: 'not_delivered', reason: 'The delivered answer had an unexpected shape.' };
         return { status: 'delivered', delivery: { body: body.data, minerName: body.data.miner_name ?? null, purchase: {
-          rail: 'sepolia-escrow', receiptHash: result.receipt.receipt_hash, signalHash: body.data.signal_hash ?? null,
+          rail, receiptHash: result.receipt.receipt_hash, signalHash: body.data.signal_hash ?? null,
           amountUusdc: result.amountUusdc.toString(), minerId: body.data.miner_id ?? null, latencyMs: Date.now() - started,
         } } };
       } catch (error) {

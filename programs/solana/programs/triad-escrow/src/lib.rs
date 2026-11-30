@@ -1,5 +1,6 @@
 //! Triad escrow on Solana. Holds a buyer's payment for one shipment until the shipment's release officer signs,
-//! with ed25519, the exact payee, amount and evidence hash. Mirrors contracts/evm/src/ShipmentEscrow.sol.
+//! with ed25519, the exact payee, amount and evidence hash. Escrows are addressed by buyer and shipment, so nobody can
+//! take a buyer's shipment id by funding it first. Mirrors contracts/evm/src/ShipmentEscrow.sol.
 pub mod authorization;
 pub mod error;
 pub mod instructions;

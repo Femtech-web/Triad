@@ -1,9 +1,13 @@
 import { z } from 'zod';
+import { railOf } from '@triad/core';
 import type { Instruction, Shipment } from '@triad/core';
+import { NETWORK } from './network';
 
 // The everyday version of a case: who you pay, the email you received, and what it asks to change. The browser and the
 // server both turn it into the same record and instruction, so the instant pre-check and the paid run agree.
 
+// A check never releases anything; its accounts sit on this network's EVM rail only so the record is complete.
+const PAYOUT_RAIL = railOf('evm', NETWORK);
 const iso = z.string().trim().toUpperCase().regex(/^[A-Z]{2}$/, 'Choose a country');
 const name = z.string().trim().min(2, 'Too short').max(200);
 const account = z.string().trim().min(4, 'Enter the account number or IBAN').max(64).transform((v) => v.replace(/\s+/g, '').toUpperCase());
@@ -52,16 +56,16 @@ export function toCase(input: ParsedCheck, id: string): { shipment: Shipment; in
     id, reference: 'Your payment', commodity: 'Goods or services', quantity: 'As invoiced',
     amount: { value: '0', currency: 'USD', decimals: 2 },
     buyer: you, seller, consignee: you,
-    payout: { holderName: input.account.holder, rail: 'sepolia', address: placeholderAddress(input.account.number), bankRef: input.account.number },
+    payout: { holderName: input.account.holder, rail: PAYOUT_RAIL, address: placeholderAddress(input.account.number), bankRef: input.account.number },
     documents: [], authorizedContactIds: ['contact'],
-    releaseOfficer: { name: 'No release from a check', rail: 'sepolia', publicKey: NO_OFFICER },
+    releaseOfficer: { name: 'No release from a check', rail: PAYOUT_RAIL, publicKey: NO_OFFICER },
   };
   const change = input.change;
   const instruction: Instruction = {
     id: `ins-${id}`, shipmentId: id, receivedAt: new Date().toISOString(),
     channel: { kind: 'email', from: input.email.from, displayName: input.email.fromName, ...(input.email.replyTo ? { replyTo: input.email.replyTo } : {}) },
     summary: input.email.message,
-    changes: change.kind === 'payout' ? { payout: { holderName: change.holder, rail: 'sepolia', address: placeholderAddress(change.number), bankRef: change.number } }
+    changes: change.kind === 'payout' ? { payout: { holderName: change.holder, rail: PAYOUT_RAIL, address: placeholderAddress(change.number), bankRef: change.number } }
       : change.kind === 'pickup' ? { pickupParty: { id: 'pickup-new', legalName: change.legalName, country: change.country, contacts: [] } }
         : {},
   };

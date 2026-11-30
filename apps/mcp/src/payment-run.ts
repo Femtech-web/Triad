@@ -5,6 +5,7 @@
 //   TRIAD_URL=https://triad-five-steel.vercel.app TRIAD_PAYER_KEYFILE=<key file> node --import tsx src/payment-run.ts [queue.json]
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
+import { networkMode, sellNetwork } from '@triad/core';
 import { createTriadClient } from './client.js';
 
 interface Pending { id: string; amountUsd: number; input: unknown }
@@ -17,9 +18,9 @@ const triad = createTriadClient({
   baseUrl: base,
   ...(process.env.TRIAD_PAYER_KEYFILE ? { payerKeyFile: process.env.TRIAD_PAYER_KEYFILE } : {}),
   ...(process.env.SOLANA_RPC_URL ? { rpcUrl: process.env.SOLANA_RPC_URL } : {}),
+  network: networkMode(process.env.TRIAD_NETWORK),
 });
-const explorer = (network: string, tx: string) => network === 'eip155:10143'
-  ? `https://testnet.monadscan.com/tx/${tx}` : `https://explorer.solana.com/tx/${tx}?cluster=devnet`;
+const explorer = (network: string, tx: string) => (sellNetwork(network)?.explorer ?? '{tx}').replace('{tx}', tx);
 const usdc = (uusdc: number) => (uusdc / 1e6).toFixed(2);
 
 const results = [];

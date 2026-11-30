@@ -23,8 +23,8 @@ pub struct Fund<'info> {
     pub mint: InterfaceAccount<'info, Mint>,
     #[account(mut, token::mint = mint, token::authority = buyer, token::token_program = token_program)]
     pub buyer_token: InterfaceAccount<'info, TokenAccount>,
-    // `init` fails if the shipment was ever funded, so each shipment has one escrow.
-    #[account(init, payer = buyer, space = 8 + Escrow::INIT_SPACE, seeds = [ESCROW_SEED, shipment_id.as_ref()], bump)]
+    // `init` fails if this buyer ever funded the shipment. The buyer is in the seeds, so nobody else can take the address first.
+    #[account(init, payer = buyer, space = 8 + Escrow::INIT_SPACE, seeds = [ESCROW_SEED, buyer.key().as_ref(), shipment_id.as_ref()], bump)]
     pub escrow: Account<'info, Escrow>,
     #[account(init, payer = buyer, associated_token::mint = mint, associated_token::authority = escrow, associated_token::token_program = token_program)]
     pub vault: InterfaceAccount<'info, TokenAccount>,

@@ -71,7 +71,7 @@ export function Decision({ history, hash, onCallback, onRetry, onShare, permalin
       )}
 
       <dl className={s.ledger}>
-        <div><dt>Intelligence bought</dt><dd>{evidence.cost.purchases} check{evidence.cost.purchases === 1 ? '' : 's'} · {(Number(evidence.cost.telegraphUusdc) / 1e6).toFixed(2)} test USDC</dd></div>
+        <div><dt>Intelligence bought</dt><dd>{evidence.cost.purchases} check{evidence.cost.purchases === 1 ? '' : 's'} · {(Number(evidence.cost.telegraphUusdc) / 1e6).toFixed(2)} {evidence.provenance.network === 'testnet' ? 'test USDC' : 'USDC'}</dd></div>
         {atStake && atStake.usd > 0 && <div><dt>{atStake.paper ? 'At stake (paper)' : 'At stake'}</dt><dd>{money(atStake.usd)}</dd></div>}
         {atStake && atStake.usd > 0 && evidence.cost.purchases > 0 && <div><dt>Per $1m at stake</dt><dd>{(Number(evidence.cost.telegraphUusdc) / atStake.usd).toFixed(4)} USDC</dd></div>}
       </dl>

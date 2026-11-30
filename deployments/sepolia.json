@@ -2,11 +2,17 @@
   "network": "sepolia",
   "chainId": 11155111,
   "contract": "ShipmentEscrow",
-  "address": "0x313060d737a2ba1f2eb5e62278a61286bff8d7eb",
-  "transaction": "0x92a2f351471930499f003186483ce9b343e03d7027b6cd456d96d4711a0a78be",
-  "blockNumber": "12207290",
+  "address": "0x1e18b3ce3a079f4ef0ccd93870de6d756e76b977",
+  "transaction": "0xd3a06b452e5db67037ba59d3dc8128da48d53b6cf4b256e5da75d4cdf1f40d4b",
+  "blockNumber": "12246435",
   "deployer": "0xb545a45454754d5c8687231B52704cc689D2739d",
   "compiler": "0.8.28+commit.7893614a",
-  "bytecodeSha256": "dfb2d96df355de3421b2bf1df151685e1d61bd204495784a2c83223ad9de8918",
-  "deployedAt": "2026-11-25T04:42:49.879Z"
+  "bytecodeSha256": "31ede4a661f833a95ab05a92ba31d721c608aad680ee4c3def0080b5f8e07fc3",
+  "deployedAt": "2026-11-30T23:01:03.643Z",
+  "supersedes": {
+    "address": "0x313060d737a2ba1f2eb5e62278a61286bff8d7eb",
+    "record": "deployments/superseded/sepolia-2026-11-25.json"
+  },
+  "change": "Escrows are addressed by buyer and shipment, so nobody can take a buyer's shipment id by funding it first.",
+  "sourcify": "https://repo.sourcify.dev/11155111/0x1e18b3ce3a079f4ef0ccd93870de6d756e76b977"
 }

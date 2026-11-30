@@ -10,6 +10,7 @@ import { checkInputSchema, toCase } from '@/lib/check-model';
 import type { CheckInput } from '@/lib/check-model';
 import { EXAMPLES } from '@/lib/examples';
 import { checkTitle, RELATION_LABEL, usdc } from '@/lib/format';
+import { TESTNET } from '@/lib/network';
 import { preflight } from '@/lib/preflight';
 import { postStream } from '@/lib/stream-client';
 import s from './check.module.css';
@@ -288,7 +289,7 @@ export function Check({ issuer }: { issuer: string | null }) {
 
           <div className={s.submit}>
             <button type="submit" className="btn primary lg" disabled={Boolean(busy)}>{busy === 'check' ? `Checking… ${elapsed.toFixed(0)} s` : history.length ? 'Check again' : 'Check it'}</button>
-            <p className="muted">Checks are bought live from Telegraph’s testnet. Free for you, and nothing is paid from this page.</p>
+            <p className="muted">Checks are bought live from Telegraph{TESTNET ? '’s testnet' : ''}. Free for you, and nothing is paid from this page.</p>
           </div>
         </form>
 
@@ -318,7 +319,7 @@ export function Check({ issuer }: { issuer: string | null }) {
                   <span>{relation?.reason}</span>
                 </div>
                 {pre.hits.some((h) => h.text !== relation?.reason) && <ul className={s.preHits}>{pre.hits.filter((h) => h.text !== relation?.reason).map((h, i) => <li key={i}><span className={`chip ${h.effect === 'block' ? 'block' : 'hold'}`}>{h.effect === 'block' ? 'blocks' : 'needs callback'}</span>{h.text}</li>)}</ul>}
-                <p className={s.planHead}>{pre.blocked ? 'Blocked from the email alone. Nothing needs buying.' : pre.plan.length ? `Triad will buy ${pre.plan.length} independent check${pre.plan.length === 1 ? '' : 's'} (up to ${usdc(pre.maxCalls * PRICE_UUSDC)} on testnet):` : 'Nothing changed, so nothing needs buying.'}</p>
+                <p className={s.planHead}>{pre.blocked ? 'Blocked from the email alone. Nothing needs buying.' : pre.plan.length ? `Triad will buy ${pre.plan.length} independent check${pre.plan.length === 1 ? '' : 's'} (up to ${usdc(pre.maxCalls * PRICE_UUSDC)}${TESTNET ? ' on testnet' : ''}):` : 'Nothing changed, so nothing needs buying.'}</p>
                 {pre.plan.length > 0 && <ul className={s.planList}>{pre.plan.map((c) => <li key={c.id}><span>{checkTitle(c.id)}</span><span className="chip">{c.required ? 'two sources' : 'optional'}</span></li>)}</ul>}
               </div>
             ) : (

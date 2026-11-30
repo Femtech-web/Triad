@@ -49,14 +49,14 @@ contract ShipmentEscrowTest is Test {
     function test_releasePaysTheSignedPayeeOnce() public {
         uint64 validUntil = uint64(block.timestamp + 1 hours);
         bytes memory signature = sign(officerKey, seller, AMOUNT, EVIDENCE, validUntil);
-        vm.expectEmit(true, true, false, true);
-        emit ShipmentEscrow.Released(SHIPMENT, seller, AMOUNT, EVIDENCE);
+        vm.expectEmit(true, true, true, true);
+        emit ShipmentEscrow.Released(SHIPMENT, buyer, seller, AMOUNT, EVIDENCE);
         vm.prank(attacker); // anyone may relay a valid authorization; only the signed payee is paid
-        escrow.release(SHIPMENT, seller, EVIDENCE, validUntil, signature);
+        escrow.release(buyer, SHIPMENT, seller, EVIDENCE, validUntil, signature);
         assertEq(usdc.balanceOf(seller), AMOUNT);
         assertEq(usdc.balanceOf(address(escrow)), 0);
         vm.expectRevert(ShipmentEscrow.NotFunded.selector);
-        escrow.release(SHIPMENT, seller, EVIDENCE, validUntil, signature);
+        escrow.release(buyer, SHIPMENT, seller, EVIDENCE, validUntil, signature);
     }
 
     function test_rejectsAnyChangeToTheAuthorization() public {
@@ -66,15 +66,15 @@ contract ShipmentEscrowTest is Test {
         bytes memory otherSigner = sign(0xB0B, seller, AMOUNT, EVIDENCE, validUntil);
         bytes memory partialAmount = sign(officerKey, seller, AMOUNT - 1, EVIDENCE, validUntil);
         vm.expectRevert(ShipmentEscrow.NotReleaseOfficer.selector);
-        escrow.release(SHIPMENT, attacker, EVIDENCE, validUntil, signature);
+        escrow.release(buyer, SHIPMENT, attacker, EVIDENCE, validUntil, signature);
         vm.expectRevert(ShipmentEscrow.NotReleaseOfficer.selector);
-        escrow.release(SHIPMENT, seller, keccak256("different evidence"), validUntil, signature);
+        escrow.release(buyer, SHIPMENT, seller, keccak256("different evidence"), validUntil, signature);
         vm.expectRevert(ShipmentEscrow.NotReleaseOfficer.selector);
-        escrow.release(SHIPMENT, seller, EVIDENCE, validUntil + 1, signature);
+        escrow.release(buyer, SHIPMENT, seller, EVIDENCE, validUntil + 1, signature);
         vm.expectRevert(ShipmentEscrow.NotReleaseOfficer.selector);
-        escrow.release(SHIPMENT, seller, EVIDENCE, validUntil, otherSigner);
+        escrow.release(buyer, SHIPMENT, seller, EVIDENCE, validUntil, otherSigner);
         vm.expectRevert(ShipmentEscrow.NotReleaseOfficer.selector);
-        escrow.release(SHIPMENT, seller, EVIDENCE, validUntil, partialAmount);
+        escrow.release(buyer, SHIPMENT, seller, EVIDENCE, validUntil, partialAmount);
         assertEq(usdc.balanceOf(address(escrow)), AMOUNT);
     }
 
@@ -83,7 +83,7 @@ contract ShipmentEscrowTest is Test {
         bytes memory signature = sign(officerKey, seller, AMOUNT, EVIDENCE, validUntil);
         vm.warp(validUntil + 1);
         vm.expectRevert(ShipmentEscrow.AuthorizationExpired.selector);
-        escrow.release(SHIPMENT, seller, EVIDENCE, validUntil, signature);
+        escrow.release(buyer, SHIPMENT, seller, EVIDENCE, validUntil, signature);
     }
 
     function test_refundOnlyByTheBuyerAfterTheDeadline() public {
@@ -91,8 +91,8 @@ contract ShipmentEscrowTest is Test {
         vm.expectRevert(ShipmentEscrow.RefundTooEarly.selector);
         escrow.refund(SHIPMENT);
         vm.warp(block.timestamp + 30 days);
-        vm.prank(attacker);
-        vm.expectRevert(ShipmentEscrow.NotBuyer.selector);
+        vm.prank(attacker); // a stranger has no escrow for this shipment, so there is nothing to refund
+        vm.expectRevert(ShipmentEscrow.NotFunded.selector);
         escrow.refund(SHIPMENT);
         vm.prank(buyer);
         escrow.refund(SHIPMENT);
@@ -100,7 +100,7 @@ contract ShipmentEscrowTest is Test {
         uint64 validUntil = uint64(block.timestamp + 1 hours);
         bytes memory late = sign(officerKey, seller, AMOUNT, EVIDENCE, validUntil);
         vm.expectRevert(ShipmentEscrow.NotFunded.selector);
-        escrow.release(SHIPMENT, seller, EVIDENCE, validUntil, late);
+        escrow.release(buyer, SHIPMENT, seller, EVIDENCE, validUntil, late);
     }
 
     function test_fundingIsValidatedAndOncePerShipment() public {
@@ -116,12 +116,35 @@ contract ShipmentEscrowTest is Test {
         vm.stopPrank();
     }
 
+    function test_fundingAShipmentIdFirstBlocksNobodyElse() public {
+        bytes32 next = keccak256("shp-cu-0002");
+        usdc.mint(attacker, 1);
+        vm.startPrank(attacker); // front-runs the buyer's fund with the same shipment id
+        usdc.approve(address(escrow), 1);
+        escrow.fund(next, IERC20(address(usdc)), 1, attacker, uint64(block.timestamp + 1 days));
+        vm.stopPrank();
+        usdc.mint(buyer, AMOUNT);
+        vm.startPrank(buyer);
+        usdc.approve(address(escrow), AMOUNT);
+        escrow.fund(next, IERC20(address(usdc)), AMOUNT, officer, uint64(block.timestamp + 30 days));
+        vm.stopPrank();
+        (address held,,, address heldOfficer,, ShipmentEscrow.State state) = escrow.escrows(buyer, next);
+        assertEq(held, buyer);
+        assertEq(heldOfficer, officer);
+        assertEq(uint8(state), uint8(ShipmentEscrow.State.Funded));
+        // The attacker's officer can't release the buyer's escrow.
+        uint64 validUntil = uint64(block.timestamp + 1 hours);
+        (uint8 v, bytes32 r, bytes32 sig) = vm.sign(0xB0B, escrow.releaseDigest(next, attacker, AMOUNT, EVIDENCE, validUntil));
+        vm.expectRevert(ShipmentEscrow.NotReleaseOfficer.selector);
+        escrow.release(buyer, next, attacker, EVIDENCE, validUntil, abi.encodePacked(r, sig, v));
+    }
+
     function testFuzz_onlyTheSignedPayeeCanBePaid(address payee) public {
         vm.assume(payee != seller);
         uint64 validUntil = uint64(block.timestamp + 1 hours);
         bytes memory signature = sign(officerKey, seller, AMOUNT, EVIDENCE, validUntil);
         vm.expectRevert(ShipmentEscrow.NotReleaseOfficer.selector);
-        escrow.release(SHIPMENT, payee, EVIDENCE, validUntil, signature);
+        escrow.release(buyer, SHIPMENT, payee, EVIDENCE, validUntil, signature);
     }
 
     function test_digestMatchesTheTypeScriptEncoder() public {

@@ -13,6 +13,8 @@ const config: NextConfig = {
   transpilePackages: ['@triad/core', '@triad/evidence', '@triad/intel', '@triad/settle'],
   outputFileTracingRoot: resolve(process.cwd(), '../..'),
   poweredByHeader: false,
+  // One switch for the whole app; the pages read it too, so it is fixed at build time.
+  env: { NEXT_PUBLIC_TRIAD_NETWORK: process.env.TRIAD_NETWORK ?? 'testnet', NEXT_PUBLIC_TELEGRAPH_NODE: process.env.TELEGRAPH_NODE ?? '' },
   serverExternalPackages: ['undici'],
   // The public record and the OFAC snapshot are read at runtime by the console's routes.
   outputFileTracingIncludes: { '/api/**': ['./data/**'], '/console': ['./data/**'], '/evidence': ['./data/**'], '/evidence/**': ['./data/**'] },

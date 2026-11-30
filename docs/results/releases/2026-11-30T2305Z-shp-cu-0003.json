@@ -1,0 +1,18 @@
+{
+  "rail": "solana-devnet",
+  "escrow": "7hRAkLUZ2EMuFpsc3mtKfKnfxUJvcbgJqhWDShtxz567",
+  "transaction": "3LHXMHPicLAX3Pv2GDusYNuAmML3po9n332pnpf8GsiLKBDu3H5gqWp5Xd4rUksFXXoB1WfZ1n7Y65uoGKo1GGyg",
+  "explorer": "https://explorer.solana.com/tx/3LHXMHPicLAX3Pv2GDusYNuAmML3po9n332pnpf8GsiLKBDu3H5gqWp5Xd4rUksFXXoB1WfZ1n7Y65uoGKo1GGyg?cluster=devnet",
+  "evidenceFile": "2026-11-25T080415Z-release-on-schedule-solana.json",
+  "authorization": {
+    "rail": "solana-devnet",
+    "shipmentKey": "0x7b27a2ccf716b3418e944e59f5788811c760e8f77ac6de295b6d071876603a16",
+    "payee": "3jAYrcVLpimhvwyAVZDfdeoveSDFKYVgfubygGsE4H7k",
+    "amount": "1000000",
+    "evidenceHash": "0xd4585c2fcb97be02e48fb4c4d50826522da4ec97f8445328f8df06c2c417333e",
+    "validUntil": 1796080833,
+    "signer": "DcmvuRErWwHBsT6bcCuHU7tncb523dYxRbwY2q8xwjSd",
+    "signature": "0xe15fbf6acdeffda3d00e5b5d3d3e9623afc24c3a9e5165f4ac7f0ed7d4298744f9005d28adcbbd5c18201037d0c8482232c2d0d2be40ee5b8e85ffd5865a280e"
+  },
+  "releasedAt": "2026-11-30T23:05:36.091Z"
+}

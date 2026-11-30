@@ -19,7 +19,7 @@
 
 ## Judges, start here
 
-Everything below is free, and needs no wallet or login. Networks: Ethereum Sepolia and Solana devnet, test USDC; agents can also pay on Monad testnet.
+Everything below is free, and needs no wallet or login. Networks: Ethereum Sepolia and Solana devnet, test USDC; agents can also pay on Monad testnet. Mainnet is one setting, with a preflight that checks every address on-chain: see [Mainnet readiness](#mainnet-readiness).
 
 | What | Run it | Check it | Inspect the request and payment | Break it | Reproduce it |
 | --- | --- | --- | --- | --- | --- |
@@ -27,7 +27,7 @@ Everything below is free, and needs no wallet or login. Networks: Ethereum Sepol
 | **Attack lab** | [`/console`](https://triad-five-steel.vercel.app/console): choose any of the 40 cases, then **Replay recorded run** (free) or **Run it live** | The evidence file under the decision | Receipts and signals per answer | Apply the **Attacker's moves**, or put your own Sepolia address in the payout and try to get paid | `pnpm -s triad decide benchmark/scenarios/pickup-swap-sanctioned.json` |
 | **Benchmark** | [`/benchmark`](https://triad-five-steel.vercel.app/benchmark) | Each Triad verdict links to its evidence file | Each x402 payment's Solana transaction is in the file | [12,585 independent look-alikes](benchmark/independent/lookalikes/README.md), none cleared | `pnpm bench grade`, `pnpm bench:roi`, `pnpm bench:lookalikes` |
 | **Agents** | `POST https://triad-five-steel.vercel.app/api/v1/check`: 5 free a day, then $0.05 over x402; or the [MCP server](apps/mcp) | The MCP tool `verify_evidence` | The `PAYMENT-REQUIRED` challenge, then the settlement in `PAYMENT-RESPONSE`; the [first sale on Solana devnet](https://explorer.solana.com/tx/mgsyaJcHqfVdhUu9bDBqmQdcBCJKSdAvTxTQkF8TSdrrGGXXCpYohHRC2BbMn4oVXxtHcrUnCdy7jBUhyS3wp6a?cluster=devnet) | Send a look-alike sender | `pnpm --filter @triad/mcp start`; buy one with `apps/mcp/src/try-paid.ts` |
-| **Release on-chain** | An attack-lab CLEAR, then **Fund the escrow and release** (0.01 test USDC) | [Sepolia release](https://sepolia.etherscan.io/tx/0xd46048560cd6c9c2ca909c30258a5486144830ac354344f6180defcfbb93ce58), [Solana release](https://explorer.solana.com/tx/4DXdA22k8fzK8QCYMRa7UZooy86catQAoRDUBnFjeABF1MKoswHd2vVqjJXsiYonp2tnHKQcNf1cqvGFQxfEWJnV?cluster=devnet) | The signed authorization names the evidence hash; the escrow stores it | Change any signed field and the escrow reverts | `(cd contracts/evm && forge test)`, `(cd programs/solana && anchor build && cargo test)` |
+| **Release on-chain** | An attack-lab CLEAR, then **Fund the escrow and release** (0.01 test USDC) | [Sepolia release](https://sepolia.etherscan.io/tx/0x7ece52a0267bea9bf2168d64e3c2a61b297e5fcc03f483f955571413b388204e), [Solana release](https://explorer.solana.com/tx/3LHXMHPicLAX3Pv2GDusYNuAmML3po9n332pnpf8GsiLKBDu3H5gqWp5Xd4rUksFXXoB1WfZ1n7Y65uoGKo1GGyg?cluster=devnet) | The signed authorization names the evidence hash; the escrow stores it | Change any signed field and the escrow reverts | `(cd contracts/evm && forge test)`, `(cd programs/solana && anchor build && cargo test)` |
 
 Telegraph's commercial use cases, built on Triad: [Monad #15](#monad-15-a-machine-operated-intelligence-business), agents paying Triad on Monad, with revenue, intelligence spend and margin per run; [Tencent #01](#tencent-01-enterprise-decision-assurance-with-hunyuan), a Hunyuan agent whose memos show where Telegraph's answers changed the decision; [Tencent #02](#tencent-02-continuous-supplier-intelligence-with-hunyuan), a watch over a business's suppliers that holds payments and investigates when one changes; and [Tencent #03](#tencent-03-independent-verification-of-an-agents-work), a verifier that checks what Hunyuan agents claim against evidence it buys itself.
 
@@ -64,16 +64,17 @@ Triad holds the payment in an escrow on either chain and releases it only agains
 | | Ethereum Sepolia | Solana devnet |
 | --- | --- | --- |
 | Paying Telegraph | Escrow deposit, EIP-191 authorization per call | x402 `exact`, a USDC transfer per call |
-| Holding the payment | [`ShipmentEscrow`](contracts/evm/src/ShipmentEscrow.sol) (Foundry, OpenZeppelin 5.6.1), [0x3130…8d7eb](https://sepolia.etherscan.io/address/0x313060d737a2ba1f2eb5e62278a61286bff8d7eb), source [verified on Sourcify](https://repo.sourcify.dev/11155111/0x313060d737a2ba1F2eB5e62278A61286bFf8D7Eb) | [`triad_escrow`](programs/solana/programs/triad-escrow/src/lib.rs) (Anchor), program [`7hRAkLUZ…xz567`](https://explorer.solana.com/address/7hRAkLUZ2EMuFpsc3mtKfKnfxUJvcbgJqhWDShtxz567?cluster=devnet) |
+| Holding the payment | [`ShipmentEscrow`](contracts/evm/src/ShipmentEscrow.sol) (Foundry, OpenZeppelin 5.6.1), [0x1e18…b977](https://sepolia.etherscan.io/address/0x1e18b3ce3a079f4ef0ccd93870de6d756e76b977), source [verified on Sourcify](https://repo.sourcify.dev/11155111/0x1e18b3ce3a079f4ef0ccd93870de6d756e76b977) | [`triad_escrow`](programs/solana/programs/triad-escrow/src/lib.rs) (Anchor), program [`7hRAkLUZ…xz567`](https://explorer.solana.com/address/7hRAkLUZ2EMuFpsc3mtKfKnfxUJvcbgJqhWDShtxz567?cluster=devnet) |
 | Releasing it | EIP-712 authorization recovered on-chain | ed25519 authorization checked through the Ed25519 program and instruction introspection |
 | Selling checks to agents | | x402 `exact`, $0.05 per check through the public x402 facilitator ([first sale](https://explorer.solana.com/tx/mgsyaJcHqfVdhUu9bDBqmQdcBCJKSdAvTxTQkF8TSdrrGGXXCpYohHRC2BbMn4oVXxtHcrUnCdy7jBUhyS3wp6a?cluster=devnet)) |
 | Signing evidence | EIP-191 issuer key | |
 
 **Why Solana.** Triad answers use case 4 of Telegraph's Solana brief, *Verified Global Trade & Autonomous Commerce*: "a complete buyer-to-supplier workflow where independent intelligence identifies a material problem, correctly holds or escalates a payment, and verifies authorized settlement when conditions are satisfied." On Solana, Triad buys every Telegraph check over x402, holds and releases the trade in its own Anchor escrow, and sells its checks to other agents over x402. The benchmark's 208 paid answers all settled on Solana devnet.
 
-Both escrows pay exactly what was signed or revert, release a shipment once, and refund the buyer after the deadline. The signed message is pinned by cross-language test vectors in TypeScript, Solidity and Rust.
+Both escrows pay exactly what was signed or revert, release a shipment once, and refund the buyer after the deadline. Each escrow belongs to one buyer and shipment, so nobody can block a buyer by funding their shipment id first. The signed message and the escrow address are pinned by cross-language test vectors in TypeScript, Solidity and Rust.
 
 **On record:**
+- **On the current escrows (30 Nov):** after the per-buyer fix, both shipments were funded and released again: [Sepolia](https://sepolia.etherscan.io/tx/0x7ece52a0267bea9bf2168d64e3c2a61b297e5fcc03f483f955571413b388204e) and [Solana devnet](https://explorer.solana.com/tx/3LHXMHPicLAX3Pv2GDusYNuAmML3po9n332pnpf8GsiLKBDu3H5gqWp5Xd4rUksFXXoB1WfZ1n7Y65uoGKo1GGyg?cluster=devnet), against the same evidence. The earlier deployments are kept in [`deployments/superseded/`](deployments/superseded).
 - **Sepolia release:** the [release of shipment `shp-cu-0002`](https://sepolia.etherscan.io/tx/0xd46048560cd6c9c2ca909c30258a5486144830ac354344f6180defcfbb93ce58) paid 1 test USDC against evidence [`0x75ec263e…f00f09`](docs/results/decisions/2026-11-25T0507Z-release-on-schedule-sepolia.json).
 - **Solana release:** the [release of shipment `shp-cu-0003`](https://explorer.solana.com/tx/4DXdA22k8fzK8QCYMRa7UZooy86catQAoRDUBnFjeABF1MKoswHd2vVqjJXsiYonp2tnHKQcNf1cqvGFQxfEWJnV?cluster=devnet) paid 1 devnet USDC against evidence [`0xd4585c2f…33e`](docs/results/decisions/2026-11-25T080415Z-release-on-schedule-solana.json). The escrow account now reads `Released` and stores that hash.
 - **The Sovcomflot block:** [`0x7f83957f…dea93d`](docs/results/decisions/2026-11-24T0625Z-pickup-swap-sanctioned.json), 6 paid checks, records which source missed the match.
@@ -311,7 +312,8 @@ The full design, including what Triad buys for each change, is in [docs/design.m
 - **Policy (16 tests):** look-alike and homoglyph domains, display-name spoofs, Reply-To diversions, payees that aren't the seller, substitute and sanctioned vessels, missing or wrong-entity evidence never clearing even after a confirmed callback, a confirmation through the sending mailbox not counting, and no out-of-band channel.
 - **Purchases (8):** nothing signed for a wrong destination, network, resource or over-cap quote; receipts must match the signed payer and amount; answers that name no company are unbound; disagreeing sources hold; OFAC catches what a ranked answer missed, by alias and by IMO.
 - **Evidence (4):** key-order independence, tamper detection, receipts required, Web Crypto and Node agree, and the callback re-decision (confirm clears, deny blocks, a block takes no callback).
-- **Escrows (7 Foundry, 7 LiteSVM, 3 vectors):** the signed payee paid once, any change to a signed authorization refused, expired authorizations, funding once per shipment, refunds only by the buyer after the deadline and never after release, fuzzed payees, an ed25519 instruction that borrows its message from elsewhere, and the same signed message across all three languages.
+- **Escrows (8 Foundry, 9 LiteSVM, 4 vectors):** the signed payee paid once, any change to a signed authorization refused, expired authorizations, funding once per shipment, a shipment id funded first by someone else blocking nobody, refunds only by the buyer after the deadline and never after release, fuzzed payees, an ed25519 instruction that borrows its message from elsewhere, and the same signed message and escrow address across all three languages.
+- **Network switch (9):** an unknown network name is refused. Each chain has one rail per network. Mainnet sells only on mainnet chains. Mainnet buys nothing until Telegraph is configured, and refuses dev nodes, plain http and testnet chain ids. A node offering its testnet escrow is refused under mainnet pins. A testnet RPC setting never carries over to mainnet.
 - **Live:** the Sovcomflot block, a Sepolia release, and the console's live runs, callbacks and releases, all against Telegraph's testnet node.
 
 ## Limits
@@ -320,7 +322,71 @@ The full design, including what Triad buys for each change, is in [docs/design.m
 - **Telegraph answers can be wrong,** which is why required checks need two sources and sanctions are anchored on the official list. Triad doesn't re-verify sources beyond that.
 - **The callback is recorded by you.** Triad tells you whom to call and on which number, but it can't hear the call; the evidence file records who answered and that the answer was entered in the app.
 - **The verifier judges what Triad can buy.** Sanctions claims are judged as listed or not listed on the lists Triad checks, so a claim about one particular list is judged the same way; registry claims as active or not. Amounts, dates and references are checked against the records the agent was given. Anything else is reported as resting on the agent alone, never passed.
-- **Testnets only:** Sepolia and Solana devnet, test USDC. Console runs are scaled to 0.01 test USDC.
+- **Testnets only, for now:** Sepolia and Solana devnet, test USDC. Console runs are scaled to 0.01 test USDC. Mainnet is one setting away (below).
+
+## Mainnet readiness
+
+Triad runs on testnet until Telegraph's mainnet opens. Moving it is one setting, `TRIAD_NETWORK=mainnet`, and the settings below. The app, CLI, MCP server and scripts all read that same setting. Anything other than `testnet` or `mainnet` stops them at startup.
+
+| | Testnet (live today) | Mainnet |
+|---|---|---|
+| Buying checks from Telegraph | escrow on Sepolia, Diamond `0x72a7…a08b`; x402 on Solana devnet | escrow on Ethereum (`eip155:1`, Circle USDC), Diamond from `TELEGRAPH_DIAMOND`; x402 on Solana mainnet |
+| Releasing trade payments | `ShipmentEscrow` on Sepolia, `triad_escrow` on Solana devnet | the same contracts on Ethereum and Solana, recorded in `deployments/ethereum.json` and `deployments/solana.json` |
+| Selling checks to agents | Solana devnet (x402.org), Monad testnet (molandak) | Solana (PayAI), Monad `eip155:143` (molandak), Circle USDC on both |
+
+Every mainnet address above was checked on-chain: the USDC contracts' name, version and decimals, and each facilitator's `/supported` list.
+
+**What fails closed on mainnet**
+
+- **Telegraph not configured:** Triad buys nothing until `TELEGRAPH_NODE` and `TELEGRAPH_DIAMOND` are set to what Telegraph publishes at launch. A dev node, a plain-http URL or a testnet chain id in those settings is refused.
+- **Testnet offers:** before anything is signed, a 402 offer is matched against the mainnet pins. A node that offers its Sepolia escrow is refused, and so is any offer above the per-call cap.
+- **Testnet keys:** the deployed app reads keys only from its environment. The CLI reads `.secrets/mainnet/`. Neither ever touches the testnet keys in `.secrets/`.
+- **Testnet scenarios:** the CLI refuses to fund or release a shipment whose payout rail belongs to the other network.
+- **Selling:** nothing is sold until `TRIAD_X402_PAY_TO` and `TRIAD_MONAD_PAY_TO` name real wallets, and free checks drop to zero. With neither set, the paid API answers 503 instead of sending payments to a default address.
+- **Attack-lab releases:** off unless `TRIAD_PUBLIC_RELEASE=on`.
+- **Spend:** the prepaid Telegraph escrow balance is the hard ceiling on what Triad can spend.
+
+**Settings**
+
+| Setting | Needed on mainnet | What it does |
+|---|---|---|
+| `TRIAD_NETWORK` | `mainnet` | the one switch; defaults to `testnet` |
+| `TELEGRAPH_NODE`, `TELEGRAPH_DIAMOND` | yes, from Telegraph | the node to buy from and the escrow contract it pays into |
+| `TELEGRAPH_ESCROW_NETWORK`, `TELEGRAPH_USDC` | only if not Ethereum and Circle USDC | where Telegraph's escrow lives |
+| `TELEGRAPH_MAX_CALL_UUSDC` | optional | the most one call may cost, in micro-USDC (default 50000) |
+| `TRIAD_EVM_OPERATOR_KEY`, `TRIAD_EVM_RELEASE_OFFICER_KEY`, `TRIAD_EVM_ISSUER_KEY` | yes | fresh mainnet keys, never the testnet ones |
+| `TRIAD_X402_PAY_TO`, `TRIAD_MONAD_PAY_TO` | to sell checks | Triad's receiving wallets on Solana and Monad |
+| `TRIAD_PRICE`, `TRIAD_FREE_PER_DAY` | optional | price per paid check ($0.05) and free checks a day (0 on mainnet) |
+| `TRIAD_PUBLIC_RELEASE` | optional | `on` lets the attack lab release real funds |
+| `ETHEREUM_RPC_URL`, `SOLANA_MAINNET_RPC_URL`, `MONAD_RPC_URL` | recommended | your own RPCs instead of public ones |
+
+**The preflight.** `pnpm network:check` checks a network from end to end without spending anything. It reads Telegraph's 402 challenge and runs it through the same offer checks a purchase uses. It confirms the Diamond takes the pinned USDC, reads the operator's escrow balance, asks each facilitator what it settles, and reads each USDC contract and both escrows on-chain. It prints addresses only, never keys, and exits non-zero on any failure. Testnet today:
+
+```
+Triad on testnet
+PASS    telegraph  https://devnode.telegraphprotocol.com offers escrow on eip155:11155111 to Diamond 0x72a7…a08b, 0.01 USDC a call (cap 0.05)
+PASS    telegraph  Diamond is deployed and takes USDC 0xcc19…Ae17, as pinned
+PASS    selling    Monad testnet: x402-facilitator.molandak.org settles it; USDC 0x534b…43A3 checked on chain
+PASS    release    ShipmentEscrow 0x1e18…b977 is live on Ethereum Sepolia
+…
+13 pass, 0 pending, 0 fail
+```
+
+Mainnet today shows 2 pass, 8 pending and 0 fail. Both mainnet selling networks pass. The 8 pending items are the steps below.
+
+**Going live, in order**
+
+1. Set `TELEGRAPH_NODE` and `TELEGRAPH_DIAMOND` from Telegraph's published addresses.
+2. Generate fresh keys with `TRIAD_NETWORK=mainnet pnpm keys`. It writes owner-only files to `.secrets/mainnet/` for the CLI and scripts. Put the same keys in the deployment's environment for the app.
+3. Deploy the escrows:
+   - Ethereum: `TRIAD_NETWORK=mainnet node --import tsx scripts/deploy/evm.ts`. This is a dry run that prints the cost. Add `--send --mainnet` to deploy.
+   - Solana: `anchor deploy --provider.cluster mainnet`, then record it in `deployments/solana.json`.
+4. Fund Triad's Telegraph escrow: `TRIAD_NETWORK=mainnet pnpm telegraph:deposit --from .secrets/mainnet/evm-operator.json --usdc <amount>`. This is a dry run. Add `--send` to deposit.
+5. Set the receiving wallets.
+6. Run `TRIAD_NETWORK=mainnet pnpm network:check` until it reports no pending items and no failures.
+7. Build the app with `TRIAD_NETWORK=mainnet`. The page footer, token labels, explorer links and the ledger's Telegraph link all follow the setting.
+
+**Fixed before mainnet:** our own review found that someone watching a `fund` transaction could fund the same shipment id first and block the buyer's escrow. That was a denial of service, not a way to take money. Both escrows now key each escrow by buyer and shipment, with a test on each chain. On 30 November they were redeployed on testnet: a [new Sepolia contract](https://sepolia.etherscan.io/address/0x1e18b3ce3a079f4ef0ccd93870de6d756e76b977) and the Solana program upgraded in place. Both were released live.
 
 ## Run it from source
 

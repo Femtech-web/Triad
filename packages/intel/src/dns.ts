@@ -5,6 +5,7 @@ import { Agent, setGlobalDispatcher } from 'undici';
 // Opt-in (TELEGRAPH_DNS=google) for networks whose resolver returns unreachable addresses for Telegraph's node, as
 // observed on 24 Nov 2026. Only the node's name is resolved through Google's public DNS; TLS and the host are unchanged.
 const PERMITTED = new Set(['devnode.telegraphprotocol.com']);
+if (process.env.TELEGRAPH_NODE && URL.canParse(process.env.TELEGRAPH_NODE)) PERMITTED.add(new URL(process.env.TELEGRAPH_NODE).hostname);
 
 if (process.env.TELEGRAPH_DNS === 'google') {
   setGlobalDispatcher(new Agent({ autoSelectFamily: true, autoSelectFamilyAttemptTimeout: 250, connect: {

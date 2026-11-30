@@ -31,6 +31,7 @@ export const DOC_GROUPS: DocGroup[] = [
   ] },
   { label: 'Build', items: [
     { slug: 'self-hosting', title: 'Run it yourself', blurb: 'from source, with your own keys' },
+    { slug: 'mainnet', title: 'Going to mainnet', blurb: 'one setting, a preflight, and what fails closed' },
   ] },
 ];
 

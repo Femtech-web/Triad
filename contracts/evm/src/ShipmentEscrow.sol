@@ -9,7 +9,8 @@ import {ECDSA} from "@openzeppelin/contracts/utils/cryptography/ECDSA.sol";
 /// @title ShipmentEscrow
 /// @notice Holds a buyer's payment for one shipment until the shipment's release officer signs an EIP-712
 ///         authorization naming the exact payee, the full amount and the hash of the evidence file behind the
-///         decision. Anyone may submit the authorization. Each shipment is released or refunded once.
+///         decision. Anyone may submit the authorization. Escrows are held per buyer, so nobody can take a buyer's
+///         shipment id by funding it first; each is released or refunded once.
 contract ShipmentEscrow is EIP712 {
     using SafeERC20 for IERC20;
 
@@ -32,10 +33,10 @@ contract ShipmentEscrow is EIP712 {
     bytes32 public constant RELEASE_TYPEHASH =
         keccak256("Release(bytes32 shipmentId,address payee,uint256 amount,bytes32 evidenceHash,uint64 validUntil)");
 
-    mapping(bytes32 shipmentId => Escrow) public escrows;
+    mapping(address buyer => mapping(bytes32 shipmentId => Escrow)) public escrows;
 
     event Funded(bytes32 indexed shipmentId, address indexed buyer, address token, uint256 amount, address releaseOfficer, uint64 refundAfter);
-    event Released(bytes32 indexed shipmentId, address indexed payee, uint256 amount, bytes32 evidenceHash);
+    event Released(bytes32 indexed shipmentId, address indexed buyer, address indexed payee, uint256 amount, bytes32 evidenceHash);
     event Refunded(bytes32 indexed shipmentId, address indexed buyer, uint256 amount);
 
     error AlreadyFunded();
@@ -43,38 +44,36 @@ contract ShipmentEscrow is EIP712 {
     error NotFunded();
     error AuthorizationExpired();
     error NotReleaseOfficer();
-    error NotBuyer();
     error RefundTooEarly();
 
     constructor() EIP712("Triad ShipmentEscrow", "1") {}
 
     /// @notice Locks `amount` of `token` from the caller for `shipmentId`.
     function fund(bytes32 shipmentId, IERC20 token, uint256 amount, address releaseOfficer, uint64 refundAfter) external {
-        if (escrows[shipmentId].state != State.None) revert AlreadyFunded();
+        if (escrows[msg.sender][shipmentId].state != State.None) revert AlreadyFunded();
         if (amount == 0 || address(token) == address(0) || releaseOfficer == address(0) || refundAfter <= block.timestamp) revert InvalidEscrow();
-        escrows[shipmentId] = Escrow({
+        escrows[msg.sender][shipmentId] = Escrow({
             buyer: msg.sender, token: token, amount: amount, releaseOfficer: releaseOfficer, refundAfter: refundAfter, state: State.Funded
         });
         emit Funded(shipmentId, msg.sender, address(token), amount, releaseOfficer, refundAfter);
         token.safeTransferFrom(msg.sender, address(this), amount);
     }
 
-    /// @notice Pays the full escrow to `payee` if the release officer signed exactly this payee, amount and evidence.
-    function release(bytes32 shipmentId, address payee, bytes32 evidenceHash, uint64 validUntil, bytes calldata signature) external {
-        Escrow storage e = escrows[shipmentId];
+    /// @notice Pays `buyer`'s escrow in full to `payee` if the release officer signed exactly this payee, amount and evidence.
+    function release(address buyer, bytes32 shipmentId, address payee, bytes32 evidenceHash, uint64 validUntil, bytes calldata signature) external {
+        Escrow storage e = escrows[buyer][shipmentId];
         if (e.state != State.Funded) revert NotFunded();
         if (block.timestamp > validUntil) revert AuthorizationExpired();
         if (ECDSA.recover(releaseDigest(shipmentId, payee, e.amount, evidenceHash, validUntil), signature) != e.releaseOfficer) revert NotReleaseOfficer();
         e.state = State.Released;
-        emit Released(shipmentId, payee, e.amount, evidenceHash);
+        emit Released(shipmentId, buyer, payee, e.amount, evidenceHash);
         e.token.safeTransfer(payee, e.amount);
     }
 
-    /// @notice Returns the escrow to the buyer after `refundAfter` if it was never released.
+    /// @notice Returns the caller's escrow to them after `refundAfter` if it was never released.
     function refund(bytes32 shipmentId) external {
-        Escrow storage e = escrows[shipmentId];
+        Escrow storage e = escrows[msg.sender][shipmentId];
         if (e.state != State.Funded) revert NotFunded();
-        if (msg.sender != e.buyer) revert NotBuyer();
         if (block.timestamp < e.refundAfter) revert RefundTooEarly();
         e.state = State.Refunded;
         emit Refunded(shipmentId, e.buyer, e.amount);

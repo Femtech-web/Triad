@@ -4,6 +4,7 @@ import { Bricolage_Grotesque, Instrument_Sans, JetBrains_Mono } from 'next/font/
 import { Mark } from '@/components/mark';
 import { Nav } from '@/components/nav';
 import { Reveal } from '@/components/reveal';
+import { TESTNET } from '@/lib/network';
 import './globals.css';
 
 const display = Bricolage_Grotesque({ subsets: ['latin'], axes: ['opsz'], variable: '--font-display' });
@@ -30,7 +31,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Reveal />
         <footer className="footer">
           <div className="wrap">
-            <span>Triad · built on Telegraph for Hackathon Season II, Mission 08. Testnets only: Ethereum Sepolia and Solana devnet.</span>
+            <span>Triad · built on Telegraph for Hackathon Season II, Mission 08. {TESTNET ? 'Testnets only: Ethereum Sepolia and Solana devnet.' : 'On mainnet: Ethereum and Solana.'}</span>
             <nav aria-label="Footer">
               <Link href="/check">Check a payment</Link>
               <Link href="/console">Attack lab</Link>

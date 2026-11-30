@@ -1,23 +1,21 @@
 import { headline, nextSteps } from '@/lib/plain';
 import { ConsoleError, runCheck } from '@/lib/server/console';
 import { allow, clientOf, LiveUnavailable } from '@/lib/server/runtime';
-import { paymentRequired, PRICE, settle, verify } from '@/lib/server/sell';
+import { FREE_PER_DAY, paymentRequired, PRICE, priceNote, settle, verify } from '@/lib/server/sell';
 
 export const runtime = 'nodejs';
 export const maxDuration = 180;
 
-const FREE_PER_DAY = 5;
-
 // The agent endpoint: the same input as the web check, a plain-language answer, and the signed evidence. Each address
-// gets five free checks a day; after that a check costs $0.05 over x402 on Solana devnet or Monad testnet, settled only
-// when a decision was made.
+// gets a free allowance (five a day on testnet, none on mainnet); after that a check costs $0.05 over x402 on Solana or
+// Monad, settled only when a decision was made.
 export async function POST(request: Request) {
   let body: unknown;
   try { body = await request.json(); } catch { return Response.json({ error: 'The request is not valid JSON.' }, { status: 400 }); }
   const header = request.headers.get('payment-signature');
   const payment = header ? await verify(header) : null;
   if (payment && 'error' in payment) return paymentRequired(request.url, payment.error);
-  if (!payment && !allow('agent-free', clientOf(request), FREE_PER_DAY, 86_400_000)) return paymentRequired(request.url, `The free allowance (${FREE_PER_DAY} a day) is used; each further check costs ${PRICE}.`);
+  if (!payment && !allow('agent-free', clientOf(request), FREE_PER_DAY, 86_400_000)) return paymentRequired(request.url, priceNote('check'));
   if (!allow('agent', clientOf(request), 30)) return Response.json({ error: 'At most 30 checks an hour from one address.' }, { status: 429 });
 
   try {

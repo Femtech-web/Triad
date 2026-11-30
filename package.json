@@ -19,6 +19,7 @@
     "web": "pnpm web:sync && pnpm --filter @triad/web dev",
     "web:build": "pnpm web:sync && pnpm --filter @triad/web build",
     "telegraph:deposit": "node --import tsx scripts/ops/telegraph-deposit.ts",
+    "network:check": "node --env-file-if-exists=.env --import tsx scripts/ops/network-check.ts",
     "triad": "node --env-file-if-exists=.env --import tsx apps/cli/src/main.ts",
     "ofac": "node --import tsx scripts/ops/ofac-refresh.ts",
     "bench:roi": "node --import tsx scripts/bench/roi.ts",

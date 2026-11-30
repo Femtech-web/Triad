@@ -2,20 +2,23 @@
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
 import { z } from 'zod';
+import { networkMode } from '@triad/core';
 import { createTriadClient, verifyEvidenceFile } from './client.js';
 import { screenInput, verifyWork } from './verifier.js';
 
 // Triad for agents over MCP (stdio). An agent about to pay a supplier, or release cargo, on a changed instruction asks
 // check_payment_change first; if Triad holds for a callback, a person makes the call and the agent records the answer.
 //   TRIAD_URL           the Triad app (default: the live testnet deployment)
-//   TRIAD_PAYER_KEYFILE optional payer for $0.05 a check once the free allowance is used: a Solana devnet keypair with
-//                       devnet USDC, or an EVM key file ({ "private_key": "0x..." }) with test USDC on Monad testnet
+//   TRIAD_NETWORK       testnet (default) or mainnet: where the payer pays, matching the Triad app it calls
+//   TRIAD_PAYER_KEYFILE optional payer for $0.05 a check once the free allowance is used: a Solana keypair, or an EVM
+//                       key file ({ "private_key": "0x..." }) for Monad, holding USDC on TRIAD_NETWORK
 //   OPENROUTER_API_KEY  for verify_agent_work, which reads an agent's answer with Tencent Hunyuan
 
 const client = createTriadClient({
   baseUrl: (process.env.TRIAD_URL ?? 'https://triad-five-steel.vercel.app').replace(/\/$/, ''),
   ...(process.env.TRIAD_PAYER_KEYFILE ? { payerKeyFile: process.env.TRIAD_PAYER_KEYFILE } : {}),
   ...(process.env.SOLANA_RPC_URL ? { rpcUrl: process.env.SOLANA_RPC_URL } : {}),
+  network: networkMode(process.env.TRIAD_NETWORK),
 });
 const server = new McpServer({ name: 'triad', version: '0.1.0' });
 const json = (value: unknown) => ({ content: [{ type: 'text' as const, text: JSON.stringify(value, null, 2) }] });

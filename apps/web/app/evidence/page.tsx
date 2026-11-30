@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { Pager, pageParam } from '@/components/pager';
 import { Verdict } from '@/components/verdict';
 import { decisions, releases } from '@/lib/data';
 import { short, usdc } from '@/lib/format';
@@ -12,8 +13,12 @@ export const metadata: Metadata = { title: 'Evidence · Triad' };
 // Resolve the issuer only after production runtime secrets are available.
 export const dynamic = 'force-dynamic';
 
-export default function EvidenceIndex() {
+const PER_PAGE = 25;
+
+export default async function EvidenceIndex({ searchParams }: { searchParams: Promise<{ page?: string | string[] }> }) {
   const all = decisions().sort((a, b) => b.evidence.generatedAt.localeCompare(a.evidence.generatedAt));
+  const pages = Math.max(1, Math.ceil(all.length / PER_PAGE));
+  const page = Math.min(pageParam((await searchParams).page), pages);
   const released = new Map(releases().map((r) => [r.authorization.evidenceHash.toLowerCase(), r]));
   return (
     <>
@@ -27,7 +32,7 @@ export default function EvidenceIndex() {
         <DropVerify issuer={issuerAddress()} />
       </section>
 
-      <section className={`wrap ${s.table}`}>
+      <section id="notes" className={`wrap ${s.table}`}>
         <div className={s.tableHead}>
           <h2 className="h2">On record</h2>
           <span className="muted">{all.length} notes</span>
@@ -37,7 +42,7 @@ export default function EvidenceIndex() {
             <table>
               <thead><tr><th>Decided (UTC)</th><th>Case</th><th>Decision</th><th>Paid checks</th><th>Note</th><th>Released</th></tr></thead>
               <tbody>
-                {all.map((d) => {
+                {all.slice((page - 1) * PER_PAGE, page * PER_PAGE).map((d) => {
                   const release = released.get(d.evidence_sha256.toLowerCase());
                   return (
                     <tr key={d.file}>
@@ -54,6 +59,7 @@ export default function EvidenceIndex() {
             </table>
           </div>
         ) : <p className="muted">No decisions recorded yet.</p>}
+        <Pager path="/evidence" anchor="notes" page={page} pages={pages} />
       </section>
     </>
   );

@@ -1,17 +1,17 @@
 import { RULES } from '@triad/core';
 import type { CheckOutcome, CheckRequest, SourceAnswer } from '@triad/core';
 import type { Attestation, EvidenceFile } from '@triad/evidence/canonical';
-import { checkTitle, EFFECT_LABEL, EFFECT_TONE, short, SOLANA_TX, STATUS_LABEL, statusTone, usdc } from '@/lib/format';
+import { checkTitle, EFFECT_LABEL, EFFECT_TONE, PURCHASE_RAIL, purchaseToken, settlementUrl, short, signalUrl, STATUS_LABEL, statusTone, usdc } from '@/lib/format';
 import { Verdict } from './verdict';
 import { VerifyBadge } from './verify-badge';
 import { NoteLine } from './note';
 import s from './evidence.module.css';
 
 // Telegraph's node keeps every paid answer under its signal hash: the Miner, the Intent, the answer and the payment.
-const SIGNAL = (hash: string) => `https://devnode.telegraphprotocol.com/engine/v1/signal/${hash}`;
-
 function Source({ source }: { source: SourceAnswer }) {
   const p = source.purchase;
+  const signal = p && signalUrl(p);
+  const settlement = p && settlementUrl(p);
   return (
     <li className={s.source}>
       <div className={s.sourceHead}>
@@ -21,11 +21,11 @@ function Source({ source }: { source: SourceAnswer }) {
       <p className={s.detail}>{source.detail}</p>
       {p && (
         <dl className={s.receipt}>
-          <dt>Paid</dt><dd>{usdc(p.amountUusdc)} · {p.rail === 'sepolia-escrow' ? 'Sepolia escrow' : p.rail === 'solana-x402' ? 'Solana x402' : 'Base x402'} · {(p.latencyMs / 1000).toFixed(1)} s</dd>
+          <dt>Paid</dt><dd>{usdc(p.amountUusdc, purchaseToken(p))} · {PURCHASE_RAIL[p.rail].label} · {(p.latencyMs / 1000).toFixed(1)} s</dd>
           {p.minerId && <><dt>Miner</dt><dd className="mono">{p.minerId}</dd></>}
           <dt>Receipt</dt><dd className="mono" title={p.receiptHash ?? ''}>{p.receiptHash ? short(p.receiptHash, 12, 8) : 'none'}</dd>
-          <dt>Signal</dt><dd>{p.signalHash ? <a className="mono" href={SIGNAL(p.signalHash)} target="_blank" rel="noreferrer" title="Telegraph's own record of this answer">{short(p.signalHash, 12, 8)} ↗</a> : <span className="mono">none</span>}</dd>
-          {p.settlementTx && <><dt>Payment</dt><dd><a className="mono" href={SOLANA_TX(p.settlementTx)} target="_blank" rel="noreferrer">{short(p.settlementTx, 10, 6)}</a></dd></>}
+          <dt>Signal</dt><dd>{p.signalHash && signal ? <a className="mono" href={signal} target="_blank" rel="noreferrer" title="Telegraph's own record of this answer">{short(p.signalHash, 12, 8)} ↗</a> : <span className="mono">{p.signalHash ? short(p.signalHash, 12, 8) : 'none'}</span>}</dd>
+          {p.settlementTx && settlement && <><dt>Payment</dt><dd><a className="mono" href={settlement} target="_blank" rel="noreferrer">{short(p.settlementTx, 10, 6)}</a></dd></>}
         </dl>
       )}
       {source.snapshot && (
@@ -83,7 +83,7 @@ export function EvidenceView({ evidence, hash, compact, attestation, issuer }: {
         <dt>Pays</dt><dd>{shipment.seller.legalName} · {shipment.reference}{shipment.commodity !== 'Goods or services' ? ` · ${shipment.commodity}, ${shipment.quantity}` : ''}</dd>
         <dt>Instruction</dt><dd>{instruction.channel.displayName} <span className="mono muted">&lt;{instruction.channel.from}&gt;</span>{instruction.channel.replyTo ? <>, reply-to <span className="mono muted">{instruction.channel.replyTo}</span></> : null}</dd>
         <dt>Sender</dt><dd>{changeSet.sender.domain?.reason ?? 'The record has no trusted domain'}</dd>
-        <dt>Paid checks</dt><dd>{evidence.cost.purchases} purchases, {usdc(evidence.cost.telegraphUusdc)}</dd>
+        <dt>Paid checks</dt><dd>{evidence.cost.purchases} purchases, {usdc(evidence.cost.telegraphUusdc, evidence.provenance.network === 'testnet' ? 'test USDC' : 'USDC')}</dd>
         <dt>Synthetic</dt><dd className="muted">{evidence.provenance.synthetic.join('; ') || 'nothing'}</dd>
       </dl>
 

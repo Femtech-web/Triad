@@ -6,6 +6,7 @@
 //   ... src/verify.ts --resume <stamp> [--reread]   (finish a run, or judge it again; its answers and screenings are kept)
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
+import { networkMode } from '@triad/core';
 import { createTriadClient } from './client.js';
 import type { ScreenAnswer } from './client.js';
 import { askHunyuan } from './hunyuan.js';
@@ -35,6 +36,7 @@ const triad = createTriadClient({
   baseUrl: base,
   ...(process.env.TRIAD_PAYER_KEYFILE ? { payerKeyFile: process.env.TRIAD_PAYER_KEYFILE } : {}),
   ...(process.env.SOLANA_RPC_URL ? { rpcUrl: process.env.SOLANA_RPC_URL } : {}),
+  network: networkMode(process.env.TRIAD_NETWORK),
 });
 const root = resolve(import.meta.dirname, '../../..');
 const outDir = resolve(root, 'docs/results/verification');

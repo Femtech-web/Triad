@@ -1,0 +1,18 @@
+{
+  "rail": "sepolia",
+  "escrow": "0x1e18b3ce3a079f4ef0ccd93870de6d756e76b977",
+  "transaction": "0x7ece52a0267bea9bf2168d64e3c2a61b297e5fcc03f483f955571413b388204e",
+  "explorer": "https://sepolia.etherscan.io/tx/0x7ece52a0267bea9bf2168d64e3c2a61b297e5fcc03f483f955571413b388204e",
+  "evidenceFile": "2026-11-25T0507Z-release-on-schedule-sepolia.json",
+  "authorization": {
+    "rail": "sepolia",
+    "shipmentKey": "0x6f6a7e144a40c507c28079543ec74d2f977c16e6c9c4a64005368855948b0505",
+    "payee": "0x55DC7481b7EAdB5E01b692de36E78aD8E2F5F945",
+    "amount": "1000000",
+    "evidenceHash": "0x75ec263ece75c27546a316ce6c9efcd93652a122551eab724ebb21fa4ff00f09",
+    "validUntil": 1796080810,
+    "signer": "0x152661B3192173Fd6CD7801C8F2241654F8270f4",
+    "signature": "0xf300107954f364229f8c2a59f31291675e63289b1d2872a01e9027b97af8a1fd37bca6bf1e2f69e203e29b4205a4d5d738f87e7d24ee3c97db6704b0abbb28951b"
+  },
+  "releasedAt": "2026-11-30T23:05:16.320Z"
+}

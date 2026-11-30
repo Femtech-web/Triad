@@ -1,7 +1,8 @@
 // Plain words for what Triad's evidence holds, shared by the agents that write for people.
+import { SELL_NETWORKS } from '@triad/core';
 import type { Issued } from './client.js';
 
-export const NETWORKS: Record<string, string> = { 'eip155:10143': 'Monad testnet (eip155:10143)', 'solana:EtWTRABZaYq6iMfeYKouRu166VU2xqa1': 'Solana devnet' };
+export const NETWORKS: Record<string, string> = Object.fromEntries(Object.values(SELL_NETWORKS).flat().map((n) => [n.network, n.chain === 'evm' ? `${n.name} (${n.network})` : n.name]));
 export const VERDICT = { CLEAR: 'Release', HOLD: 'Hold', BLOCK: 'Stop' } as const;
 export const ADVICE = { CLEAR: 'Proceed.', HOLD: 'Do not proceed yet.', BLOCK: 'Do not proceed.' } as const;
 export const EFFECTS: Record<string, string> = { block: 'stops the decision', hold_callback: 'needs the trusted contact to confirm', hold_evidence: 'needs more evidence' };

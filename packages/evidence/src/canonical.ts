@@ -1,4 +1,4 @@
-import type { ChangeSet, CheckOutcome, CheckRequest, Decision, Instruction, Shipment } from '@triad/core';
+import type { ChangeSet, CheckOutcome, CheckRequest, Decision, Instruction, NetworkMode, Shipment } from '@triad/core';
 
 // The evidence file is what a release authorization signs and the escrow stores: canonical JSON hashed with SHA-256.
 // Canonical means sorted object keys, no insignificant whitespace, and no undefined values, so anyone recomputes
@@ -10,7 +10,7 @@ export interface EvidenceFile {
   format: typeof EVIDENCE_FORMAT;
   generatedAt: string;
   // States plainly what is synthetic: the scenario's parties, or nothing.
-  provenance: { scenario: string | null; synthetic: string[]; network: 'testnet' };
+  provenance: { scenario: string | null; synthetic: string[]; network: NetworkMode };
   shipment: Shipment;
   instruction: Instruction;
   changeSet: ChangeSet;

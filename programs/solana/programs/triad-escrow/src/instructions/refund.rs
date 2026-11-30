@@ -16,7 +16,7 @@ pub struct Refunded {
 pub struct Refund<'info> {
     #[account(mut)]
     pub buyer: Signer<'info>,
-    #[account(mut, seeds = [ESCROW_SEED, shipment_id.as_ref()], bump = escrow.bump, has_one = mint, constraint = escrow.buyer == buyer.key() @ EscrowError::NotBuyer)]
+    #[account(mut, seeds = [ESCROW_SEED, buyer.key().as_ref(), shipment_id.as_ref()], bump = escrow.bump, has_one = mint, constraint = escrow.buyer == buyer.key() @ EscrowError::NotBuyer)]
     pub escrow: Account<'info, Escrow>,
     pub mint: InterfaceAccount<'info, Mint>,
     #[account(mut, associated_token::mint = mint, associated_token::authority = escrow, associated_token::token_program = token_program)]
@@ -32,7 +32,7 @@ pub fn handler(ctx: Context<Refund>, shipment_id: [u8; 32]) -> Result<()> {
     require!(Clock::get()?.unix_timestamp >= escrow.refund_after, EscrowError::RefundTooEarly);
 
     let amount = escrow.amount;
-    let seeds: &[&[u8]] = &[ESCROW_SEED, shipment_id.as_ref(), &[escrow.bump]];
+    let seeds: &[&[u8]] = &[ESCROW_SEED, escrow.buyer.as_ref(), shipment_id.as_ref(), &[escrow.bump]];
     let signer = &[seeds];
     transfer_checked(
         CpiContext::new_with_signer(ctx.accounts.token_program.key(), TransferChecked {

@@ -7,7 +7,7 @@
 //   node --import tsx src/assure.ts --memo <record.json> ...   (rewrite the memo from a kept record; nothing is paid)
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
-import { decide } from '@triad/core';
+import { decide, networkMode } from '@triad/core';
 import type { CallbackResult, Decision } from '@triad/core';
 import { createTriadClient } from './client.js';
 import type { Issued } from './client.js';
@@ -71,6 +71,7 @@ const triad = createTriadClient({
   baseUrl: base,
   ...(process.env.TRIAD_PAYER_KEYFILE ? { payerKeyFile: process.env.TRIAD_PAYER_KEYFILE } : {}),
   ...(process.env.SOLANA_RPC_URL ? { rpcUrl: process.env.SOLANA_RPC_URL } : {}),
+  network: networkMode(process.env.TRIAD_NETWORK),
 });
 
 function changeOf(r: Requested) {

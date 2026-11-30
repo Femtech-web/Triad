@@ -6,11 +6,12 @@ import { privateKeyToAccount } from 'viem/accounts';
 import type { Hex } from 'viem';
 import { attestationMessage } from '@triad/evidence/canonical';
 import type { Attestation } from '@triad/evidence/canonical';
-import { loadDirectory, loadSdnListCached, TELEGRAPH_TESTNET } from '@triad/intel';
-import type { MinerDirectory, SdnList } from '@triad/intel';
+import { loadDirectory, loadSdnListCached, telegraphProfile } from '@triad/intel';
+import type { MinerDirectory, SdnList, TelegraphProfile } from '@triad/intel';
+import { NETWORK } from '../network';
 import { onVercel } from './where';
 
-// What the console's server needs: its testnet keys, a seal for the evidence it issues, the OFAC snapshot it screens
+// What the console's server needs: its keys, a seal for the evidence it issues, the OFAC snapshot it screens
 // against, Telegraph's Miner directory, and a per-client rate limit. Keys come from the environment when deployed and
 // from the repository's owner-only .secrets files when run locally; neither ever reaches a response.
 
@@ -24,8 +25,9 @@ function evmKey(env: string, file: string): Hex | null {
     if (!HEX_KEY.test(fromEnv)) throw new Error(`${env} is not a private key.`);
     return fromEnv as Hex;
   }
+  // The repository's .secrets hold its testnet keys, so mainnet only signs with keys it was given explicitly.
   const path = join(ROOT, '.secrets', file);
-  if (!existsSync(path)) return null;
+  if (NETWORK === 'mainnet' || !existsSync(path)) return null;
   if ((lstatSync(path).mode & 0o077) !== 0) throw new Error(`${file} must be readable only by its owner.`);
   const key = (JSON.parse(readFileSync(path, 'utf8')) as { private_key?: string }).private_key;
   return key && HEX_KEY.test(key) ? (key as Hex) : null;
@@ -82,16 +84,23 @@ export function sdn(): Promise<SdnList> {
   return sdnList;
 }
 
+// What Telegraph is paid with on this deployment's network. On mainnet that waits for Telegraph's published node and
+// Diamond; until they are set, live runs say so instead of buying.
+export function telegraph(): TelegraphProfile {
+  try { return telegraphProfile(NETWORK); } catch (error) { throw new LiveUnavailable((error as Error).message); }
+}
+
 let directoryCache: { at: number; value: Promise<MinerDirectory> } | null = null;
 export function directory(): Promise<MinerDirectory> {
   if (!directoryCache || Date.now() - directoryCache.at > 10 * 60_000) {
-    const value = loadDirectory(TELEGRAPH_TESTNET.node).catch((error: Error) => { directoryCache = null; throw error; });
+    const value = loadDirectory(telegraph().node).catch((error: Error) => { directoryCache = null; throw error; });
     directoryCache = { at: Date.now(), value };
   }
   return directoryCache.value;
 }
 
-// Per instance and per client address: enough to stop a loop from draining the testnet wallets, not a quota system.
+// Per instance and per client address: enough to stop a loop from draining the wallets, not a quota system. On mainnet
+// the hard ceiling is the prepaid Telegraph escrow balance, which no request can spend past.
 const windows = new Map<string, number[]>();
 export function allow(bucket: string, client: string, limit: number, windowMs = 3_600_000): boolean {
   const key = `${bucket}:${client}`;

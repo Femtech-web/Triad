@@ -1,30 +1,29 @@
 import 'server-only';
 import { randomBytes } from 'node:crypto';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { createPublicClient, createWalletClient, http, isAddress } from 'viem';
 import type { Address, Hex } from 'viem';
-import { sepolia } from 'viem/chains';
-import { decide, detectChanges, instructionSchema, planChecks, screenChecks, shipmentSchema } from '@triad/core';
-import type { CheckOutcome, CheckRequest, Instruction, Shipment } from '@triad/core';
+import { decide, detectChanges, instructionSchema, planChecks, RAIL_INFO, railOf, screenChecks, shipmentSchema } from '@triad/core';
+import type { CheckOutcome, CheckRequest, Instruction, Rail, Shipment } from '@triad/core';
 import { buildEvidence, evidenceHash, withCallback } from '@triad/evidence';
 import type { Attestation, EvidenceFile } from '@triad/evidence';
-import { createEscrowClient, createEscrowTelegraphClient, gather, TELEGRAPH_TESTNET } from '@triad/intel';
-import { authorizeEvmRelease, createEvmSettlement, shipmentKey, toHex } from '@triad/settle';
+import { createEscrowClient, createEscrowTelegraphClient, escrowPolicy, gather } from '@triad/intel';
+import { authorizeEvmRelease, createEvmSettlement, releaseRails, shipmentKey, toHex } from '@triad/settle';
 import { consoleCase } from '../cases';
 import { CHECK_SYNTHETIC, checkInputSchema, screenInputSchema, screenSynthetic, toCase, toScreenCase } from '../check-model';
 import { evidenceByHash } from '../data';
 import { recordDecision, shareEvidence } from './ledger';
 import type { Step, Surface } from './ledger';
-import { attest, directory, operatorAccount, releaseOfficerAccount, sdn, seal, sealMatches } from './runtime';
+import { NETWORK, TOKEN } from '../network';
+import { attest, directory, LiveUnavailable, operatorAccount, releaseOfficerAccount, sdn, seal, sealMatches, telegraph } from './runtime';
 
 // Every console run is its own shipment: a fresh id, so its escrow can be funded and released once, and an amount
-// scaled to 0.01 test USDC, so the testnet wallets last. The evidence file says both.
+// scaled to 0.01 USDC, so the wallets last. The evidence file says both.
 const CONSOLE_AMOUNT = { value: '10000', currency: 'USDC', decimals: 6 } as const;
-const PRICE_UUSDC = 10_000n;
+// The run's budget per paid call; Telegraph's per-call cap is the profile's, TELEGRAPH_MAX_CALL_UUSDC on mainnet.
+const PRICE_UUSDC = BigInt(process.env.TRIAD_CALL_BUDGET_UUSDC ?? '10000');
 const MAX_CALLS = 16;
-const SEPOLIA_RPC = process.env.SEPOLIA_RPC_URL ?? 'https://ethereum-sepolia-rpc.publicnode.com';
-const SEPOLIA_TEST_USDC = '0xcc194e1a843B658526D0D5C431f670028582Ae17' as const;
 const AUTHORIZATION_TTL_SECONDS = 15 * 60;
 
 export class ConsoleError extends Error {
@@ -59,13 +58,17 @@ async function decideLive(shipment: Shipment, instruction: Instruction, provenan
 }
 
 function telegraphClient(maxCalls: number) {
+  const profile = telegraph();
   const operator = operatorAccount();
   return createEscrowTelegraphClient(createEscrowClient({
-    policy: { node: TELEGRAPH_TESTNET.node, network: TELEGRAPH_TESTNET.sepolia.network, diamond: TELEGRAPH_TESTNET.sepolia.diamond, maxCallUusdc: TELEGRAPH_TESTNET.maxCallUusdc },
+    policy: escrowPolicy(profile),
     signer: { address: operator.address, signMessage: (message: string) => operator.signMessage({ message }) },
     maxTotalUusdc: BigInt(maxCalls) * PRICE_UUSDC,
-  }));
+  }), profile.escrow.rail);
 }
+
+// The attack lab's cases are written on testnet rails; a live run on mainnet moves each onto the same chain's mainnet rail.
+const onNetwork = <T extends { rail: Rail }>(x: T): T => ({ ...x, rail: railOf(RAIL_INFO[x.rail].chain, NETWORK) });
 
 const invalid = (what: string, issues: { path: PropertyKey[]; message: string }[]) =>
   new ConsoleError(`The ${what} is not valid: ${issues.map((i) => `${i.path.join('.')} ${i.message}`).join('; ')}`);
@@ -79,12 +82,14 @@ export async function runLive(caseName: string, submitted: unknown, progress: Pr
 
   const officer = releaseOfficerAccount();
   const runId = randomBytes(5).toString('hex');
+  const payout = onNetwork(base.shipment.payout);
   const shipment = {
-    ...base.shipment, id: `console-${runId}`, amount: { ...CONSOLE_AMOUNT },
-    ...(base.shipment.payout.rail === 'sepolia' ? { releaseOfficer: { name: 'Triad console release desk', rail: 'sepolia' as const, publicKey: officer.address } } : {}),
+    ...base.shipment, id: `console-${runId}`, amount: { ...CONSOLE_AMOUNT }, payout,
+    releaseOfficer: RAIL_INFO[payout.rail].chain === 'evm' ? { name: 'Triad console release desk', rail: payout.rail, publicKey: officer.address } : onNetwork(base.shipment.releaseOfficer),
   };
-  const instruction: Instruction = { ...parsed.data, id: `ins-console-${runId}`, shipmentId: shipment.id };
-  return decideLive(shipment, instruction, { scenario: `console:${base.name}`, synthetic: [...base.synthetic, 'amount (scaled to 0.01 test USDC for the console)'], network: 'testnet' }, 'lab', progress);
+  const { payout: changed, ...changes } = parsed.data.changes;
+  const instruction: Instruction = { ...parsed.data, id: `ins-console-${runId}`, shipmentId: shipment.id, changes: { ...changes, ...(changed ? { payout: onNetwork(changed) } : {}) } };
+  return decideLive(shipment, instruction, { scenario: `console:${base.name}`, synthetic: [...base.synthetic, `amount (scaled to 0.01 ${TOKEN} for the console)`], network: NETWORK }, 'lab', progress);
 }
 
 // The everyday check: a record and an email described in plain fields. It decides, and never releases anything.
@@ -96,7 +101,7 @@ export async function runCheck(submitted: unknown, progress: Progress = {}): Pro
   const instruction = instructionSchema.safeParse(built.instruction);
   if (!shipment.success) throw invalid('record', shipment.error.issues);
   if (!instruction.success) throw invalid('email', instruction.error.issues);
-  return decideLive(shipment.data, instruction.data, { scenario: 'check', synthetic: CHECK_SYNTHETIC, network: 'testnet' }, 'check', progress);
+  return decideLive(shipment.data, instruction.data, { scenario: 'check', synthetic: CHECK_SYNTHETIC, network: NETWORK }, 'check', progress);
 }
 
 // A scheduled screening of a supplier already on record: the same registry and sanctions checks a change would buy, with
@@ -109,7 +114,7 @@ export async function runScreen(submitted: unknown, progress: Progress = {}): Pr
   const instruction = instructionSchema.safeParse(built.instruction);
   if (!shipment.success) throw invalid('record', shipment.error.issues);
   if (!instruction.success) throw invalid('screening', instruction.error.issues);
-  return decideLive(shipment.data, instruction.data, { scenario: 'screen', synthetic: screenSynthetic(parsed.data), network: 'testnet' }, 'check', progress, screenChecks(shipment.data.seller));
+  return decideLive(shipment.data, instruction.data, { scenario: 'screen', synthetic: screenSynthetic(parsed.data), network: NETWORK }, 'check', progress, screenChecks(shipment.data.seller));
 }
 
 // Evidence the server may build on: one it sealed, or one the repository records.
@@ -167,40 +172,46 @@ const serially = <T>(work: () => Promise<T>): Promise<T> => {
   return next;
 };
 
-export interface ConsoleRelease { rail: 'sepolia'; escrow: Address; shipmentKey: Hex; fundTx: Hex | null; releaseTx: Hex; explorer: string; payee: Address; amount: string; evidenceHash: string; signer: Address }
+export interface ConsoleRelease { rail: Rail; escrow: Address; shipmentKey: Hex; fundTx: Hex | null; fundExplorer: string | null; releaseTx: Hex; explorer: string; payee: Address; amount: string; evidenceHash: string; signer: Address }
 
-export async function releaseOnSepolia(input: { evidence: EvidenceFile; evidence_sha256: string; seal: string }): Promise<ConsoleRelease> {
+// Funds a live run's escrow and releases it on this network's EVM rail. On mainnet that moves real USDC, so the public
+// attack lab only does it when the deployment turns it on (TRIAD_PUBLIC_RELEASE=on).
+export async function releaseEscrow(input: { evidence: EvidenceFile; evidence_sha256: string; seal: string }): Promise<ConsoleRelease> {
   const evidence = trusted(input);
   const { shipment, instruction, decision } = evidence;
   if (decision.decision !== 'CLEAR') throw new ConsoleError(`The decision is ${decision.decision}; only CLEAR is released.`);
   if (!shipment.id.startsWith('console-')) throw new ConsoleError('Only shipments created by a live console run are funded and released here.');
+  if (NETWORK === 'mainnet' && process.env.TRIAD_PUBLIC_RELEASE !== 'on') throw new ConsoleError('Releases from the public attack lab are off on mainnet, since they would move real USDC. The decision and its signed evidence stand.', 403);
+  const { rail, chain, rpc, usdc, explorer } = releaseRails(NETWORK).evm;
   const payout = instruction.changes.payout ?? shipment.payout;
-  if (payout.rail !== 'sepolia' || !isAddress(payout.address)) throw new ConsoleError('This payout is not a Sepolia address.');
+  if (payout.rail !== rail || !isAddress(payout.address)) throw new ConsoleError(`This payout is not an ${RAIL_INFO[rail].name} address.`);
   const officer = releaseOfficerAccount();
   if (officer.address.toLowerCase() !== shipment.releaseOfficer.publicKey.toLowerCase()) throw new ConsoleError('This shipment names a different release officer.');
 
-  const { address: escrow } = JSON.parse(readFileSync(join(process.cwd(), 'data/deployments/sepolia.json'), 'utf8')) as { address: Address };
+  const record = join(process.cwd(), `data/deployments/${rail}.json`);
+  if (!existsSync(record)) throw new LiveUnavailable(`No ShipmentEscrow is deployed on ${RAIL_INFO[rail].name} yet.`);
+  const { address: escrow } = JSON.parse(readFileSync(record, 'utf8')) as { address: Address };
   const operator = operatorAccount();
-  const publicClient = createPublicClient({ chain: sepolia, transport: http(SEPOLIA_RPC) });
-  const wallet = createWalletClient({ account: operator, chain: sepolia, transport: http(SEPOLIA_RPC) });
+  const publicClient = createPublicClient({ chain, transport: http(rpc) });
+  const wallet = createWalletClient({ account: operator, chain, transport: http(rpc) });
   const settlement = createEvmSettlement({ publicClient, wallet, escrow });
   const key = toHex(shipmentKey(shipment.id));
 
   return serially(async () => {
-    let state = await settlement.read(key);
+    let state = await settlement.read(operator.address, key);
     if (state.state === 'Released' || state.state === 'Refunded') throw new ConsoleError(`This shipment's escrow is already ${state.state.toLowerCase()}.`, 409);
     let fundTx: Hex | null = null;
     if (state.state === 'None') {
       const amount = BigInt(shipment.amount.value);
-      fundTx = (await settlement.fund({ shipmentKey: key, token: SEPOLIA_TEST_USDC, amount, releaseOfficer: officer.address, refundAfter: BigInt(Math.floor(Date.now() / 1000) + 7 * 86_400) })).hash;
+      fundTx = (await settlement.fund({ shipmentKey: key, token: usdc, amount, releaseOfficer: officer.address, refundAfter: BigInt(Math.floor(Date.now() / 1000) + 7 * 86_400) })).hash;
       state = { ...state, state: 'Funded', amount };
     }
     const authorization = await authorizeEvmRelease(officer, {
-      chainId: sepolia.id, escrow, shipmentKey: key, payee: payout.address as Address, amount: state.amount,
+      chainId: chain.id, escrow, shipmentKey: key, payee: payout.address as Address, amount: state.amount,
       evidenceHash: input.evidence_sha256 as Hex, validUntil: BigInt(Math.floor(Date.now() / 1000) + AUTHORIZATION_TTL_SECONDS),
-    });
-    const tx = await settlement.release(authorization);
-    return { rail: 'sepolia', escrow, shipmentKey: key, fundTx, releaseTx: tx.hash, explorer: `https://sepolia.etherscan.io/tx/${tx.hash}`,
+    }, rail);
+    const tx = await settlement.release(authorization, operator.address);
+    return { rail, escrow, shipmentKey: key, fundTx, fundExplorer: fundTx ? explorer(fundTx) : null, releaseTx: tx.hash, explorer: explorer(tx.hash),
       payee: payout.address as Address, amount: state.amount.toString(), evidenceHash: input.evidence_sha256, signer: officer.address };
   });
 }
