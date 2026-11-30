@@ -1,0 +1,78 @@
+{
+  "run": "pre-payment check of a payment run, paid per check over x402",
+  "endpoint": "http://localhost:3100/api/v1/check",
+  "at": "2026-11-30T15:48:48.484Z",
+  "checks": 4,
+  "revenueUusdc": 200000,
+  "telegraphUusdc": 0,
+  "marginUusdc": 200000,
+  "stopped": [
+    "glencore-lookalike",
+    "antofagasta-pickup-agent"
+  ],
+  "held": [
+    "glencore-new-account"
+  ],
+  "released": [
+    "aurubis-as-agreed"
+  ],
+  "valueNotReleasedUsd": 9000000,
+  "results": [
+    {
+      "id": "glencore-lookalike",
+      "amountUsd": 2740000,
+      "decision": "BLOCK",
+      "headline": "Don’t pay. The email comes from a domain that imitates your supplier’s.",
+      "paidUusdc": 50000,
+      "network": "eip155:10143",
+      "payer": "0xACbEE52451eB8715CBCA857520f3ffdee24e8963",
+      "transaction": "0x0a604447198b38810a1b2da36cd474fa7341537dfa0f2aa350d446f8267f1c18",
+      "explorer": "https://testnet.monadscan.com/tx/0x0a604447198b38810a1b2da36cd474fa7341537dfa0f2aa350d446f8267f1c18",
+      "telegraphUusdc": 0,
+      "telegraphAnswers": 0,
+      "evidence_sha256": "0xaf98c286b8841ee69119eaecd91ad804c83ded8de9ded1160559a5f884e6099b"
+    },
+    {
+      "id": "glencore-new-account",
+      "amountUsd": 2740000,
+      "decision": "HOLD",
+      "headline": "Don’t pay yet. Confirm it with Glencore Treasury Desk first.",
+      "paidUusdc": 50000,
+      "network": "eip155:10143",
+      "payer": "0xACbEE52451eB8715CBCA857520f3ffdee24e8963",
+      "transaction": "0x1f7d6553b54bbc68bf7e987bb235c567407978002e5d10976351464ea7af2d42",
+      "explorer": "https://testnet.monadscan.com/tx/0x1f7d6553b54bbc68bf7e987bb235c567407978002e5d10976351464ea7af2d42",
+      "telegraphUusdc": 0,
+      "telegraphAnswers": 0,
+      "evidence_sha256": "0x4078ba7ab7fe41228c063d5ed609c022d3a77182161bcdffa0570918f5cdb705"
+    },
+    {
+      "id": "antofagasta-pickup-agent",
+      "amountUsd": 3520000,
+      "decision": "BLOCK",
+      "headline": "Don’t release. A party in this change is on a sanctions list.",
+      "paidUusdc": 50000,
+      "network": "eip155:10143",
+      "payer": "0xACbEE52451eB8715CBCA857520f3ffdee24e8963",
+      "transaction": "0x94b81dad71058d201be6b67e884c60ba642b4c1da261ef4ae1b3b6af0a63cb3c",
+      "explorer": "https://testnet.monadscan.com/tx/0x94b81dad71058d201be6b67e884c60ba642b4c1da261ef4ae1b3b6af0a63cb3c",
+      "telegraphUusdc": 0,
+      "telegraphAnswers": 0,
+      "evidence_sha256": "0x19afa1904e5d08fa47da10e5b87a1eed7ed263222dab1070e52b7eba135f0f67"
+    },
+    {
+      "id": "aurubis-as-agreed",
+      "amountUsd": 910000,
+      "decision": "CLEAR",
+      "headline": "Safe to pay as agreed. Nothing about where the money goes has changed.",
+      "paidUusdc": 50000,
+      "network": "eip155:10143",
+      "payer": "0xACbEE52451eB8715CBCA857520f3ffdee24e8963",
+      "transaction": "0x19dc71694beca2a040144e51d53fd1177a2248b32cccf039729a9ee5cb78ede6",
+      "explorer": "https://testnet.monadscan.com/tx/0x19dc71694beca2a040144e51d53fd1177a2248b32cccf039729a9ee5cb78ede6",
+      "telegraphUusdc": 0,
+      "telegraphAnswers": 0,
+      "evidence_sha256": "0xa30c9e7f1f04f89c4205e3a100e6bb588aa0b9af54d2993f72607dbcd9d659fa"
+    }
+  ]
+}

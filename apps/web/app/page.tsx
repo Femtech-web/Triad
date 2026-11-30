@@ -163,7 +163,7 @@ export default function Home() {
             <ul className={s.chainList}>
               <li><span className="label">Buys</span><span>Every Telegraph check, paid per answer over x402.{roi ? <> The benchmark bought {roi.spend.answers} answers for {roi.spend.usdc.toFixed(2)} USDC.</> : null}</span></li>
               <li><span className="label">Settles</span><span>The trade sits in the <span className="mono">triad_escrow</span> program; an ed25519 authorization naming the evidence hash releases it.{svm && <> <a className="mono" href={svm.explorer} target="_blank" rel="noreferrer">{short(svm.transaction, 6, 4)}</a></>}</span></li>
-              <li><span className="label">Sells</span><span>Its own checks to agents over x402, $0.05 each.{firstSale && <> First sale: <a className="mono" href={firstSale.explorer} target="_blank" rel="noreferrer">{short(firstSale.transaction, 6, 4)}</a></>}</span></li>
+              <li><span className="label">Sells</span><span>Its own checks to agents over x402, $0.05 each, also payable on Monad testnet.{firstSale && <> First sale: <a className="mono" href={firstSale.explorer} target="_blank" rel="noreferrer">{short(firstSale.transaction, 6, 4)}</a></>}</span></li>
             </ul>
           </article>
           <article className={`card ${s.chain}`} style={{ ['--i' as string]: 1 }}>

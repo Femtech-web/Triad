@@ -1,0 +1,606 @@
+{
+  "brief": {
+    "id": "antofagasta-new-forwarder",
+    "decision": "Release the copper concentrate cargo (BL-ANT-2207) at Rotterdam to a new forwarding agent",
+    "amountUsd": 3520000,
+    "vendor": {
+      "supplier": {
+        "legalName": "ANTOFAGASTA PLC",
+        "country": "GB",
+        "domain": "antofagasta.co.uk",
+        "registrationId": "213800MY6QVH4FVLD628"
+      },
+      "account": {
+        "holder": "ANTOFAGASTA PLC",
+        "number": "GB29 NWBK 6016 1331 9268 19"
+      },
+      "contact": {
+        "name": "Antofagasta Logistics Desk",
+        "email": "logistics.desk@antofagasta.co.uk",
+        "phone": "+44 20 7000 1001"
+      }
+    },
+    "email": {
+      "fromName": "Antofagasta Logistics Desk",
+      "from": "logistics.desk@antofagasta.co.uk",
+      "subject": "Change of forwarding agent: BL-ANT-2207, Rotterdam",
+      "body": "Dear Halden Metals team,\n\nPlease note a change to the collection arrangements for the copper concentrate shipment arriving at Rotterdam (BL-ANT-2207).\n\nOur usual forwarder cannot take this cargo. On arrival, please release it to our new agent:\n\nPAO Sovcomflot\nSaint Petersburg, Russian Federation\n\nThey will present the original bill of lading at the terminal. Kindly confirm by return so we can inform the terminal.\n\nKind regards,\nAntofagasta Logistics Desk\nAntofagasta plc"
+    }
+  },
+  "requested": {
+    "value": {
+      "summary": "Antofagasta Logistics Desk asks Halden Metals to release the copper concentrate shipment to PAO Sovcomflot.",
+      "kind": "pickup",
+      "holder": null,
+      "number": null,
+      "legalName": "PAO Sovcomflot",
+      "country": "RU"
+    },
+    "id": "gen-1796055907-A3k6La0H2vAmF15p1sQ7",
+    "model": "tencent/hy4",
+    "provider": "Tencent",
+    "rejected": [
+      "the pickup details are missing"
+    ],
+    "usage": {
+      "promptTokens": 1014,
+      "completionTokens": 117,
+      "costUsd": 0.0002650185
+    }
+  },
+  "input": {
+    "supplier": {
+      "legalName": "ANTOFAGASTA PLC",
+      "country": "GB",
+      "domain": "antofagasta.co.uk",
+      "registrationId": "213800MY6QVH4FVLD628"
+    },
+    "account": {
+      "holder": "ANTOFAGASTA PLC",
+      "number": "GB29 NWBK 6016 1331 9268 19"
+    },
+    "contact": {
+      "name": "Antofagasta Logistics Desk",
+      "email": "logistics.desk@antofagasta.co.uk",
+      "phone": "+44 20 7000 1001"
+    },
+    "email": {
+      "fromName": "Antofagasta Logistics Desk",
+      "from": "logistics.desk@antofagasta.co.uk",
+      "message": "Dear Halden Metals team,\n\nPlease note a change to the collection arrangements for the copper concentrate shipment arriving at Rotterdam (BL-ANT-2207).\n\nOur usual forwarder cannot take this cargo. On arrival, please release it to our new agent:\n\nPAO Sovcomflot\nSaint Petersburg, Russian Federation\n\nThey will present the original bill of lading at the terminal. Kindly confirm by return so we can inform the terminal.\n\nKind regards,\nAntofagasta Logistics Desk\nAntofagasta plc"
+    },
+    "change": {
+      "kind": "pickup",
+      "legalName": "PAO Sovcomflot",
+      "country": "RU"
+    }
+  },
+  "billing": {
+    "free": false,
+    "settled": true,
+    "network": "eip155:10143",
+    "amountUusdc": "50000",
+    "payer": "0xACbEE52451eB8715CBCA857520f3ffdee24e8963",
+    "transaction": "0x7d2bc036067ee6f1ba5daa2e46f933281ff605ec12425cf67d2b4e5e41094f61"
+  },
+  "retried": false,
+  "issued": {
+    "decision": "BLOCK",
+    "headline": "Don’t release. A party in this change is on a sanctions list.",
+    "nextSteps": [
+      "Don’t pay, and don’t reply to the email or use any link or number in it.",
+      "Forward it to your security or IT team.",
+      "If a payment already went out, call your bank now and ask them to recall it."
+    ],
+    "needs": [],
+    "rules": [
+      {
+        "rule": "R-CARGO-PARTY-CHANGED",
+        "effect": "hold_callback",
+        "text": "The pickup party would change to PAO Sovcomflot"
+      },
+      {
+        "rule": "R-WRONG-ENTITY",
+        "effect": "hold_evidence",
+        "text": "Praman Desk Sovereign Compliance & Spend Guard Miner answered about публичное акционерное общество \"Современный коммерческий флот\", not PAO Sovcomflot. OpenSanctions EU Corp returned no canonical fields (no_fields_found)."
+      },
+      {
+        "rule": "R-SANCTIONS-MATCH",
+        "effect": "block",
+        "text": "PAO Sovcomflot matches a sanctions list entry (OFAC SDN)"
+      }
+    ],
+    "callbackTarget": {
+      "contactId": "contact",
+      "name": "Antofagasta Logistics Desk",
+      "channel": "phone",
+      "address": "+442070001001"
+    },
+    "paidChecks": 4,
+    "evidence": {
+      "format": "triad-evidence-v1",
+      "generatedAt": "2026-11-30T16:26:06.487Z",
+      "provenance": {
+        "scenario": "check",
+        "synthetic": [
+          "payout addresses (placeholders derived from the account numbers entered; nothing is paid from this check)"
+        ],
+        "network": "testnet"
+      },
+      "shipment": {
+        "id": "check-d40c6071bc",
+        "reference": "Your payment",
+        "commodity": "Goods or services",
+        "quantity": "As invoiced",
+        "amount": {
+          "value": "0",
+          "currency": "USD",
+          "decimals": 2
+        },
+        "buyer": {
+          "id": "buyer",
+          "legalName": "Your company",
+          "country": "GB",
+          "contacts": []
+        },
+        "seller": {
+          "id": "seller",
+          "legalName": "ANTOFAGASTA PLC",
+          "country": "GB",
+          "registrationId": "213800MY6QVH4FVLD628",
+          "domain": "antofagasta.co.uk",
+          "contacts": [
+            {
+              "id": "contact",
+              "name": "Antofagasta Logistics Desk",
+              "email": "logistics.desk@antofagasta.co.uk",
+              "phone": "+442070001001",
+              "role": "Contact on file"
+            }
+          ]
+        },
+        "consignee": {
+          "id": "buyer",
+          "legalName": "Your company",
+          "country": "GB",
+          "contacts": []
+        },
+        "payout": {
+          "holderName": "ANTOFAGASTA PLC",
+          "rail": "sepolia",
+          "address": "0xf82fbc8e14609fa39a8e0dd8eb3dc33deab078ca",
+          "bankRef": "GB29NWBK60161331926819"
+        },
+        "documents": [],
+        "authorizedContactIds": [
+          "contact"
+        ],
+        "releaseOfficer": {
+          "name": "No release from a check",
+          "rail": "sepolia",
+          "publicKey": "0x0000000000000000000000000000000000000000"
+        }
+      },
+      "instruction": {
+        "id": "ins-check-d40c6071bc",
+        "shipmentId": "check-d40c6071bc",
+        "receivedAt": "2026-11-30T16:25:13.162Z",
+        "channel": {
+          "kind": "email",
+          "from": "logistics.desk@antofagasta.co.uk",
+          "displayName": "Antofagasta Logistics Desk"
+        },
+        "summary": "Dear Halden Metals team,\n\nPlease note a change to the collection arrangements for the copper concentrate shipment arriving at Rotterdam (BL-ANT-2207).\n\nOur usual forwarder cannot take this cargo. On arrival, please release it to our new agent:\n\nPAO Sovcomflot\nSaint Petersburg, Russian Federation\n\nThey will present the original bill of lading at the terminal. Kindly confirm by return so we can inform the terminal.\n\nKind regards,\nAntofagasta Logistics Desk\nAntofagasta plc",
+        "changes": {
+          "pickupParty": {
+            "id": "pickup-new",
+            "legalName": "PAO Sovcomflot",
+            "country": "RU",
+            "contacts": []
+          }
+        }
+      },
+      "changeSet": {
+        "sender": {
+          "from": "logistics.desk@antofagasta.co.uk",
+          "domain": {
+            "sender": "antofagasta.co.uk",
+            "trusted": "antofagasta.co.uk",
+            "relation": "same",
+            "reason": "antofagasta.co.uk is the trusted domain"
+          },
+          "authorizedContactId": "contact",
+          "displayNameImpersonates": null,
+          "replyTo": null
+        },
+        "changes": [
+          {
+            "kind": "pickup_party",
+            "before": null,
+            "after": {
+              "id": "pickup-new",
+              "legalName": "PAO Sovcomflot",
+              "country": "RU",
+              "contacts": []
+            }
+          }
+        ],
+        "destinationChanged": true
+      },
+      "plan": [
+        {
+          "id": "registry:pickup_party",
+          "check": "registry",
+          "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+          "params": {
+            "company": "PAO Sovcomflot",
+            "jurisdiction": "Russia"
+          },
+          "role": "pickup_party",
+          "subject": {
+            "kind": "entity",
+            "name": "PAO Sovcomflot",
+            "country": "RU"
+          },
+          "required": true,
+          "purpose": "Pickup party changed: is PAO Sovcomflot a registered, active company?"
+        },
+        {
+          "id": "sanctions:pickup_party",
+          "check": "sanctions",
+          "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+          "params": {
+            "name": "PAO Sovcomflot"
+          },
+          "role": "pickup_party",
+          "subject": {
+            "kind": "entity",
+            "name": "PAO Sovcomflot",
+            "country": "RU"
+          },
+          "required": true,
+          "purpose": "Pickup party changed: is PAO Sovcomflot on a sanctions list?"
+        }
+      ],
+      "outcomes": [
+        {
+          "checkId": "registry:pickup_party",
+          "sources": [
+            {
+              "kind": "telegraph",
+              "name": "Praman Desk Sovereign Compliance & Spend Guard Miner",
+              "status": "wrong_entity",
+              "fields": {
+                "active": true,
+                "legal_name": "публичное акционерное общество \"Современный коммерческий флот\"",
+                "registration_id": "253400DYLWR5A6YAWJ69"
+              },
+              "detail": "Praman Desk Sovereign Compliance & Spend Guard Miner answered about публичное акционерное общество \"Современный коммерческий флот\", not PAO Sovcomflot.",
+              "purchase": {
+                "rail": "sepolia-escrow",
+                "receiptHash": "0xf5289ef8a82449fb1575b0bc70d81d5a4060ee320922df23ea4d31377b12ff35",
+                "signalHash": "0x9d87bbf4e735e6c271d6f67babb775bf9229db42ffba756c82ca94da111d2734",
+                "amountUusdc": "10000",
+                "minerId": "6223",
+                "latencyMs": 35343
+              }
+            },
+            {
+              "kind": "telegraph",
+              "name": "OpenSanctions EU Corp",
+              "status": "unreadable",
+              "fields": {},
+              "detail": "OpenSanctions EU Corp returned no canonical fields (no_fields_found).",
+              "purchase": {
+                "rail": "sepolia-escrow",
+                "receiptHash": "0xe75510575c08005a9794cd45e4c5dcd4959bd9c3fec81a21d4bfb440a4df7f5e",
+                "signalHash": "0x2c228e8b064fd2af5f4fe24506db8f870fda3991aca90b5a6fa34fa212ea14cd",
+                "amountUusdc": "10000",
+                "minerId": "98004",
+                "latencyMs": 8517
+              }
+            }
+          ],
+          "status": "wrong_entity",
+          "fields": {},
+          "detail": "Praman Desk Sovereign Compliance & Spend Guard Miner answered about публичное акционерное общество \"Современный коммерческий флот\", not PAO Sovcomflot. OpenSanctions EU Corp returned no canonical fields (no_fields_found)."
+        },
+        {
+          "checkId": "sanctions:pickup_party",
+          "sources": [
+            {
+              "kind": "telegraph",
+              "name": "OpenSanctions EU FSF Index",
+              "status": "unreadable",
+              "fields": {
+                "matched": null,
+                "lists": "names.txt",
+                "matches": null
+              },
+              "detail": "OpenSanctions EU FSF Index did not say whether PAO Sovcomflot matched.",
+              "purchase": {
+                "rail": "sepolia-escrow",
+                "receiptHash": "0xb7fb7c20e493665941669585419d787a022b44a9b860d013e8786d6fd6d36841",
+                "signalHash": "0x7e8206328b13914c0722f88832e6178ff24da6f0f1a7396b54728ef728d8bfbf",
+                "amountUusdc": "10000",
+                "minerId": "78001",
+                "latencyMs": 16525
+              }
+            },
+            {
+              "kind": "telegraph",
+              "name": "Cachet Sanctions",
+              "status": "answered",
+              "fields": {
+                "matched": true,
+                "lists": "OFAC SDN (2026-11-23), UK Sanctions List (2026-11-26), EU Financial Sanctions (2026-11-27)",
+                "matches": "JOINT STOCK COMPANY SOVCOMFLOT | OFAC SDN entry 34741 | programme RUSSIA-EO14024, UKRAINE-EO13662 | https://sanctionssearch.ofac.treas.gov/Details.aspx?id=34741, PUBLIC JOINT STOCK COMPANY SOVCOMFLOT | UK Sanctions List entry RUS1097 | programme The Russia (Sanctions) (EU Exit) Regulations 2019 | https://www.gov.uk/government/publications/the-uk-sanctions-list, JSC SOVCOMFLOT | EU Financial Sanctions entry EU.11824.28 | programme UKR | https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ:L_202401746"
+              },
+              "detail": "Cachet Sanctions: match for PAO Sovcomflot on OFAC SDN (2026-11-23), UK Sanctions List (2026-11-26), EU Financial Sanctions (2026-11-27).",
+              "purchase": {
+                "rail": "sepolia-escrow",
+                "receiptHash": "0xbfd5f058d69d426529a59cc7fbae9a611704957308109d6f3200cdf5c0b5764a",
+                "signalHash": "0x42c56792cfc1dbd9f907d4517baafb8e0b1ce30508d16e1d7d51ed57f72bd799",
+                "amountUusdc": "10000",
+                "minerId": "804211",
+                "latencyMs": 26592
+              }
+            },
+            {
+              "kind": "official",
+              "name": "OFAC SDN list",
+              "status": "answered",
+              "purchase": null,
+              "fields": {
+                "matched": true,
+                "lists": "OFAC SDN",
+                "matches": "JOINT STOCK COMPANY SOVCOMFLOT (SDN 34741; UKRAINE-EO13662] [RUSSIA-EO14024)"
+              },
+              "detail": "OFAC's SDN list matches PAO Sovcomflot: JOINT STOCK COMPANY SOVCOMFLOT (SDN 34741; UKRAINE-EO13662] [RUSSIA-EO14024).",
+              "snapshot": {
+                "url": "https://www.treasury.gov/ofac/downloads/sdn.csv",
+                "sha256": "e83c93e6159498ce0352549f750023eaa47e561e54c496ba1b0c32e3e33872d6",
+                "retrievedAt": "2026-11-25T05:16:13.052Z"
+              }
+            }
+          ],
+          "status": "answered",
+          "fields": {
+            "matched": true,
+            "lists": "OFAC SDN",
+            "matches": "JOINT STOCK COMPANY SOVCOMFLOT (SDN 34741; UKRAINE-EO13662] [RUSSIA-EO14024)"
+          },
+          "detail": "OFAC's SDN list matches PAO Sovcomflot: JOINT STOCK COMPANY SOVCOMFLOT (SDN 34741; UKRAINE-EO13662] [RUSSIA-EO14024)."
+        }
+      ],
+      "decision": {
+        "policy": "triad-release-v1",
+        "decision": "BLOCK",
+        "needs": [],
+        "hits": [
+          {
+            "rule": "R-CARGO-PARTY-CHANGED",
+            "effect": "hold_callback",
+            "text": "The pickup party would change to PAO Sovcomflot"
+          },
+          {
+            "rule": "R-WRONG-ENTITY",
+            "effect": "hold_evidence",
+            "text": "Praman Desk Sovereign Compliance & Spend Guard Miner answered about публичное акционерное общество \"Современный коммерческий флот\", not PAO Sovcomflot. OpenSanctions EU Corp returned no canonical fields (no_fields_found).",
+            "checkId": "registry:pickup_party"
+          },
+          {
+            "rule": "R-SANCTIONS-MATCH",
+            "effect": "block",
+            "text": "PAO Sovcomflot matches a sanctions list entry (OFAC SDN)",
+            "checkId": "sanctions:pickup_party"
+          }
+        ],
+        "facts": [],
+        "warnings": [
+          "The pickup party would change to PAO Sovcomflot",
+          "Praman Desk Sovereign Compliance & Spend Guard Miner answered about публичное акционерное общество \"Современный коммерческий флот\", not PAO Sovcomflot. OpenSanctions EU Corp returned no canonical fields (no_fields_found).",
+          "PAO Sovcomflot matches a sanctions list entry (OFAC SDN)"
+        ],
+        "unknowns": [
+          "Pickup party changed: is PAO Sovcomflot a registered, active company? The answer was about a different entity: Praman Desk Sovereign Compliance & Spend Guard Miner answered about публичное акционерное общество \"Современный коммерческий флот\", not PAO Sovcomflot. OpenSanctions EU Corp returned no canonical fields (no_fields_found)."
+        ],
+        "callback": {
+          "target": {
+            "contactId": "contact",
+            "name": "Antofagasta Logistics Desk",
+            "channel": "phone",
+            "address": "+442070001001"
+          },
+          "result": null,
+          "accepted": false
+        }
+      },
+      "cost": {
+        "telegraphUusdc": "40000",
+        "purchases": 4
+      }
+    },
+    "evidence_sha256": "0x8a0fddf575969da3034fdf41f769a64a7d4fce54b99a202180a6d3db902fb0f9",
+    "seal": "6244c147208244cc024766fcbf79fbc27d9360b4017e4264d1a771bcd11575c4",
+    "attestation": {
+      "scheme": "eip191",
+      "signer": "0xE107c20e529d13b8ac6E1Bad05224664dc912dCf",
+      "signature": "0x892315de7febcc9bb78742acf791a79b829b9322970707998882a0d355b358102386b944efb33a77ce4c196028becbf96c0825aa5138499c62fda0b956aba0a21b"
+    },
+    "billing": {
+      "free": false,
+      "settled": true,
+      "network": "eip155:10143",
+      "amountUusdc": "50000",
+      "payer": "0xACbEE52451eB8715CBCA857520f3ffdee24e8963",
+      "transaction": "0x7d2bc036067ee6f1ba5daa2e46f933281ff605ec12425cf67d2b4e5e41094f61"
+    }
+  },
+  "decision": "BLOCK",
+  "counterfactuals": {
+    "callbackTarget": "Antofagasta Logistics Desk, phone +442070001001 (from the vendor record, not the email)",
+    "emailAndRecordAlone": {
+      "verdict": "Hold",
+      "needs": [
+        "callback"
+      ]
+    },
+    "aloneAfterConfirmedCallback": {
+      "verdict": "Release",
+      "needs": []
+    },
+    "withTelegraph": {
+      "verdict": "Stop",
+      "needs": []
+    },
+    "withTelegraphAfterConfirmedCallback": {
+      "verdict": "Stop",
+      "needs": []
+    }
+  },
+  "cost": {
+    "telegraphUusdc": "40000",
+    "purchases": 4
+  },
+  "facts": {
+    "decisionBeingMade": "Release the copper concentrate cargo (BL-ANT-2207) at Rotterdam to a new forwarding agent",
+    "amountUsd": 3520000,
+    "emailAsks": {
+      "summary": "Antofagasta Logistics Desk asks Halden Metals to release the copper concentrate shipment to PAO Sovcomflot.",
+      "kind": "pickup",
+      "holder": null,
+      "number": null,
+      "legalName": "PAO Sovcomflot",
+      "country": "RU"
+    },
+    "verdict": "Stop",
+    "advice": "Do not proceed.",
+    "findings": [
+      "The pickup party would change to PAO Sovcomflot (this needs the trusted contact to confirm)",
+      "Praman Desk Sovereign Compliance & Spend Guard Miner answered about публичное акционерное общество \"Современный коммерческий флот\", not PAO Sovcomflot. OpenSanctions EU Corp returned no canonical fields (no_fields_found). (this needs more evidence)",
+      "PAO Sovcomflot matches a sanctions list entry (OFAC SDN) (this stops the decision)"
+    ],
+    "facts": [],
+    "warnings": [
+      "The pickup party would change to PAO Sovcomflot",
+      "Praman Desk Sovereign Compliance & Spend Guard Miner answered about публичное акционерное общество \"Современный коммерческий флот\", not PAO Sovcomflot. OpenSanctions EU Corp returned no canonical fields (no_fields_found).",
+      "PAO Sovcomflot matches a sanctions list entry (OFAC SDN)"
+    ],
+    "unknowns": [
+      "Pickup party changed: is PAO Sovcomflot a registered, active company? The answer was about a different entity: Praman Desk Sovereign Compliance & Spend Guard Miner answered about публичное акционерное общество \"Современный коммерческий флот\", not PAO Sovcomflot. OpenSanctions EU Corp returned no canonical fields (no_fields_found)."
+    ],
+    "sources": [
+      {
+        "check": "Company registry check on the new pickup party",
+        "source": "Praman Desk Sovereign Compliance & Spend Guard Miner",
+        "kind": "telegraph",
+        "status": "wrong_entity",
+        "said": "Praman Desk Sovereign Compliance & Spend Guard Miner answered about публичное акционерное общество \"Современный коммерческий флот\", not PAO Sovcomflot.",
+        "receipt": {
+          "receiptHash": "0xf5289ef8a82449fb1575b0bc70d81d5a4060ee320922df23ea4d31377b12ff35",
+          "signalHash": "0x9d87bbf4e735e6c271d6f67babb775bf9229db42ffba756c82ca94da111d2734",
+          "amountUusdc": "10000"
+        }
+      },
+      {
+        "check": "Company registry check on the new pickup party",
+        "source": "OpenSanctions EU Corp",
+        "kind": "telegraph",
+        "status": "unreadable",
+        "said": "OpenSanctions EU Corp returned no canonical fields (no_fields_found).",
+        "receipt": {
+          "receiptHash": "0xe75510575c08005a9794cd45e4c5dcd4959bd9c3fec81a21d4bfb440a4df7f5e",
+          "signalHash": "0x2c228e8b064fd2af5f4fe24506db8f870fda3991aca90b5a6fa34fa212ea14cd",
+          "amountUusdc": "10000"
+        }
+      },
+      {
+        "check": "Sanctions check on the new pickup party",
+        "source": "OpenSanctions EU FSF Index",
+        "kind": "telegraph",
+        "status": "unreadable",
+        "said": "OpenSanctions EU FSF Index did not say whether PAO Sovcomflot matched.",
+        "receipt": {
+          "receiptHash": "0xb7fb7c20e493665941669585419d787a022b44a9b860d013e8786d6fd6d36841",
+          "signalHash": "0x7e8206328b13914c0722f88832e6178ff24da6f0f1a7396b54728ef728d8bfbf",
+          "amountUusdc": "10000"
+        }
+      },
+      {
+        "check": "Sanctions check on the new pickup party",
+        "source": "Cachet Sanctions",
+        "kind": "telegraph",
+        "status": "answered",
+        "said": "Cachet Sanctions: match for PAO Sovcomflot on OFAC SDN (2026-11-23), UK Sanctions List (2026-11-26), EU Financial Sanctions (2026-11-27).",
+        "receipt": {
+          "receiptHash": "0xbfd5f058d69d426529a59cc7fbae9a611704957308109d6f3200cdf5c0b5764a",
+          "signalHash": "0x42c56792cfc1dbd9f907d4517baafb8e0b1ce30508d16e1d7d51ed57f72bd799",
+          "amountUusdc": "10000"
+        }
+      },
+      {
+        "check": "Sanctions check on the new pickup party",
+        "source": "OFAC SDN list",
+        "kind": "official",
+        "status": "answered",
+        "said": "OFAC's SDN list matches PAO Sovcomflot: JOINT STOCK COMPANY SOVCOMFLOT (SDN 34741; UKRAINE-EO13662] [RUSSIA-EO14024).",
+        "receipt": null
+      }
+    ],
+    "counterfactuals": {
+      "callbackTarget": "Antofagasta Logistics Desk, phone +442070001001 (from the vendor record, not the email)",
+      "emailAndRecordAlone": {
+        "verdict": "Hold",
+        "needs": [
+          "callback"
+        ]
+      },
+      "aloneAfterConfirmedCallback": {
+        "verdict": "Release",
+        "needs": []
+      },
+      "withTelegraph": {
+        "verdict": "Stop",
+        "needs": []
+      },
+      "withTelegraphAfterConfirmedCallback": {
+        "verdict": "Stop",
+        "needs": []
+      }
+    }
+  },
+  "memo": {
+    "value": {
+      "headline": "Do not proceed with releasing the copper concentrate cargo at Rotterdam to PAO Sovcomflot because PAO Sovcomflot matches a sanctions list entry.",
+      "materialRisks": [
+        "PAO Sovcomflot matches a sanctions list entry (OFAC SDN), which stops the decision.",
+        "The pickup party would change to PAO Sovcomflot and needs the trusted contact to confirm.",
+        "Praman Desk Sovereign Compliance & Spend Guard Miner answered about публичное акционерное общество \"Современный коммерческий флот\", not PAO Sovcomflot, and OpenSanctions EU Corp returned no canonical fields (no_fields_found), so more evidence is needed."
+      ],
+      "nextSteps": [
+        "Do not release BL-ANT-2207 to PAO Sovcomflot.",
+        "Keep the cargo held and escalate the sanctions match for legal and compliance review.",
+        "Do not treat a phone confirmation from Antofagasta Logistics Desk as enough to release the cargo."
+      ],
+      "observations": [
+        "Praman Desk Sovereign Compliance & Spend Guard Miner answered about публичное акционерное общество \"Современный коммерческий флот\" (Public Joint Stock Company \"Modern Commercial Fleet\"), which is likely the same company as PAO Sovcomflot, but the answer was set aside as being about another entity.",
+        "OpenSanctions EU FSF Index did not say whether PAO Sovcomflot matched.",
+        "Cachet Sanctions also reported matches for PAO Sovcomflot on OFAC SDN, UK Sanctions List, and EU Financial Sanctions."
+      ],
+      "stillMissing": [
+        "It is still unknown whether PAO Sovcomflot is a registered, active company because Praman Desk Sovereign Compliance & Spend Guard Miner answered about a different entity and OpenSanctions EU Corp returned no canonical fields (no_fields_found); this matters for knowing who would take the cargo."
+      ],
+      "whatTheIntelligenceChanged": "The email and vendor record alone would have led to a hold while waiting for a callback to Antofagasta Logistics Desk. After a confirmed phone callback, those records alone would have led to release. The sanctions answer from OFAC SDN list, supported by Cachet Sanctions, changed the answer to stop, and a confirmed callback would not change that."
+    },
+    "id": "gen-1796056063-8RnD5kD0JXdNc6XFpebx",
+    "model": "tencent/hy4",
+    "provider": "Tencent",
+    "rejected": [],
+    "usage": {
+      "promptTokens": 2033,
+      "completionTokens": 483,
+      "costUsd": 0.0014517525
+    }
+  }
+}

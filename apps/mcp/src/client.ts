@@ -1,8 +1,11 @@
 import { readFile } from 'node:fs/promises';
 import { createKeyPairSignerFromBytes } from '@solana/kit';
 import { x402Client, x402HTTPClient } from '@x402/core/client';
+import { toClientEvmSigner } from '@x402/evm';
+import { ExactEvmScheme } from '@x402/evm/exact/client';
 import { ExactSvmScheme } from '@x402/svm/exact/client';
 import { recoverMessageAddress } from 'viem';
+import { privateKeyToAccount } from 'viem/accounts';
 import { attestationMessage, contentProblems, evidenceHashWeb } from '@triad/evidence/canonical';
 import type { Attestation, EvidenceFile } from '@triad/evidence/canonical';
 
@@ -12,6 +15,8 @@ import type { Attestation, EvidenceFile } from '@triad/evidence/canonical';
 export const ISSUER = '0xE107c20e529d13b8ac6E1Bad05224664dc912dCf';
 const SOLANA_DEVNET = 'solana:EtWTRABZaYq6iMfeYKouRu166VU2xqa1';
 const DEVNET_USDC = '4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU';
+const MONAD_TESTNET = 'eip155:10143';
+const MONAD_USDC = '0x534b2f3A21130d7a60830c2Df862319e593943A3';
 const MAX_PAYMENT_UUSDC = 100_000n;
 
 export interface Issued { evidence: EvidenceFile; evidence_sha256: string; seal?: string; attestation?: Attestation | null }
@@ -27,14 +32,18 @@ export function createTriadClient({ baseUrl, payerKeyFile, rpcUrl }: TriadClient
   const decisions = new Map<string, Issued>();
   let payer: Promise<{ client: x402Client; http: x402HTTPClient }> | null = null;
 
+  // The key decides the network: a Solana keypair (a JSON byte array) pays on Solana devnet, an EVM key file
+  // ({ "private_key": "0x..." }) pays on Monad testnet.
   const loadPayer = () => {
     if (!payerKeyFile) return null;
     payer ??= (async () => {
-      const bytes = JSON.parse(await readFile(payerKeyFile, 'utf8')) as number[];
-      const signer = await createKeyPairSignerFromBytes(new Uint8Array(bytes));
+      const key = JSON.parse(await readFile(payerKeyFile, 'utf8')) as number[] | { private_key: `0x${string}` };
+      const [network, asset, scheme] = Array.isArray(key)
+        ? [SOLANA_DEVNET, DEVNET_USDC, new ExactSvmScheme(await createKeyPairSignerFromBytes(new Uint8Array(key)), rpcUrl ? { rpcUrl } : {})] as const
+        : [MONAD_TESTNET, MONAD_USDC, new ExactEvmScheme(toClientEvmSigner(privateKeyToAccount(key.private_key)))] as const;
       const client = x402Client.fromConfig({
-        schemes: [{ network: SOLANA_DEVNET, client: new ExactSvmScheme(signer, rpcUrl ? { rpcUrl } : {}) }],
-        spendControls: { allowedAssets: [{ network: SOLANA_DEVNET, asset: DEVNET_USDC, maxAmountPerPayment: MAX_PAYMENT_UUSDC.toString() }] },
+        schemes: [{ network, client: scheme }],
+        spendControls: { allowedAssets: [{ network, asset, maxAmountPerPayment: MAX_PAYMENT_UUSDC.toString() }] },
       });
       return { client, http: new x402HTTPClient(client) };
     })();
@@ -54,11 +63,12 @@ export function createTriadClient({ baseUrl, payerKeyFile, rpcUrl }: TriadClient
   };
 
   return {
-    async check(input: unknown): Promise<CheckAnswer> {
-      let reply = await post<CheckAnswer & { error?: string }>('/api/v1/check', input);
+    // payUpFront skips the free allowance: a request carrying no valid payment is answered with the 402 terms.
+    async check(input: unknown, { payUpFront = false } = {}): Promise<CheckAnswer> {
+      let reply = await post<CheckAnswer & { error?: string }>('/api/v1/check', input, payUpFront ? { 'payment-signature': 'terms' } : {});
       if (reply.status === 402) {
         const pay = loadPayer();
-        if (!pay) throw new Error(`The free allowance is used and no payer is configured: ${(reply.data as { error?: string }).error ?? 'payment required'}. Set TRIAD_PAYER_KEYFILE to a Solana devnet keypair holding devnet USDC.`);
+        if (!pay) throw new Error(`The free allowance is used and no payer is configured: ${(reply.data as { error?: string }).error ?? 'payment required'}. Set TRIAD_PAYER_KEYFILE to a Solana devnet keypair or an EVM key file holding test USDC on Monad testnet.`);
         const { client, http } = await pay;
         const required = JSON.parse(Buffer.from(reply.response.headers.get('payment-required') ?? '', 'base64').toString('utf8')) as Parameters<typeof client.createPaymentPayload>[0];
         const payload = await client.createPaymentPayload(required);
@@ -67,6 +77,13 @@ export function createTriadClient({ baseUrl, payerKeyFile, rpcUrl }: TriadClient
       if (reply.status >= 400) throw new Error(reply.data.error ?? `Triad answered HTTP ${reply.status}.`);
       remember(reply.data);
       return reply.data;
+    },
+
+    // Buys again only the required checks that came back unavailable or unreadable; Triad pays for these itself.
+    async retryMissing(hash: string): Promise<Issued> {
+      const reply = await post<Issued & { error?: string }>('/api/retry', latest(hash));
+      if (reply.status >= 400) throw new Error(reply.data.error ?? `Triad answered HTTP ${reply.status}.`);
+      return remember(reply.data);
     },
 
     async recordCallback(hash: string, outcome: 'confirmed' | 'denied'): Promise<Issued> {

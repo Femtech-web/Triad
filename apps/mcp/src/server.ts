@@ -7,7 +7,8 @@ import { createTriadClient, verifyEvidenceFile } from './client.js';
 // Triad for agents over MCP (stdio). An agent about to pay a supplier, or release cargo, on a changed instruction asks
 // check_payment_change first; if Triad holds for a callback, a person makes the call and the agent records the answer.
 //   TRIAD_URL           the Triad app (default: the live testnet deployment)
-//   TRIAD_PAYER_KEYFILE optional Solana devnet keypair with devnet USDC, to pay $0.05 a check once the free allowance is used
+//   TRIAD_PAYER_KEYFILE optional payer for $0.05 a check once the free allowance is used: a Solana devnet keypair with
+//                       devnet USDC, or an EVM key file ({ "private_key": "0x..." }) with test USDC on Monad testnet
 
 const client = createTriadClient({
   baseUrl: (process.env.TRIAD_URL ?? 'https://triad-five-steel.vercel.app').replace(/\/$/, ''),

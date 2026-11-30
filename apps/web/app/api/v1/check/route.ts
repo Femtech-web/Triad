@@ -9,7 +9,8 @@ export const maxDuration = 180;
 const FREE_PER_DAY = 5;
 
 // The agent endpoint: the same input as the web check, a plain-language answer, and the signed evidence. Each address
-// gets five free checks a day; after that a check costs $0.05 over x402, settled only when a decision was made.
+// gets five free checks a day; after that a check costs $0.05 over x402 on Solana devnet or Monad testnet, settled only
+// when a decision was made.
 export async function POST(request: Request) {
   let body: unknown;
   try { body = await request.json(); } catch { return Response.json({ error: 'The request is not valid JSON.' }, { status: 400 }); }
@@ -30,7 +31,7 @@ export async function POST(request: Request) {
     if (!payment) return Response.json({ ...answer, billing: { free: true, price: PRICE } });
     const settled = await settle(payment);
     if ('error' in settled) return Response.json({ ...answer, billing: { free: false, settled: false, error: settled.error } }, { status: 502 });
-    return Response.json({ ...answer, billing: { free: false, settled: true, transaction: settled.transaction } }, { headers: { 'PAYMENT-RESPONSE': settled.header } });
+    return Response.json({ ...answer, billing: { free: false, settled: true, network: settled.network, amountUusdc: payment.requirement.amount, payer: payment.payer, transaction: settled.transaction } }, { headers: { 'PAYMENT-RESPONSE': settled.header } });
   } catch (error) {
     const status = error instanceof ConsoleError ? error.status : error instanceof LiveUnavailable ? 503 : 502;
     return Response.json({ error: error instanceof Error ? error.message.split('\n')[0] : 'The check failed.', charged: false }, { status });

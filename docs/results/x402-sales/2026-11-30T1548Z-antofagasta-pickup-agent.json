@@ -1,0 +1,12 @@
+{
+  "sale": "one Triad payment check, sold over x402",
+  "endpoint": "http://localhost:3100/api/v1/check",
+  "network": "eip155:10143",
+  "amountUusdc": "50000",
+  "payer": "0xACbEE52451eB8715CBCA857520f3ffdee24e8963",
+  "transaction": "0x94b81dad71058d201be6b67e884c60ba642b4c1da261ef4ae1b3b6af0a63cb3c",
+  "explorer": "https://testnet.monadscan.com/tx/0x94b81dad71058d201be6b67e884c60ba642b4c1da261ef4ae1b3b6af0a63cb3c",
+  "decision": "BLOCK",
+  "evidence_sha256": "0x19afa1904e5d08fa47da10e5b87a1eed7ed263222dab1070e52b7eba135f0f67",
+  "at": "2026-11-30T15:48:48.484Z"
+}

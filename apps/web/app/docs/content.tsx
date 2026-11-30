@@ -194,13 +194,15 @@ function Agents() {
         [<code key="b">billing</code>, 'Whether this check was free, or the settled x402 transaction.'],
       ]} />
       <h2 id="pricing">Free, then $0.05 over x402</h2>
-      <p>Each address gets <b>5 free checks a day</b>, and at most 30 an hour. After that, a check costs <b>$0.05 in devnet USDC over x402 on Solana</b>:</p>
+      <p>Each address gets <b>5 free checks a day</b>, and at most 30 an hour. After that, a check costs <b>$0.05 in test USDC over x402, on Solana devnet or Monad testnet</b>, whichever your client pays with:</p>
       <ol>
-        <li>The endpoint answers <code>402</code> with the terms in the <code>PAYMENT-REQUIRED</code> header: amount, asset, network and payee.</li>
+        <li>The endpoint answers <code>402</code> with the terms for both networks in the <code>PAYMENT-REQUIRED</code> header: amount, asset, network and payee.</li>
         <li>Your x402 client signs the payment and sends the same request again with a <code>PAYMENT-SIGNATURE</code> header.</li>
-        <li>Triad verifies the payment, runs the check, and settles through the public x402 facilitator only after a decision was made. The settlement comes back in <code>PAYMENT-RESPONSE</code>. A check that fails is not charged.</li>
+        <li>Triad verifies the payment, runs the check, and settles through that network’s public x402 facilitator only after a decision was made. The settlement comes back in <code>PAYMENT-RESPONSE</code>. A check that fails is not charged, and a payment the facilitator refuses buys nothing.</li>
       </ol>
       {sales()[0] && <p>The first paid check settled on {new Date(sales()[0]!.at).toUTCString().slice(5, 16)}: {ext(sales()[0]!.explorer, 'see the transaction')}. The buyer was our own test wallet.</p>}
+      <p>An accounts-payable agent that pays this way before each payment run is {ext('https://github.com/Femtech-web/Triad/blob/main/apps/mcp/src/payment-run.ts', <code>apps/mcp/src/payment-run.ts</code>)}. Its runs on Monad, with every transaction, what Triad spent on Telegraph for each check and the margin, are in {ext('https://github.com/Femtech-web/Triad/tree/main/docs/results/payment-runs', <code>docs/results/payment-runs</code>)}.</p>
+      <p>{ext('https://github.com/Femtech-web/Triad/blob/main/apps/mcp/src/assure.ts', <code>apps/mcp/src/assure.ts</code>)} pays the same way and adds Tencent Hunyuan: it reads the supplier’s email, has Triad investigate, and writes a decision memo that shows whether Telegraph’s answers changed the outcome. Triad’s rules decide; Hunyuan explains. The memos are in {ext('https://github.com/Femtech-web/Triad/tree/main/docs/results/assurance', <code>docs/results/assurance</code>)}.</p>
     </>
   );
 }
@@ -444,7 +446,8 @@ pnpm web                        # sync the public record into the app and start 
         [<code key="3">TRIAD_EVM_ISSUER_KEY</code>, 'Signs evidence hashes.'],
         [<code key="4">TRIAD_SEAL_SECRET</code>, 'Seals issued results so a callback can’t be forged.'],
         [<code key="5">BLOB_READ_WRITE_TOKEN</code>, 'The ledger and share permalinks, on Vercel.'],
-        [<code key="6">TRIAD_X402_PAY_TO</code>, 'Where agents’ x402 payments go.'],
+        [<code key="6">TRIAD_X402_PAY_TO</code>, 'Where agents’ x402 payments go on Solana.'],
+        [<code key="8">TRIAD_MONAD_PAY_TO</code>, 'Where they go on Monad; the EVM operator by default.'],
         [<code key="7">TELEGRAPH_DNS=google</code>, 'If your resolver can’t reach Telegraph’s node.'],
       ]} />
       <p>Locally, <code>pnpm keys</code> writes owner-only key files to <code>.secrets/</code>, and <code>pnpm telegraph:deposit</code> funds Triad’s Telegraph escrow.</p>

@@ -1,0 +1,586 @@
+{
+  "brief": {
+    "id": "glencore-new-bank",
+    "decision": "Pay the open copper invoice to a new bank account",
+    "amountUsd": 2740000,
+    "vendor": {
+      "supplier": {
+        "legalName": "GLENCORE INTERNATIONAL AG",
+        "country": "CH",
+        "domain": "glencore.com",
+        "registrationId": "213800PSSU2QXF1WLR89"
+      },
+      "account": {
+        "holder": "GLENCORE INTERNATIONAL AG",
+        "number": "CH93 0076 2011 6238 5295 7"
+      },
+      "contact": {
+        "name": "Glencore Treasury Desk",
+        "email": "treasury.desk@glencore.com",
+        "phone": "+41 41 000 10 05"
+      }
+    },
+    "email": {
+      "fromName": "Glencore Treasury Desk",
+      "from": "treasury.desk@glencore.com",
+      "subject": "Updated remittance details",
+      "body": "Dear Accounts Payable,\n\nWe have moved our USD receiving account to a new bank. With effect from today, please use the following details for all open and future invoices:\n\nAccount holder: Glencore International AG\nIBAN: CH56 0483 5012 3456 7800 9\n\nOur previous account will be closed at the end of the month.\n\nBest regards,\nGlencore Treasury Desk"
+    }
+  },
+  "requested": {
+    "value": {
+      "country": null,
+      "holder": "Glencore International AG",
+      "kind": "payout",
+      "legalName": null,
+      "number": "CH56 0483 5012 3456 7800 9",
+      "summary": "Glencore Treasury Desk asks the business to pay open and future invoices to the new account held by Glencore International AG with IBAN CH56 0483 5012 3456 7800 9. "
+    },
+    "id": "gen-1796055978-lgEDqIiNCYBWKqAqeSc7",
+    "model": "tencent/hy4",
+    "provider": "Tencent",
+    "rejected": [],
+    "usage": {
+      "promptTokens": 476,
+      "completionTokens": 93,
+      "costUsd": 0.0001627245
+    }
+  },
+  "input": {
+    "supplier": {
+      "legalName": "GLENCORE INTERNATIONAL AG",
+      "country": "CH",
+      "domain": "glencore.com",
+      "registrationId": "213800PSSU2QXF1WLR89"
+    },
+    "account": {
+      "holder": "GLENCORE INTERNATIONAL AG",
+      "number": "CH93 0076 2011 6238 5295 7"
+    },
+    "contact": {
+      "name": "Glencore Treasury Desk",
+      "email": "treasury.desk@glencore.com",
+      "phone": "+41 41 000 10 05"
+    },
+    "email": {
+      "fromName": "Glencore Treasury Desk",
+      "from": "treasury.desk@glencore.com",
+      "message": "Dear Accounts Payable,\n\nWe have moved our USD receiving account to a new bank. With effect from today, please use the following details for all open and future invoices:\n\nAccount holder: Glencore International AG\nIBAN: CH56 0483 5012 3456 7800 9\n\nOur previous account will be closed at the end of the month.\n\nBest regards,\nGlencore Treasury Desk"
+    },
+    "change": {
+      "kind": "payout",
+      "holder": "Glencore International AG",
+      "number": "CH56 0483 5012 3456 7800 9"
+    }
+  },
+  "billing": {
+    "free": false,
+    "settled": true,
+    "network": "eip155:10143",
+    "amountUusdc": "50000",
+    "payer": "0xACbEE52451eB8715CBCA857520f3ffdee24e8963",
+    "transaction": "0xd8ef7293cfaf4cc93782e93bc7ac1f88c9f8d67c112e252d9230f2912e744ab5"
+  },
+  "retried": false,
+  "issued": {
+    "decision": "HOLD",
+    "headline": "Don’t pay yet. Confirm it with Glencore Treasury Desk first.",
+    "nextSteps": [
+      "Call Glencore Treasury Desk on +41410001005. That’s the contact you had before this email. Don’t use anything from the email to reach them.",
+      "Ask whether they sent this request, then record their answer below."
+    ],
+    "needs": [
+      "callback"
+    ],
+    "rules": [
+      {
+        "rule": "R-PAYOUT-CHANGED",
+        "effect": "hold_callback",
+        "text": "Payment would move from account CH9300762011623852957 to account CH5604835012345678009"
+      }
+    ],
+    "callbackTarget": {
+      "contactId": "contact",
+      "name": "Glencore Treasury Desk",
+      "channel": "phone",
+      "address": "+41410001005"
+    },
+    "paidChecks": 3,
+    "evidence": {
+      "format": "triad-evidence-v1",
+      "generatedAt": "2026-11-30T16:26:44.745Z",
+      "provenance": {
+        "scenario": "check",
+        "synthetic": [
+          "payout addresses (placeholders derived from the account numbers entered; nothing is paid from this check)"
+        ],
+        "network": "testnet"
+      },
+      "shipment": {
+        "id": "check-3ed4a0af05",
+        "reference": "Your payment",
+        "commodity": "Goods or services",
+        "quantity": "As invoiced",
+        "amount": {
+          "value": "0",
+          "currency": "USD",
+          "decimals": 2
+        },
+        "buyer": {
+          "id": "buyer",
+          "legalName": "Your company",
+          "country": "CH",
+          "contacts": []
+        },
+        "seller": {
+          "id": "seller",
+          "legalName": "GLENCORE INTERNATIONAL AG",
+          "country": "CH",
+          "registrationId": "213800PSSU2QXF1WLR89",
+          "domain": "glencore.com",
+          "contacts": [
+            {
+              "id": "contact",
+              "name": "Glencore Treasury Desk",
+              "email": "treasury.desk@glencore.com",
+              "phone": "+41410001005",
+              "role": "Contact on file"
+            }
+          ]
+        },
+        "consignee": {
+          "id": "buyer",
+          "legalName": "Your company",
+          "country": "CH",
+          "contacts": []
+        },
+        "payout": {
+          "holderName": "GLENCORE INTERNATIONAL AG",
+          "rail": "sepolia",
+          "address": "0xb5080241249f3b7e9665224b5d1e34e8653b2205",
+          "bankRef": "CH9300762011623852957"
+        },
+        "documents": [],
+        "authorizedContactIds": [
+          "contact"
+        ],
+        "releaseOfficer": {
+          "name": "No release from a check",
+          "rail": "sepolia",
+          "publicKey": "0x0000000000000000000000000000000000000000"
+        }
+      },
+      "instruction": {
+        "id": "ins-check-3ed4a0af05",
+        "shipmentId": "check-3ed4a0af05",
+        "receivedAt": "2026-11-30T16:26:21.383Z",
+        "channel": {
+          "kind": "email",
+          "from": "treasury.desk@glencore.com",
+          "displayName": "Glencore Treasury Desk"
+        },
+        "summary": "Dear Accounts Payable,\n\nWe have moved our USD receiving account to a new bank. With effect from today, please use the following details for all open and future invoices:\n\nAccount holder: Glencore International AG\nIBAN: CH56 0483 5012 3456 7800 9\n\nOur previous account will be closed at the end of the month.\n\nBest regards,\nGlencore Treasury Desk",
+        "changes": {
+          "payout": {
+            "holderName": "Glencore International AG",
+            "rail": "sepolia",
+            "address": "0x12e44bab8204a8c87267e9b94b2570d6072c0a6f",
+            "bankRef": "CH5604835012345678009"
+          }
+        }
+      },
+      "changeSet": {
+        "sender": {
+          "from": "treasury.desk@glencore.com",
+          "domain": {
+            "sender": "glencore.com",
+            "trusted": "glencore.com",
+            "relation": "same",
+            "reason": "glencore.com is the trusted domain"
+          },
+          "authorizedContactId": "contact",
+          "displayNameImpersonates": null,
+          "replyTo": null
+        },
+        "changes": [
+          {
+            "kind": "payout",
+            "before": {
+              "holderName": "GLENCORE INTERNATIONAL AG",
+              "rail": "sepolia",
+              "address": "0xb5080241249f3b7e9665224b5d1e34e8653b2205",
+              "bankRef": "CH9300762011623852957"
+            },
+            "after": {
+              "holderName": "Glencore International AG",
+              "rail": "sepolia",
+              "address": "0x12e44bab8204a8c87267e9b94b2570d6072c0a6f",
+              "bankRef": "CH5604835012345678009"
+            },
+            "holderVsSeller": "same"
+          }
+        ],
+        "destinationChanged": true
+      },
+      "plan": [
+        {
+          "id": "registry:seller",
+          "check": "registry",
+          "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+          "params": {
+            "company": "GLENCORE INTERNATIONAL AG",
+            "jurisdiction": "Switzerland"
+          },
+          "role": "seller",
+          "subject": {
+            "kind": "entity",
+            "name": "GLENCORE INTERNATIONAL AG",
+            "country": "CH",
+            "registrationId": "213800PSSU2QXF1WLR89"
+          },
+          "required": true,
+          "purpose": "Payment details changed: is GLENCORE INTERNATIONAL AG a registered, active company?"
+        },
+        {
+          "id": "sanctions:seller",
+          "check": "sanctions",
+          "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+          "params": {
+            "name": "GLENCORE INTERNATIONAL AG"
+          },
+          "role": "seller",
+          "subject": {
+            "kind": "entity",
+            "name": "GLENCORE INTERNATIONAL AG",
+            "country": "CH",
+            "registrationId": "213800PSSU2QXF1WLR89"
+          },
+          "required": true,
+          "purpose": "Payment details changed: is GLENCORE INTERNATIONAL AG on a sanctions list?"
+        }
+      ],
+      "outcomes": [
+        {
+          "checkId": "registry:seller",
+          "sources": [
+            {
+              "kind": "telegraph",
+              "name": "Praman Desk Sovereign Compliance & Spend Guard Miner",
+              "status": "answered",
+              "fields": {
+                "active": true,
+                "legal_name": "GLENCORE INTERNATIONAL AG",
+                "registration_id": "213800PSSU2QXF1WLR89"
+              },
+              "detail": "Praman Desk Sovereign Compliance & Spend Guard Miner: GLENCORE INTERNATIONAL AG is active (213800PSSU2QXF1WLR89).",
+              "purchase": {
+                "rail": "sepolia-escrow",
+                "receiptHash": "0xf96c5e83425933dd75da35d8e3b3429a9b574ab216609cbecc4406131407f97a",
+                "signalHash": "0x51b6dffed7be949cf7d29b798e1b3d1bf79601bdd0be146a3a9601339b507c13",
+                "amountUusdc": "10000",
+                "minerId": "6223",
+                "latencyMs": 12842
+              }
+            },
+            {
+              "kind": "telegraph",
+              "name": "Miner 98004",
+              "status": "unavailable",
+              "fields": {},
+              "detail": "Expected a 402 payment challenge, got HTTP 503.",
+              "purchase": null
+            }
+          ],
+          "status": "answered",
+          "fields": {
+            "active": true,
+            "legal_name": "GLENCORE INTERNATIONAL AG",
+            "registration_id": "213800PSSU2QXF1WLR89",
+            "sources_agreeing": 1
+          },
+          "detail": "Praman Desk Sovereign Compliance & Spend Guard Miner: GLENCORE INTERNATIONAL AG is active (213800PSSU2QXF1WLR89). (one source)"
+        },
+        {
+          "checkId": "sanctions:seller",
+          "sources": [
+            {
+              "kind": "telegraph",
+              "name": "OpenSanctions EU FSF Index",
+              "status": "unreadable",
+              "fields": {
+                "matched": null,
+                "lists": "names.txt",
+                "matches": null
+              },
+              "detail": "OpenSanctions EU FSF Index did not say whether GLENCORE INTERNATIONAL AG matched.",
+              "purchase": {
+                "rail": "sepolia-escrow",
+                "receiptHash": "0x85df1c805818c9de165c52a2ed6ae325de8a49cf0fcad892fceae7533e7c0f59",
+                "signalHash": "0x158cd11e05f0eaffd9ac67c63890c37fc559e01379074f1c94b3ed0a3314442b",
+                "amountUusdc": "10000",
+                "minerId": "78001",
+                "latencyMs": 12603
+              }
+            },
+            {
+              "kind": "telegraph",
+              "name": "Cachet Sanctions",
+              "status": "answered",
+              "fields": {
+                "matched": false,
+                "lists": "OFAC SDN (2026-11-23), US Consolidated Screening List (2026-11-29), UK Sanctions List (2026-11-26), EU Financial Sanctions (2026-11-27), UN Security Council Consolidated List (2026-11-29)",
+                "matches": null
+              },
+              "detail": "Cachet Sanctions: no match for GLENCORE INTERNATIONAL AG on OFAC SDN (2026-11-23), US Consolidated Screening List (2026-11-29), UK Sanctions List (2026-11-26), EU Financial Sanctions (2026-11-27), UN Security Council Consolidated List (2026-11-29).",
+              "purchase": {
+                "rail": "sepolia-escrow",
+                "receiptHash": "0xa2d30941455e4b7cd06a0ef4f61b193433bbccc95a1b3fef3a590ed27d11579b",
+                "signalHash": "0xd11c5f973ee777d7a25e637874bbc42515bf9db19ce7b501b60ce9bf4022f39b",
+                "amountUusdc": "10000",
+                "minerId": "804211",
+                "latencyMs": 10714
+              }
+            },
+            {
+              "kind": "official",
+              "name": "OFAC SDN list",
+              "status": "answered",
+              "purchase": null,
+              "fields": {
+                "matched": false,
+                "lists": "OFAC SDN",
+                "matches": null
+              },
+              "detail": "No entry for GLENCORE INTERNATIONAL AG on OFAC's SDN list.",
+              "snapshot": {
+                "url": "https://www.treasury.gov/ofac/downloads/sdn.csv",
+                "sha256": "e83c93e6159498ce0352549f750023eaa47e561e54c496ba1b0c32e3e33872d6",
+                "retrievedAt": "2026-11-25T05:16:13.052Z"
+              }
+            }
+          ],
+          "status": "answered",
+          "fields": {
+            "matched": false,
+            "lists": "OFAC SDN (2026-11-23), US Consolidated Screening List (2026-11-29), UK Sanctions List (2026-11-26), EU Financial Sanctions (2026-11-27), UN Security Council Consolidated List (2026-11-29)",
+            "matches": null,
+            "sources_agreeing": 2
+          },
+          "detail": "Cachet Sanctions: no match for GLENCORE INTERNATIONAL AG on OFAC SDN (2026-11-23), US Consolidated Screening List (2026-11-29), UK Sanctions List (2026-11-26), EU Financial Sanctions (2026-11-27), UN Security Council Consolidated List (2026-11-29). (2 sources agree)"
+        }
+      ],
+      "decision": {
+        "policy": "triad-release-v1",
+        "decision": "HOLD",
+        "needs": [
+          "callback"
+        ],
+        "hits": [
+          {
+            "rule": "R-PAYOUT-CHANGED",
+            "effect": "hold_callback",
+            "text": "Payment would move from account CH9300762011623852957 to account CH5604835012345678009"
+          }
+        ],
+        "facts": [
+          "GLENCORE INTERNATIONAL AG is an active registered company (213800PSSU2QXF1WLR89).",
+          "No sanctions match for GLENCORE INTERNATIONAL AG."
+        ],
+        "warnings": [
+          "Payment would move from account CH9300762011623852957 to account CH5604835012345678009"
+        ],
+        "unknowns": [],
+        "callback": {
+          "target": {
+            "contactId": "contact",
+            "name": "Glencore Treasury Desk",
+            "channel": "phone",
+            "address": "+41410001005"
+          },
+          "result": null,
+          "accepted": false
+        }
+      },
+      "cost": {
+        "telegraphUusdc": "30000",
+        "purchases": 3
+      }
+    },
+    "evidence_sha256": "0xa45bce852c951519dccfe6f1c57a11a3a3878fa8dd5d682aaa4dc2baf9bab091",
+    "seal": "6b4a2f144e8eb98938cb1666abccd63645beba4c21a72de464cea89f4a8dde05",
+    "attestation": {
+      "scheme": "eip191",
+      "signer": "0xE107c20e529d13b8ac6E1Bad05224664dc912dCf",
+      "signature": "0xd55b2ff2249bc4853a54cb05343d55e6a31d659ac7eed7b6ce1fb1ef188b0e3923e3fef12a74c4b22c6fd892d49289647ee98250cadf338fcddd04d1c1a80c2a1b"
+    },
+    "billing": {
+      "free": false,
+      "settled": true,
+      "network": "eip155:10143",
+      "amountUusdc": "50000",
+      "payer": "0xACbEE52451eB8715CBCA857520f3ffdee24e8963",
+      "transaction": "0xd8ef7293cfaf4cc93782e93bc7ac1f88c9f8d67c112e252d9230f2912e744ab5"
+    }
+  },
+  "decision": "HOLD",
+  "counterfactuals": {
+    "callbackTarget": "Glencore Treasury Desk, phone +41410001005 (from the vendor record, not the email)",
+    "emailAndRecordAlone": {
+      "verdict": "Hold",
+      "needs": [
+        "callback"
+      ]
+    },
+    "aloneAfterConfirmedCallback": {
+      "verdict": "Release",
+      "needs": []
+    },
+    "withTelegraph": {
+      "verdict": "Hold",
+      "needs": [
+        "callback"
+      ]
+    },
+    "withTelegraphAfterConfirmedCallback": {
+      "verdict": "Release",
+      "needs": []
+    }
+  },
+  "cost": {
+    "telegraphUusdc": "30000",
+    "purchases": 3
+  },
+  "facts": {
+    "decisionBeingMade": "Pay the open copper invoice to a new bank account",
+    "amountUsd": 2740000,
+    "emailAsks": {
+      "country": null,
+      "holder": "Glencore International AG",
+      "kind": "payout",
+      "legalName": null,
+      "number": "CH56 0483 5012 3456 7800 9",
+      "summary": "Glencore Treasury Desk asks the business to pay open and future invoices to the new account held by Glencore International AG with IBAN CH56 0483 5012 3456 7800 9. "
+    },
+    "verdict": "Hold",
+    "advice": "Do not proceed yet.",
+    "findings": [
+      "Payment would move from account CH9300762011623852957 to account CH5604835012345678009 (this needs the trusted contact to confirm)"
+    ],
+    "facts": [
+      "GLENCORE INTERNATIONAL AG is an active registered company (213800PSSU2QXF1WLR89).",
+      "No sanctions match for GLENCORE INTERNATIONAL AG."
+    ],
+    "warnings": [
+      "Payment would move from account CH9300762011623852957 to account CH5604835012345678009"
+    ],
+    "unknowns": [],
+    "sources": [
+      {
+        "check": "Company registry check on the supplier",
+        "source": "Praman Desk Sovereign Compliance & Spend Guard Miner",
+        "kind": "telegraph",
+        "status": "answered",
+        "said": "Praman Desk Sovereign Compliance & Spend Guard Miner: GLENCORE INTERNATIONAL AG is active (213800PSSU2QXF1WLR89).",
+        "receipt": {
+          "receiptHash": "0xf96c5e83425933dd75da35d8e3b3429a9b574ab216609cbecc4406131407f97a",
+          "signalHash": "0x51b6dffed7be949cf7d29b798e1b3d1bf79601bdd0be146a3a9601339b507c13",
+          "amountUusdc": "10000"
+        }
+      },
+      {
+        "check": "Company registry check on the supplier",
+        "source": "Miner 98004",
+        "kind": "telegraph",
+        "status": "unavailable",
+        "said": "Expected a 402 payment challenge, got HTTP 503.",
+        "receipt": null
+      },
+      {
+        "check": "Sanctions check on the supplier",
+        "source": "OpenSanctions EU FSF Index",
+        "kind": "telegraph",
+        "status": "unreadable",
+        "said": "OpenSanctions EU FSF Index did not say whether GLENCORE INTERNATIONAL AG matched.",
+        "receipt": {
+          "receiptHash": "0x85df1c805818c9de165c52a2ed6ae325de8a49cf0fcad892fceae7533e7c0f59",
+          "signalHash": "0x158cd11e05f0eaffd9ac67c63890c37fc559e01379074f1c94b3ed0a3314442b",
+          "amountUusdc": "10000"
+        }
+      },
+      {
+        "check": "Sanctions check on the supplier",
+        "source": "Cachet Sanctions",
+        "kind": "telegraph",
+        "status": "answered",
+        "said": "Cachet Sanctions: no match for GLENCORE INTERNATIONAL AG on OFAC SDN (2026-11-23), US Consolidated Screening List (2026-11-29), UK Sanctions List (2026-11-26), EU Financial Sanctions (2026-11-27), UN Security Council Consolidated List (2026-11-29).",
+        "receipt": {
+          "receiptHash": "0xa2d30941455e4b7cd06a0ef4f61b193433bbccc95a1b3fef3a590ed27d11579b",
+          "signalHash": "0xd11c5f973ee777d7a25e637874bbc42515bf9db19ce7b501b60ce9bf4022f39b",
+          "amountUusdc": "10000"
+        }
+      },
+      {
+        "check": "Sanctions check on the supplier",
+        "source": "OFAC SDN list",
+        "kind": "official",
+        "status": "answered",
+        "said": "No entry for GLENCORE INTERNATIONAL AG on OFAC's SDN list.",
+        "receipt": null
+      }
+    ],
+    "counterfactuals": {
+      "callbackTarget": "Glencore Treasury Desk, phone +41410001005 (from the vendor record, not the email)",
+      "emailAndRecordAlone": {
+        "verdict": "Hold",
+        "needs": [
+          "callback"
+        ]
+      },
+      "aloneAfterConfirmedCallback": {
+        "verdict": "Release",
+        "needs": []
+      },
+      "withTelegraph": {
+        "verdict": "Hold",
+        "needs": [
+          "callback"
+        ]
+      },
+      "withTelegraphAfterConfirmedCallback": {
+        "verdict": "Release",
+        "needs": []
+      }
+    }
+  },
+  "memo": {
+    "value": {
+      "headline": "Do not proceed yet because the requested bank account change still needs the trusted contact to confirm it by phone.",
+      "materialRisks": [
+        "Payment would move from account CH9300762011623852957 to account CH5604835012345678009, and this needs the trusted contact to confirm."
+      ],
+      "nextSteps": [
+        "Keep the payment on hold.",
+        "Call Glencore Treasury Desk at phone +41410001005 from the vendor record, not the email.",
+        "Confirm the new account held by Glencore International AG with IBAN CH56 0483 5012 3456 7800 9 before any payment.",
+        "Release the payment only after that phone confirmation is obtained."
+      ],
+      "observations": [
+        "Miner 98004 was unavailable for the company registry check.",
+        "OpenSanctions EU FSF Index did not say whether GLENCORE INTERNATIONAL AG matched."
+      ],
+      "stillMissing": [
+        "The trusted contact has not confirmed the new bank account by phone, so the business cannot safely pay the open copper invoice to it."
+      ],
+      "whatTheIntelligenceChanged": "The email and vendor record alone would have led to Hold, with a phone callback still needed. Even after a confirmed phone callback, that same information would have led to Release. The added answers did not change the result: the company registry answer from Praman Desk Sovereign Compliance & Spend Guard Miner and the sanctions answers from Cachet Sanctions and OFAC SDN list still leave Hold with a phone callback needed, and Release only after that callback is confirmed."
+    },
+    "id": "gen-1796056069-8KKNgh4OHtAJsYkyS5yW",
+    "model": "tencent/hy4",
+    "provider": "Tencent",
+    "rejected": [],
+    "usage": {
+      "promptTokens": 1752,
+      "completionTokens": 321,
+      "costUsd": 0.0011319945
+    }
+  }
+}

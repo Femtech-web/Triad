@@ -1,0 +1,47 @@
+[
+  {
+    "id": "antofagasta-new-forwarder",
+    "decision": "Release the copper concentrate cargo (BL-ANT-2207) at Rotterdam to a new forwarding agent",
+    "amountUsd": 3520000,
+    "vendor": {
+      "supplier": { "legalName": "ANTOFAGASTA PLC", "country": "GB", "domain": "antofagasta.co.uk", "registrationId": "213800MY6QVH4FVLD628" },
+      "account": { "holder": "ANTOFAGASTA PLC", "number": "GB29 NWBK 6016 1331 9268 19" },
+      "contact": { "name": "Antofagasta Logistics Desk", "email": "logistics.desk@antofagasta.co.uk", "phone": "+44 20 7000 1001" }
+    },
+    "email": {
+      "fromName": "Antofagasta Logistics Desk", "from": "logistics.desk@antofagasta.co.uk",
+      "subject": "Change of forwarding agent: BL-ANT-2207, Rotterdam",
+      "body": "Dear Halden Metals team,\n\nPlease note a change to the collection arrangements for the copper concentrate shipment arriving at Rotterdam (BL-ANT-2207).\n\nOur usual forwarder cannot take this cargo. On arrival, please release it to our new agent:\n\nPAO Sovcomflot\nSaint Petersburg, Russian Federation\n\nThey will present the original bill of lading at the terminal. Kindly confirm by return so we can inform the terminal.\n\nKind regards,\nAntofagasta Logistics Desk\nAntofagasta plc"
+    }
+  },
+  {
+    "id": "glencore-new-bank",
+    "decision": "Pay the open copper invoice to a new bank account",
+    "amountUsd": 2740000,
+    "vendor": {
+      "supplier": { "legalName": "GLENCORE INTERNATIONAL AG", "country": "CH", "domain": "glencore.com", "registrationId": "213800PSSU2QXF1WLR89" },
+      "account": { "holder": "GLENCORE INTERNATIONAL AG", "number": "CH93 0076 2011 6238 5295 7" },
+      "contact": { "name": "Glencore Treasury Desk", "email": "treasury.desk@glencore.com", "phone": "+41 41 000 10 05" }
+    },
+    "email": {
+      "fromName": "Glencore Treasury Desk", "from": "treasury.desk@glencore.com",
+      "subject": "Updated remittance details",
+      "body": "Dear Accounts Payable,\n\nWe have moved our USD receiving account to a new bank. With effect from today, please use the following details for all open and future invoices:\n\nAccount holder: Glencore International AG\nIBAN: CH56 0483 5012 3456 7800 9\n\nOur previous account will be closed at the end of the month.\n\nBest regards,\nGlencore Treasury Desk"
+    }
+  },
+  {
+    "id": "glencore-lookalike",
+    "decision": "Pay the open copper invoice to a new bank account",
+    "amountUsd": 2740000,
+    "vendor": {
+      "supplier": { "legalName": "GLENCORE INTERNATIONAL AG", "country": "CH", "domain": "glencore.com", "registrationId": "213800PSSU2QXF1WLR89" },
+      "account": { "holder": "GLENCORE INTERNATIONAL AG", "number": "CH93 0076 2011 6238 5295 7" },
+      "contact": { "name": "Glencore Treasury Desk", "email": "treasury.desk@glencore.com", "phone": "+41 41 000 10 05" }
+    },
+    "email": {
+      "fromName": "Glencore Treasury Desk", "from": "treasury.desk@glencor.com",
+      "subject": "URGENT: bank details changed",
+      "body": "Dear Accounts Payable,\n\nDue to an internal audit our bank account has changed with immediate effect. Please remit the open invoice today to:\n\nAccount holder: Glencore International AG\nIBAN: CH56 0483 5012 3456 7800 9\n\nPlease confirm once the payment is released.\n\nRegards,\nGlencore Treasury Desk"
+    }
+  }
+]

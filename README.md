@@ -19,7 +19,7 @@
 
 ## Judges, start here
 
-Everything below is free, and needs no wallet or login. Networks: Ethereum Sepolia and Solana devnet, test USDC.
+Everything below is free, and needs no wallet or login. Networks: Ethereum Sepolia and Solana devnet, test USDC; agents can also pay on Monad testnet.
 
 | What | Run it | Check it | Inspect the request and payment | Break it | Reproduce it |
 | --- | --- | --- | --- | --- | --- |
@@ -28,6 +28,8 @@ Everything below is free, and needs no wallet or login. Networks: Ethereum Sepol
 | **Benchmark** | [`/benchmark`](https://triad-five-steel.vercel.app/benchmark) | Each Triad verdict links to its evidence file | Each x402 payment's Solana transaction is in the file | [12,585 independent look-alikes](benchmark/independent/lookalikes/README.md), none cleared | `pnpm bench grade`, `pnpm bench:roi`, `pnpm bench:lookalikes` |
 | **Agents** | `POST https://triad-five-steel.vercel.app/api/v1/check`: 5 free a day, then $0.05 over x402; or the [MCP server](apps/mcp) | The MCP tool `verify_evidence` | The `PAYMENT-REQUIRED` challenge, then the settlement in `PAYMENT-RESPONSE`; the [first sale on Solana devnet](https://explorer.solana.com/tx/mgsyaJcHqfVdhUu9bDBqmQdcBCJKSdAvTxTQkF8TSdrrGGXXCpYohHRC2BbMn4oVXxtHcrUnCdy7jBUhyS3wp6a?cluster=devnet) | Send a look-alike sender | `pnpm --filter @triad/mcp start`; buy one with `apps/mcp/src/try-paid.ts` |
 | **Release on-chain** | An attack-lab CLEAR, then **Fund the escrow and release** (0.01 test USDC) | [Sepolia release](https://sepolia.etherscan.io/tx/0xd46048560cd6c9c2ca909c30258a5486144830ac354344f6180defcfbb93ce58), [Solana release](https://explorer.solana.com/tx/4DXdA22k8fzK8QCYMRa7UZooy86catQAoRDUBnFjeABF1MKoswHd2vVqjJXsiYonp2tnHKQcNf1cqvGFQxfEWJnV?cluster=devnet) | The signed authorization names the evidence hash; the escrow stores it | Change any signed field and the escrow reverts | `(cd contracts/evm && forge test)`, `(cd programs/solana && anchor build && cargo test)` |
+
+Telegraph's commercial use cases, built on Triad: [Monad #15](#monad-15-a-machine-operated-intelligence-business), agents paying Triad on Monad, with revenue, intelligence spend and margin per run; and [Tencent #01](#tencent-01-enterprise-decision-assurance-with-hunyuan), a Hunyuan agent whose memos show where Telegraph's answers changed the decision.
 
 ## The problem
 
@@ -136,7 +138,7 @@ Live at **https://triad-five-steel.vercel.app**, on testnets.
 **Verify any evidence file** in your browser: the viewer recomputes the SHA-256 from the canonical bytes with Web Crypto, and a dropped-in file is never uploaded.
 
 
-**For agents.** `POST /api/v1/check` takes the same fields as the page and returns the verdict, the plain-language next steps, and the signed evidence file. Each address gets 5 free checks a day. After that, a check costs **$0.05 in devnet USDC over x402 on Solana**, settled through the public x402 facilitator only after a decision was made.
+**For agents.** `POST /api/v1/check` takes the same fields as the page and returns the verdict, the plain-language next steps, and the signed evidence file. Each address gets 5 free checks a day. After that, a check costs **$0.05 in test USDC over x402, on Solana devnet or Monad testnet**, settled through that network's public x402 facilitator only after a decision was made.
 ```sh
 curl -s https://triad-five-steel.vercel.app/api/v1/check -H 'content-type: application/json' -d '{
   "supplier": {"legalName": "GLENCORE INTERNATIONAL AG", "country": "CH", "domain": "glencore.com"},
@@ -146,7 +148,7 @@ curl -s https://triad-five-steel.vercel.app/api/v1/check -H 'content-type: appli
   "change":   {"kind": "payout", "holder": "GLENCORE INTERNATIONAL AG", "number": "CH5604835012345678009"}
 }' | jq '{decision, headline, nextSteps}'
 ```
-The [MCP server](apps/mcp) (`pnpm --filter @triad/mcp start`) gives an agent four tools: `check_payment_change`, `record_callback_answer`, `share_decision` and `verify_evidence`. With `TRIAD_PAYER_KEYFILE` set to a devnet keypair, it pays the x402 price itself once the free allowance is used.
+The [MCP server](apps/mcp) (`pnpm --filter @triad/mcp start`) gives an agent four tools: `check_payment_change`, `record_callback_answer`, `share_decision` and `verify_evidence`. With `TRIAD_PAYER_KEYFILE` set to a Solana devnet keypair, or an EVM key file for Monad testnet, it pays the x402 price itself once the free allowance is used.
 
 **From your inbox.** The [browser extension](apps/extension), for Chrome and Firefox, reads the open email in Gmail or Outlook on the web, only when you click its icon. It matches the email to a supplier you saved, a list that stays in your browser, and opens the check filled in. The email travels in the URL fragment, which never reaches a server until you press "Check it".
 
@@ -161,6 +163,44 @@ pnpm -s triad decide benchmark/scenarios/pickup-swap-sanctioned.json --send   # 
 pnpm -s triad verify docs/results/decisions/2026-11-24T0625Z-pickup-swap-sanctioned.json
 pnpm -s triad release <evidence.json> [--send]                               # pay a CLEAR decision on Sepolia
 ```
+
+## Use cases on Telegraph's commercial list
+
+### Monad #15: a machine-operated intelligence business
+
+Triad sells its check to other agents and pays for the intelligence behind each one. [`apps/mcp/src/payment-run.ts`](apps/mcp/src/payment-run.ts) is the customer: an accounts-payable agent that, before each payment run, sends every pending instruction through Triad and pays $0.05 a check over x402, settled on Monad testnet through the Monad x402 facilitator. For each check, Triad buys what it needs from Telegraph and records what that cost, so every run reports revenue, intelligence spend and margin.
+
+Run of 30 Nov, 15:51 UTC ([record](docs/results/payment-runs/2026-11-30T1551Z.json)), four pending instructions:
+
+| Instruction | Verdict | Paid on Monad | Telegraph answers bought |
+| --- | --- | --- | --- |
+| Glencore bank change from a look-alike domain | Stop | [$0.05](https://testnet.monadscan.com/tx/0x4f1d1cf86df89974b2ac95ff656220b73ac821255a5d9e02709d91e5a5460204) | 0: the email alone decides |
+| Glencore bank change from the real mailbox | Hold for the callback | [$0.05](https://testnet.monadscan.com/tx/0xd8717f54a01c0ee16e2d6d0d6169428c0162db83a6f7985ffbe8df43c1c41f84) | 2, $0.02 |
+| Antofagasta cargo to a new pickup agent, PAO Sovcomflot | Stop: OFAC SDN match | [$0.05](https://testnet.monadscan.com/tx/0xa837cc038429a1f7716ba3fc20fb7b26b565e6f0e201c0d534afba778911b873) | 2, $0.02 |
+| Aurubis invoice paid as agreed | Release | [$0.05](https://testnet.monadscan.com/tx/0x1e2615f1fc3796f05d2ef77b18ffa236c92538c641395b80fc562500dc46f7dd) | 0: nothing changed |
+
+Revenue $0.20, intelligence $0.04, margin $0.16 per run. An instruction that changes nothing, or that the email alone settles, costs Triad nothing to answer, which is where the margin comes from. In the run three minutes earlier ([record](docs/results/payment-runs/2026-11-30T1548Z.json)), the answers that reached Triad carried no escrow receipt, so Triad treated them as unpaid and unusable: it was not charged, the bank change waited for missing evidence as well as the callback, and the OFAC list still stopped the Sovcomflot release. An unfunded payment is refused before any work (`insufficient_funds`), so it buys nothing. Payments to Triad settle on Monad; Triad pays Telegraph through its escrow on Sepolia. Testnets only.
+
+### Tencent #01: enterprise decision assurance with Hunyuan
+
+[`apps/mcp/src/assure.ts`](apps/mcp/src/assure.ts) is an agent that investigates before a business acts on a supplier's request. Tencent Hunyuan (`tencent/hy4`), reached through OpenRouter pinned to Tencent with no fallback, works alongside Triad's rules in four steps:
+
+1. Hunyuan reads the supplier's email and pulls out what it asks the business to change: a new bank account, or a new party to collect the cargo.
+2. The agent pays Triad $0.05 on Monad testnet for a check. Triad buys registry and sanctions answers from Telegraph miners, cross-checks them against the official lists, and decides with its fixed rules.
+3. If a required answer comes back unusable, the agent has Triad buy it again.
+4. Hunyuan writes a decision memo from the signed evidence. The memo gives the material risks, what is still missing and the next steps, and sets out what the same rules would decide from the email and vendor record alone, before and after the phone callback, so the reader can see whether the intelligence changed the outcome. Hunyuan explains the verdict and never changes it. Its own observations are labelled and never reach the rules.
+
+Run of 30 Nov, 16:26 UTC, three requests:
+
+| Request | Email and record alone | With Telegraph's answers | Answers bought | Memo |
+| --- | --- | --- | --- | --- |
+| Antofagasta asks to release $3.52m of copper concentrate to a new pickup agent, PAO Sovcomflot | Hold, then Release once the logistics desk confirms by phone | **Stop**: OFAC SDN and Cachet Sanctions match | 4, $0.04 | [memo](docs/results/assurance/2026-11-30T1626Z-antofagasta-new-forwarder.md) · [paid on Monad](https://testnet.monadscan.com/tx/0x7d2bc036067ee6f1ba5daa2e46f933281ff605ec12425cf67d2b4e5e41094f61) |
+| Glencore, from its real mailbox, asks to pay $2.74m to a new bank account | Hold, then Release after the callback | Hold, then Release after the callback: registry active, no sanctions match | 3, $0.03 | [memo](docs/results/assurance/2026-11-30T1626Z-glencore-new-bank.md) · [paid on Monad](https://testnet.monadscan.com/tx/0xd8ef7293cfaf4cc93782e93bc7ac1f88c9f8d67c112e252d9230f2912e744ab5) |
+| The same request from glencor.com | Stop | Stop: nothing needed buying | 0 | [memo](docs/results/assurance/2026-11-30T1626Z-glencore-lookalike.md) · [paid on Monad](https://testnet.monadscan.com/tx/0x1119c7fc3a93abc518842bcac223082c5f71bbf1e2b8403ccd48dcda339c75dd) |
+
+In the Sovcomflot case the intelligence changes the outcome. The email comes from Antofagasta's real logistics desk, so on the email and record alone, a confirmed callback would release $3.52m of cargo. With Telegraph's answers, the release stops on a sanctions match, whatever the callback says. Hunyuan also notices what fixed rules cannot. One registry answer was set aside as being about another entity, "публичное акционерное общество «Современный коммерческий флот»", and Hunyuan's observation notes that this is Public Joint Stock Company "Modern Commercial Fleet", likely the same company as PAO Sovcomflot.
+
+Each memo comes with a JSON record ([folder](docs/results/assurance)) holding Triad's signed evidence, the Monad payment, and the model, provider, tokens and cost of every Hunyuan call. A memo costs about $0.001 to $0.002 of Hunyuan. `node --import tsx src/assure.ts --memo <record.json>` rewrites a memo from its record without paying for the check again.
 
 ## Commercial summary
 
@@ -248,12 +288,20 @@ pnpm web                        # sync the public record into the app and start 
 
 Live runs need testnet keys (`pnpm keys` writes owner-only files to `.secrets/`) and a Telegraph escrow balance (`pnpm telegraph:deposit --from .secrets/evm-operator.json --usdc 1 --send`). The web app reads its keys from `TRIAD_EVM_OPERATOR_KEY` and `TRIAD_EVM_RELEASE_OFFICER_KEY` when deployed, or from `.secrets/` locally. Without them it still serves every page and replays recorded runs. If your resolver can't reach Telegraph's node, set `TELEGRAPH_DNS=google`.
 
+The two paying agents run against any Triad deployment, with an EVM key file holding Monad testnet USDC (`{ "private_key": "0x..." }`):
+
+```sh
+cd apps/mcp
+TRIAD_URL=https://triad-five-steel.vercel.app TRIAD_PAYER_KEYFILE=<key file> node --import tsx src/payment-run.ts
+OPENROUTER_API_KEY=... TRIAD_URL=https://triad-five-steel.vercel.app TRIAD_PAYER_KEYFILE=<key file> node --import tsx src/assure.ts
+```
+
 ## Repository
 
 ```
 apps/web            the payment check, attack lab, callback, release, evidence viewer and benchmark (Next.js)
 apps/cli            triad decide | verify | fund | release
-apps/mcp            the MCP server for agents
+apps/mcp            the MCP server for agents, and two agents that pay Triad: payment-run (Monad #15), assure (Tencent #01)
 apps/extension      the Gmail and Outlook browser extension
 packages/           core · intel · evidence · settle
 contracts/evm       ShipmentEscrow (Foundry)

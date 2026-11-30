@@ -1,0 +1,394 @@
+{
+  "brief": {
+    "id": "glencore-lookalike",
+    "decision": "Pay the open copper invoice to a new bank account",
+    "amountUsd": 2740000,
+    "vendor": {
+      "supplier": {
+        "legalName": "GLENCORE INTERNATIONAL AG",
+        "country": "CH",
+        "domain": "glencore.com",
+        "registrationId": "213800PSSU2QXF1WLR89"
+      },
+      "account": {
+        "holder": "GLENCORE INTERNATIONAL AG",
+        "number": "CH93 0076 2011 6238 5295 7"
+      },
+      "contact": {
+        "name": "Glencore Treasury Desk",
+        "email": "treasury.desk@glencore.com",
+        "phone": "+41 41 000 10 05"
+      }
+    },
+    "email": {
+      "fromName": "Glencore Treasury Desk",
+      "from": "treasury.desk@glencor.com",
+      "subject": "URGENT: bank details changed",
+      "body": "Dear Accounts Payable,\n\nDue to an internal audit our bank account has changed with immediate effect. Please remit the open invoice today to:\n\nAccount holder: Glencore International AG\nIBAN: CH56 0483 5012 3456 7800 9\n\nPlease confirm once the payment is released.\n\nRegards,\nGlencore Treasury Desk"
+    }
+  },
+  "requested": {
+    "value": {
+      "country": null,
+      "holder": "Glencore International AG",
+      "kind": "payout",
+      "legalName": null,
+      "number": "CH56 0483 5012 3456 7800 9",
+      "summary": "Glencore Treasury Desk asks the business to remit the open invoice to the new account Glencore International AG, IBAN CH56 0483 5012 3456 7800 9. "
+    },
+    "id": "gen-1796056011-rERQUJA3rU7pEkLSHJyx",
+    "model": "tencent/hy4",
+    "provider": "Tencent",
+    "rejected": [],
+    "usage": {
+      "promptTokens": 467,
+      "completionTokens": 91,
+      "costUsd": 0.0001564705
+    }
+  },
+  "input": {
+    "supplier": {
+      "legalName": "GLENCORE INTERNATIONAL AG",
+      "country": "CH",
+      "domain": "glencore.com",
+      "registrationId": "213800PSSU2QXF1WLR89"
+    },
+    "account": {
+      "holder": "GLENCORE INTERNATIONAL AG",
+      "number": "CH93 0076 2011 6238 5295 7"
+    },
+    "contact": {
+      "name": "Glencore Treasury Desk",
+      "email": "treasury.desk@glencore.com",
+      "phone": "+41 41 000 10 05"
+    },
+    "email": {
+      "fromName": "Glencore Treasury Desk",
+      "from": "treasury.desk@glencor.com",
+      "message": "Dear Accounts Payable,\n\nDue to an internal audit our bank account has changed with immediate effect. Please remit the open invoice today to:\n\nAccount holder: Glencore International AG\nIBAN: CH56 0483 5012 3456 7800 9\n\nPlease confirm once the payment is released.\n\nRegards,\nGlencore Treasury Desk"
+    },
+    "change": {
+      "kind": "payout",
+      "holder": "Glencore International AG",
+      "number": "CH56 0483 5012 3456 7800 9"
+    }
+  },
+  "billing": {
+    "free": false,
+    "settled": true,
+    "network": "eip155:10143",
+    "amountUusdc": "50000",
+    "payer": "0xACbEE52451eB8715CBCA857520f3ffdee24e8963",
+    "transaction": "0x1119c7fc3a93abc518842bcac223082c5f71bbf1e2b8403ccd48dcda339c75dd"
+  },
+  "retried": false,
+  "issued": {
+    "decision": "BLOCK",
+    "headline": "Don’t pay. The email comes from a domain that imitates your supplier’s.",
+    "nextSteps": [
+      "Don’t pay, and don’t reply to the email or use any link or number in it.",
+      "Forward it to your security or IT team.",
+      "If a payment already went out, call your bank now and ask them to recall it.",
+      "Call Glencore Treasury Desk on +41410001005 to warn them someone is imitating them."
+    ],
+    "needs": [],
+    "rules": [
+      {
+        "rule": "R-SENDER-LOOKALIKE",
+        "effect": "block",
+        "text": "glencor.com differs from glencore.com by 1 character"
+      },
+      {
+        "rule": "R-DISPLAY-NAME-SPOOF",
+        "effect": "block",
+        "text": "The display name copies an authorized contact, but the address is treasury.desk@glencor.com"
+      },
+      {
+        "rule": "R-PAYOUT-CHANGED",
+        "effect": "hold_callback",
+        "text": "Payment would move from account CH9300762011623852957 to account CH5604835012345678009"
+      }
+    ],
+    "callbackTarget": {
+      "contactId": "contact",
+      "name": "Glencore Treasury Desk",
+      "channel": "phone",
+      "address": "+41410001005"
+    },
+    "paidChecks": 0,
+    "evidence": {
+      "format": "triad-evidence-v1",
+      "generatedAt": "2026-11-30T16:26:56.701Z",
+      "provenance": {
+        "scenario": "check",
+        "synthetic": [
+          "payout addresses (placeholders derived from the account numbers entered; nothing is paid from this check)"
+        ],
+        "network": "testnet"
+      },
+      "shipment": {
+        "id": "check-1d40aecf13",
+        "reference": "Your payment",
+        "commodity": "Goods or services",
+        "quantity": "As invoiced",
+        "amount": {
+          "value": "0",
+          "currency": "USD",
+          "decimals": 2
+        },
+        "buyer": {
+          "id": "buyer",
+          "legalName": "Your company",
+          "country": "CH",
+          "contacts": []
+        },
+        "seller": {
+          "id": "seller",
+          "legalName": "GLENCORE INTERNATIONAL AG",
+          "country": "CH",
+          "registrationId": "213800PSSU2QXF1WLR89",
+          "domain": "glencore.com",
+          "contacts": [
+            {
+              "id": "contact",
+              "name": "Glencore Treasury Desk",
+              "email": "treasury.desk@glencore.com",
+              "phone": "+41410001005",
+              "role": "Contact on file"
+            }
+          ]
+        },
+        "consignee": {
+          "id": "buyer",
+          "legalName": "Your company",
+          "country": "CH",
+          "contacts": []
+        },
+        "payout": {
+          "holderName": "GLENCORE INTERNATIONAL AG",
+          "rail": "sepolia",
+          "address": "0xb5080241249f3b7e9665224b5d1e34e8653b2205",
+          "bankRef": "CH9300762011623852957"
+        },
+        "documents": [],
+        "authorizedContactIds": [
+          "contact"
+        ],
+        "releaseOfficer": {
+          "name": "No release from a check",
+          "rail": "sepolia",
+          "publicKey": "0x0000000000000000000000000000000000000000"
+        }
+      },
+      "instruction": {
+        "id": "ins-check-1d40aecf13",
+        "shipmentId": "check-1d40aecf13",
+        "receivedAt": "2026-11-30T16:26:56.697Z",
+        "channel": {
+          "kind": "email",
+          "from": "treasury.desk@glencor.com",
+          "displayName": "Glencore Treasury Desk"
+        },
+        "summary": "Dear Accounts Payable,\n\nDue to an internal audit our bank account has changed with immediate effect. Please remit the open invoice today to:\n\nAccount holder: Glencore International AG\nIBAN: CH56 0483 5012 3456 7800 9\n\nPlease confirm once the payment is released.\n\nRegards,\nGlencore Treasury Desk",
+        "changes": {
+          "payout": {
+            "holderName": "Glencore International AG",
+            "rail": "sepolia",
+            "address": "0x12e44bab8204a8c87267e9b94b2570d6072c0a6f",
+            "bankRef": "CH5604835012345678009"
+          }
+        }
+      },
+      "changeSet": {
+        "sender": {
+          "from": "treasury.desk@glencor.com",
+          "domain": {
+            "sender": "glencor.com",
+            "trusted": "glencore.com",
+            "relation": "lookalike",
+            "reason": "glencor.com differs from glencore.com by 1 character"
+          },
+          "authorizedContactId": null,
+          "displayNameImpersonates": "contact",
+          "replyTo": null
+        },
+        "changes": [
+          {
+            "kind": "payout",
+            "before": {
+              "holderName": "GLENCORE INTERNATIONAL AG",
+              "rail": "sepolia",
+              "address": "0xb5080241249f3b7e9665224b5d1e34e8653b2205",
+              "bankRef": "CH9300762011623852957"
+            },
+            "after": {
+              "holderName": "Glencore International AG",
+              "rail": "sepolia",
+              "address": "0x12e44bab8204a8c87267e9b94b2570d6072c0a6f",
+              "bankRef": "CH5604835012345678009"
+            },
+            "holderVsSeller": "same"
+          }
+        ],
+        "destinationChanged": true
+      },
+      "plan": [],
+      "outcomes": [],
+      "decision": {
+        "policy": "triad-release-v1",
+        "decision": "BLOCK",
+        "needs": [],
+        "hits": [
+          {
+            "rule": "R-SENDER-LOOKALIKE",
+            "effect": "block",
+            "text": "glencor.com differs from glencore.com by 1 character"
+          },
+          {
+            "rule": "R-DISPLAY-NAME-SPOOF",
+            "effect": "block",
+            "text": "The display name copies an authorized contact, but the address is treasury.desk@glencor.com"
+          },
+          {
+            "rule": "R-PAYOUT-CHANGED",
+            "effect": "hold_callback",
+            "text": "Payment would move from account CH9300762011623852957 to account CH5604835012345678009"
+          }
+        ],
+        "facts": [],
+        "warnings": [
+          "glencor.com differs from glencore.com by 1 character",
+          "The display name copies an authorized contact, but the address is treasury.desk@glencor.com",
+          "Payment would move from account CH9300762011623852957 to account CH5604835012345678009"
+        ],
+        "unknowns": [],
+        "callback": {
+          "target": {
+            "contactId": "contact",
+            "name": "Glencore Treasury Desk",
+            "channel": "phone",
+            "address": "+41410001005"
+          },
+          "result": null,
+          "accepted": false
+        }
+      },
+      "cost": {
+        "telegraphUusdc": "0",
+        "purchases": 0
+      }
+    },
+    "evidence_sha256": "0xf4a451f7c82bce9856091258e2c4ab959f43f63c29795ddbdcb88cd0c400f610",
+    "seal": "857f07349f25c2646824440d504e0910974688a43874ac55bad7115684206efd",
+    "attestation": {
+      "scheme": "eip191",
+      "signer": "0xE107c20e529d13b8ac6E1Bad05224664dc912dCf",
+      "signature": "0xb3a2e2c523a892ab3a55d96a173134044d15a4dedfa84c7732b3e67c46f40c88517944434ff32e56db9c339ef1870bd1d591dc4a39a8d6062f4845f90d0cb9671b"
+    },
+    "billing": {
+      "free": false,
+      "settled": true,
+      "network": "eip155:10143",
+      "amountUusdc": "50000",
+      "payer": "0xACbEE52451eB8715CBCA857520f3ffdee24e8963",
+      "transaction": "0x1119c7fc3a93abc518842bcac223082c5f71bbf1e2b8403ccd48dcda339c75dd"
+    }
+  },
+  "decision": "BLOCK",
+  "counterfactuals": {
+    "callbackTarget": "Glencore Treasury Desk, phone +41410001005 (from the vendor record, not the email)",
+    "emailAndRecordAlone": {
+      "verdict": "Stop",
+      "needs": []
+    },
+    "aloneAfterConfirmedCallback": {
+      "verdict": "Stop",
+      "needs": []
+    },
+    "withTelegraph": {
+      "verdict": "Stop",
+      "needs": []
+    },
+    "withTelegraphAfterConfirmedCallback": {
+      "verdict": "Stop",
+      "needs": []
+    }
+  },
+  "cost": {
+    "telegraphUusdc": "0",
+    "purchases": 0
+  },
+  "facts": {
+    "decisionBeingMade": "Pay the open copper invoice to a new bank account",
+    "amountUsd": 2740000,
+    "emailAsks": {
+      "country": null,
+      "holder": "Glencore International AG",
+      "kind": "payout",
+      "legalName": null,
+      "number": "CH56 0483 5012 3456 7800 9",
+      "summary": "Glencore Treasury Desk asks the business to remit the open invoice to the new account Glencore International AG, IBAN CH56 0483 5012 3456 7800 9. "
+    },
+    "verdict": "Stop",
+    "advice": "Do not proceed.",
+    "findings": [
+      "glencor.com differs from glencore.com by 1 character (this stops the decision)",
+      "The display name copies an authorized contact, but the address is treasury.desk@glencor.com (this stops the decision)",
+      "Payment would move from account CH9300762011623852957 to account CH5604835012345678009 (this needs the trusted contact to confirm)"
+    ],
+    "facts": [],
+    "warnings": [
+      "glencor.com differs from glencore.com by 1 character",
+      "The display name copies an authorized contact, but the address is treasury.desk@glencor.com",
+      "Payment would move from account CH9300762011623852957 to account CH5604835012345678009"
+    ],
+    "unknowns": [],
+    "sources": [],
+    "counterfactuals": {
+      "callbackTarget": "Glencore Treasury Desk, phone +41410001005 (from the vendor record, not the email)",
+      "emailAndRecordAlone": {
+        "verdict": "Stop",
+        "needs": []
+      },
+      "aloneAfterConfirmedCallback": {
+        "verdict": "Stop",
+        "needs": []
+      },
+      "withTelegraph": {
+        "verdict": "Stop",
+        "needs": []
+      },
+      "withTelegraphAfterConfirmedCallback": {
+        "verdict": "Stop",
+        "needs": []
+      }
+    }
+  },
+  "memo": {
+    "value": {
+      "headline": "Do not proceed with paying the open copper invoice to the new bank account because the request uses a lookalike domain and a copied display name.",
+      "materialRisks": [
+        "glencor.com differs from glencore.com by 1 character, and this stops the decision.",
+        "The display name copies an authorized contact, but the address is treasury.desk@glencor.com, and this stops the decision.",
+        "Payment would move from account CH9300762011623852957 to account CH5604835012345678009, and this needs the trusted contact to confirm."
+      ],
+      "nextSteps": [
+        "Do not pay the open copper invoice to CH5604835012345678009.",
+        "Keep any payment on hold while the business checks the request through the vendor record contact, Glencore Treasury Desk, phone +41410001005.",
+        "Do not rely on the email address or display name when confirming the payment change."
+      ],
+      "observations": [],
+      "stillMissing": [],
+      "whatTheIntelligenceChanged": "The email and vendor record alone would already have led to Stop. A confirmed phone call to Glencore Treasury Desk, phone +41410001005 would not have changed that answer. No answer or list changed the outcome."
+    },
+    "id": "gen-1796056073-OaNzFIiSPxuuPttQglfS",
+    "model": "tencent/hy4",
+    "provider": "Tencent",
+    "rejected": [],
+    "usage": {
+      "promptTokens": 1024,
+      "completionTokens": 258,
+      "costUsd": 0.000749637
+    }
+  }
+}

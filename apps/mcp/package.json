@@ -14,8 +14,10 @@
   "dependencies": {
     "@modelcontextprotocol/sdk": "1.32.2",
     "@solana/kit": "8.6.0",
+    "@triad/core": "workspace:*",
     "@triad/evidence": "workspace:*",
     "@x402/core": "2.29.0",
+    "@x402/evm": "2.29.0",
     "@x402/svm": "2.29.0",
     "viem": "2.57.14",
     "zod": "4.6.7"
