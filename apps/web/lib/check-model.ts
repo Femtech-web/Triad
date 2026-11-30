@@ -70,20 +70,25 @@ export function toCase(input: ParsedCheck, id: string): { shipment: Shipment; in
 
 // A scheduled screening of a supplier already on record. It becomes a check that changes nothing, sent by the contact
 // on file, so the only thing that can stop payments as agreed is what the screening finds.
+// A company with no contact on file, such as one an agent was asked to verify, is screened without one.
 export const screenInputSchema = z.object({
   supplier: z.object({ legalName: name, country: iso, domain, registrationId: z.string().trim().max(64).optional() }),
-  contact: z.object({ name: z.string().trim().min(1, 'Enter a name').max(120), email, phone: phone.optional() }),
+  contact: z.object({ name: z.string().trim().min(1, 'Enter a name').max(120), email, phone: phone.optional() }).optional(),
 });
 export type ScreenInput = z.input<typeof screenInputSchema>;
-export const SCREEN_SYNTHETIC = [
-  'instruction (a scheduled screening, not an email: it asks whether payments may continue as agreed)',
-  'payout address (a placeholder; nothing is paid from a screening)',
-];
+export function screenSynthetic(input: z.output<typeof screenInputSchema>): string[] {
+  return [
+    'instruction (a scheduled screening, not an email: it asks whether payments may continue as agreed)',
+    'payout address (a placeholder; nothing is paid from a screening)',
+    ...(input.contact ? [] : [`contact on file (none was given; the screening is recorded as sent from screening@${input.supplier.domain})`]),
+  ];
+}
 
 export function toScreenCase(input: z.output<typeof screenInputSchema>, id: string): { shipment: Shipment; instruction: Instruction } {
+  const contact = input.contact ?? { name: 'No contact on file', email: `screening@${input.supplier.domain}` };
   return toCase({
-    supplier: input.supplier, contact: input.contact, account: { holder: input.supplier.legalName, number: 'ONFILE' },
-    email: { fromName: input.contact.name, from: input.contact.email, message: `Scheduled screening of ${input.supplier.legalName}: may payments continue as agreed?` },
+    supplier: input.supplier, contact, account: { holder: input.supplier.legalName, number: 'ONFILE' },
+    email: { fromName: contact.name, from: contact.email, message: `Scheduled screening of ${input.supplier.legalName}: may payments continue as agreed?` },
     change: { kind: 'none' },
   }, id);
 }

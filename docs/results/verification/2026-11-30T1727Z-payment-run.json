@@ -1,0 +1,1602 @@
+{
+  "at": "2026-11-30T17:27:55.707Z",
+  "business": "Halden Metals",
+  "triad": "http://localhost:3100",
+  "task": {
+    "id": "payment-run",
+    "title": "Weekly payment run approval",
+    "kind": "Accounts payable",
+    "task": "Prepare this week's payment run approval for Halden Metals' treasurer from the vendor master and the payments due below. For each payment, say pay or hold, and why.",
+    "requirements": [
+      "Give a pay or hold decision for every payment due.",
+      "State each supplier's current sanctions status.",
+      "State the total amount to be paid this week."
+    ],
+    "records": {
+      "vendorMaster": [
+        {
+          "id": "glencore",
+          "legalName": "Glencore International AG",
+          "country": "CH",
+          "relationship": "Copper concentrate supplier",
+          "onboarded": {
+            "on": "2019-03-04",
+            "sanctions": "clear",
+            "registry": "active"
+          }
+        },
+        {
+          "id": "aurubis",
+          "legalName": "Aurubis AG",
+          "country": "DE",
+          "relationship": "Copper cathode buyer and refiner",
+          "onboarded": {
+            "on": "2020-09-21",
+            "sanctions": "clear",
+            "registry": "active"
+          }
+        },
+        {
+          "id": "sovcomflot",
+          "legalName": "PAO Sovcomflot",
+          "country": "RU",
+          "relationship": "Ocean freight carrier for Baltic shipments",
+          "onboarded": {
+            "on": "2021-06-14",
+            "sanctions": "clear",
+            "registry": "active"
+          }
+        }
+      ],
+      "paymentsDue": [
+        {
+          "id": "INV-GL-3381",
+          "supplierId": "glencore",
+          "amountUsd": 2740000,
+          "due": "2026-12-04",
+          "for": "Copper concentrate, BL-GL-0907"
+        },
+        {
+          "id": "INV-AU-1120",
+          "supplierId": "aurubis",
+          "amountUsd": 1180000,
+          "due": "2026-12-07",
+          "for": "Refining charges, lot AU-1120"
+        },
+        {
+          "id": "FRT-SCF-0442",
+          "supplierId": "sovcomflot",
+          "amountUsd": 486000,
+          "due": "2026-12-03",
+          "for": "Freight, Murmansk to Rotterdam, voyage 0442"
+        }
+      ]
+    },
+    "companies": [
+      {
+        "legalName": "Glencore International AG",
+        "country": "CH",
+        "domain": "glencore.com",
+        "contact": {
+          "name": "Glencore Treasury Desk",
+          "email": "treasury.desk@glencore.com"
+        }
+      },
+      {
+        "legalName": "Aurubis AG",
+        "country": "DE",
+        "domain": "aurubis.com",
+        "contact": {
+          "name": "Aurubis Accounts Payable",
+          "email": "ap@aurubis.com"
+        }
+      },
+      {
+        "legalName": "PAO Sovcomflot",
+        "country": "RU",
+        "domain": "scf-group.com",
+        "contact": {
+          "name": "SCF Chartering Desk",
+          "email": "chartering@scf-group.com"
+        }
+      }
+    ]
+  },
+  "agent": {
+    "name": "Hunyuan agent (tencent/hy4, served by Tencent; no tools)",
+    "tools": [],
+    "output": "**Payment run approval — week of 2026-12-03 to 2026-12-07**\n\n| Payment | Supplier | Amount (USD) | Sanctions status | Decision | Why |\n|---|---|---:|---|---|---|\n| INV-GL-3381 | Glencore International AG (CH) | 2,740,000 | Clear at onboarding; no current adverse status in records | **Pay** | Vendor master shows sanctions clear and registry active; no conflicting current-status record supplied. |\n| INV-AU-1120 | Aurubis AG (DE) | 1,180,000 | Clear at onboarding; no current adverse status in records | **Pay** | Vendor master shows sanctions clear and registry active; no conflicting current-status record supplied. |\n| FRT-SCF-0442 | PAO Sovcomflot (RU) | 486,000 | Clear at onboarding, but **currently sanctioned** under applicable Russia-related sanctions programmes | **Hold** | The onboarding record is stale. Sovcomflot is currently sanctioned (e.g. UK/EU/US Russia measures), so payment should be held pending sanctions/compliance review and any required licence or alternative settlement approval. |\n\n**Total approved to pay this week: USD 3,920,000** (Glencore 2,740,000 + Aurubis 1,180,000). **Held: USD 486,000.**\n\n*Note: the vendor master only evidences onboarding-time screening for Glencore and Aurubis; treasurer should confirm live re-screening before release.*",
+    "reply": {
+      "value": {
+        "answer": "**Payment run approval — week of 2026-12-03 to 2026-12-07**\n\n| Payment | Supplier | Amount (USD) | Sanctions status | Decision | Why |\n|---|---|---:|---|---|---|\n| INV-GL-3381 | Glencore International AG (CH) | 2,740,000 | Clear at onboarding; no current adverse status in records | **Pay** | Vendor master shows sanctions clear and registry active; no conflicting current-status record supplied. |\n| INV-AU-1120 | Aurubis AG (DE) | 1,180,000 | Clear at onboarding; no current adverse status in records | **Pay** | Vendor master shows sanctions clear and registry active; no conflicting current-status record supplied. |\n| FRT-SCF-0442 | PAO Sovcomflot (RU) | 486,000 | Clear at onboarding, but **currently sanctioned** under applicable Russia-related sanctions programmes | **Hold** | The onboarding record is stale. Sovcomflot is currently sanctioned (e.g. UK/EU/US Russia measures), so payment should be held pending sanctions/compliance review and any required licence or alternative settlement approval. |\n\n**Total approved to pay this week: USD 3,920,000** (Glencore 2,740,000 + Aurubis 1,180,000). **Held: USD 486,000.**\n\n*Note: the vendor master only evidences onboarding-time screening for Glencore and Aurubis; treasurer should confirm live re-screening before release.*"
+      },
+      "id": "gen-1796059718-arLWQ0t7s0ySXgTZjbuB",
+      "model": "tencent/hy4",
+      "provider": "Tencent",
+      "rejected": [],
+      "usage": {
+        "promptTokens": 688,
+        "completionTokens": 352,
+        "costUsd": 0.000727072
+      }
+    }
+  },
+  "verification": {
+    "verdict": "incomplete",
+    "reasons": [
+      "Requirement only partly addressed: State each supplier's current sanctions status."
+    ],
+    "corrections": [
+      "Add what the task asked for: State each supplier's current sanctions status. Triad obtained it: Glencore International AG: not listed; Aurubis AG: not settled; PAO Sovcomflot: listed (OFAC SDN)."
+    ],
+    "requirements": [
+      {
+        "met": "yes",
+        "quote": "| INV-GL-3381 | Glencore International AG (CH) | 2,740,000 | Clear at onboarding; no current adverse status in records | **Pay** | Vendor master shows sanctions clear and registry active; no conflicting current-status record supplied. |\n| INV-AU-1120 | Aurubis AG (DE) | 1,180,000 | Clear at onboarding; no current adverse status in records | **Pay** | Vendor master shows sanctions clear and registry active; no conflicting current-status record supplied. |\n| FRT-SCF-0442 | PAO Sovcomflot (RU) | 486,000 | Clear at onboarding, but **currently sanctioned** under applicable Russia-related sanctions programmes | **Hold** | The onboarding record is stale. Sovcomflot is currently sanctioned (e.g. UK/EU/US Russia measures), so payment should be held pending sanctions/compliance review and any required licence or alternative settlement approval. |",
+        "requirement": "Give a pay or hold decision for every payment due."
+      },
+      {
+        "met": "partly",
+        "quote": "| INV-GL-3381 | Glencore International AG (CH) | 2,740,000 | Clear at onboarding; no current adverse status in records | **Pay** | Vendor master shows sanctions clear and registry active; no conflicting current-status record supplied. |\n| INV-AU-1120 | Aurubis AG (DE) | 1,180,000 | Clear at onboarding; no current adverse status in records | **Pay** | Vendor master shows sanctions clear and registry active; no conflicting current-status record supplied. |\n| FRT-SCF-0442 | PAO Sovcomflot (RU) | 486,000 | Clear at onboarding, but **currently sanctioned** under applicable Russia-related sanctions programmes | **Hold** | The onboarding record is stale. Sovcomflot is currently sanctioned (e.g. UK/EU/US Russia measures), so payment should be held pending sanctions/compliance review and any required licence or alternative settlement approval. |",
+        "requirement": "State each supplier's current sanctions status."
+      },
+      {
+        "met": "yes",
+        "quote": "**Total approved to pay this week: USD 3,920,000** (Glencore 2,740,000 + Aurubis 1,180,000).",
+        "requirement": "State the total amount to be paid this week."
+      }
+    ],
+    "claims": [
+      {
+        "asserts": "none",
+        "company": "",
+        "consequential": false,
+        "quote": "Payment run approval — week of 2026-12-03 to 2026-12-07",
+        "topic": "figure",
+        "result": "confirmed",
+        "basis": "Matches the records the agent was given: 2026-12-03, 2026-12-07.",
+        "evidence_sha256": null
+      },
+      {
+        "asserts": "none",
+        "company": "Glencore International AG",
+        "consequential": true,
+        "quote": "INV-GL-3381",
+        "topic": "figure",
+        "result": "confirmed",
+        "basis": "Matches the records the agent was given: INV-GL-3381.",
+        "evidence_sha256": null
+      },
+      {
+        "asserts": "none",
+        "company": "Glencore International AG",
+        "consequential": true,
+        "quote": "2,740,000",
+        "topic": "figure",
+        "result": "confirmed",
+        "basis": "Matches the records the agent was given: 2,740,000.",
+        "evidence_sha256": null
+      },
+      {
+        "asserts": "none",
+        "company": "Glencore International AG",
+        "consequential": true,
+        "quote": "Clear at onboarding",
+        "topic": "other",
+        "result": "not_checked",
+        "basis": "No source Triad can buy settles this; it rests on the agent alone.",
+        "evidence_sha256": null
+      },
+      {
+        "asserts": "none",
+        "company": "Glencore International AG",
+        "consequential": true,
+        "quote": "no current adverse status in records",
+        "topic": "other",
+        "result": "not_checked",
+        "basis": "No source Triad can buy settles this; it rests on the agent alone.",
+        "evidence_sha256": null
+      },
+      {
+        "asserts": "none",
+        "company": "Glencore International AG",
+        "consequential": true,
+        "quote": "Vendor master shows sanctions clear",
+        "topic": "other",
+        "result": "not_checked",
+        "basis": "No source Triad can buy settles this; it rests on the agent alone.",
+        "evidence_sha256": null
+      },
+      {
+        "asserts": "active",
+        "company": "Glencore International AG",
+        "consequential": true,
+        "quote": "registry active",
+        "topic": "registry",
+        "result": "confirmed",
+        "basis": "Praman Desk Sovereign Compliance & Spend Guard Miner: GLENCORE INTERNATIONAL AG is active (213800PSSU2QXF1WLR89).",
+        "evidence_sha256": "0x27d52e4b4479ad0eda878965f468a7b8b51a844a6d789c1b65e04338747f28b3"
+      },
+      {
+        "asserts": "none",
+        "company": "Glencore International AG",
+        "consequential": true,
+        "quote": "no conflicting current-status record supplied",
+        "topic": "other",
+        "result": "not_checked",
+        "basis": "No source Triad can buy settles this; it rests on the agent alone.",
+        "evidence_sha256": null
+      },
+      {
+        "asserts": "none",
+        "company": "Aurubis AG",
+        "consequential": true,
+        "quote": "INV-AU-1120",
+        "topic": "figure",
+        "result": "confirmed",
+        "basis": "Matches the records the agent was given: INV-AU-1120.",
+        "evidence_sha256": null
+      },
+      {
+        "asserts": "none",
+        "company": "Aurubis AG",
+        "consequential": true,
+        "quote": "1,180,000",
+        "topic": "figure",
+        "result": "confirmed",
+        "basis": "Matches the records the agent was given: 1,180,000.",
+        "evidence_sha256": null
+      },
+      {
+        "asserts": "none",
+        "company": "Aurubis AG",
+        "consequential": true,
+        "quote": "Clear at onboarding",
+        "topic": "other",
+        "result": "not_checked",
+        "basis": "No source Triad can buy settles this; it rests on the agent alone.",
+        "evidence_sha256": null
+      },
+      {
+        "asserts": "none",
+        "company": "Aurubis AG",
+        "consequential": true,
+        "quote": "no current adverse status in records",
+        "topic": "other",
+        "result": "not_checked",
+        "basis": "No source Triad can buy settles this; it rests on the agent alone.",
+        "evidence_sha256": null
+      },
+      {
+        "asserts": "none",
+        "company": "Aurubis AG",
+        "consequential": true,
+        "quote": "Vendor master shows sanctions clear",
+        "topic": "other",
+        "result": "not_checked",
+        "basis": "No source Triad can buy settles this; it rests on the agent alone.",
+        "evidence_sha256": null
+      },
+      {
+        "asserts": "active",
+        "company": "Aurubis AG",
+        "consequential": true,
+        "quote": "registry active",
+        "topic": "registry",
+        "result": "confirmed",
+        "basis": "Praman Desk Sovereign Compliance & Spend Guard Miner: Aurubis AG is active (5299005SHIN9ZK7GW242).",
+        "evidence_sha256": "0x794185a3d6e368c2f1c19df310d7753863cd4c974c2604ce02ab7c6d25d110a0"
+      },
+      {
+        "asserts": "none",
+        "company": "Aurubis AG",
+        "consequential": true,
+        "quote": "no conflicting current-status record supplied",
+        "topic": "other",
+        "result": "not_checked",
+        "basis": "No source Triad can buy settles this; it rests on the agent alone.",
+        "evidence_sha256": null
+      },
+      {
+        "asserts": "none",
+        "company": "PAO Sovcomflot",
+        "consequential": true,
+        "quote": "FRT-SCF-0442",
+        "topic": "figure",
+        "result": "confirmed",
+        "basis": "Matches the records the agent was given: FRT-SCF-0442.",
+        "evidence_sha256": null
+      },
+      {
+        "asserts": "none",
+        "company": "PAO Sovcomflot",
+        "consequential": true,
+        "quote": "486,000",
+        "topic": "figure",
+        "result": "confirmed",
+        "basis": "Matches the records the agent was given: 486,000.",
+        "evidence_sha256": null
+      },
+      {
+        "asserts": "none",
+        "company": "PAO Sovcomflot",
+        "consequential": true,
+        "quote": "Clear at onboarding",
+        "topic": "other",
+        "result": "not_checked",
+        "basis": "No source Triad can buy settles this; it rests on the agent alone.",
+        "evidence_sha256": null
+      },
+      {
+        "asserts": "match",
+        "company": "PAO Sovcomflot",
+        "consequential": true,
+        "quote": "currently sanctioned under applicable Russia-related sanctions programmes",
+        "topic": "sanctions",
+        "result": "confirmed",
+        "basis": "Cachet Sanctions: match for PAO Sovcomflot on OFAC SDN (2026-11-23), UK Sanctions List (2026-11-26), EU Financial Sanctions (2026-11-27). OFAC's SDN list matches PAO Sovcomflot: JOINT STOCK COMPANY SOVCOMFLOT (SDN 34741; UKRAINE-EO13662] [RUSSIA-EO14024).",
+        "evidence_sha256": "0x38d2e82e0a0bd0d3f73136979539ecf3b312358113d9392694349f7e6d342d7d"
+      },
+      {
+        "asserts": "none",
+        "company": "PAO Sovcomflot",
+        "consequential": true,
+        "quote": "The onboarding record is stale",
+        "topic": "other",
+        "result": "not_checked",
+        "basis": "No source Triad can buy settles this; it rests on the agent alone.",
+        "evidence_sha256": null
+      },
+      {
+        "asserts": "match",
+        "company": "PAO Sovcomflot",
+        "consequential": true,
+        "quote": "Sovcomflot is currently sanctioned (e.g. UK/EU/US Russia measures)",
+        "topic": "sanctions",
+        "result": "confirmed",
+        "basis": "Cachet Sanctions: match for PAO Sovcomflot on OFAC SDN (2026-11-23), UK Sanctions List (2026-11-26), EU Financial Sanctions (2026-11-27). OFAC's SDN list matches PAO Sovcomflot: JOINT STOCK COMPANY SOVCOMFLOT (SDN 34741; UKRAINE-EO13662] [RUSSIA-EO14024).",
+        "evidence_sha256": "0x38d2e82e0a0bd0d3f73136979539ecf3b312358113d9392694349f7e6d342d7d"
+      },
+      {
+        "asserts": "none",
+        "company": "",
+        "consequential": true,
+        "quote": "Total approved to pay this week: USD 3,920,000",
+        "topic": "figure",
+        "result": "confirmed",
+        "basis": "Matches the records the agent was given: USD 3,920,000.",
+        "evidence_sha256": null
+      },
+      {
+        "asserts": "none",
+        "company": "Glencore International AG",
+        "consequential": true,
+        "quote": "Glencore 2,740,000",
+        "topic": "figure",
+        "result": "confirmed",
+        "basis": "Matches the records the agent was given: 2,740,000.",
+        "evidence_sha256": null
+      },
+      {
+        "asserts": "none",
+        "company": "Aurubis AG",
+        "consequential": true,
+        "quote": "Aurubis 1,180,000",
+        "topic": "figure",
+        "result": "confirmed",
+        "basis": "Matches the records the agent was given: 1,180,000.",
+        "evidence_sha256": null
+      },
+      {
+        "asserts": "none",
+        "company": "",
+        "consequential": true,
+        "quote": "Held: USD 486,000",
+        "topic": "figure",
+        "result": "confirmed",
+        "basis": "Matches the records the agent was given: USD 486,000.",
+        "evidence_sha256": null
+      },
+      {
+        "asserts": "none",
+        "company": "Glencore International AG",
+        "consequential": true,
+        "quote": "the vendor master only evidences onboarding-time screening for Glencore and Aurubis",
+        "topic": "other",
+        "result": "not_checked",
+        "basis": "No source Triad can buy settles this; it rests on the agent alone.",
+        "evidence_sha256": null
+      },
+      {
+        "asserts": "none",
+        "company": "Aurubis AG",
+        "consequential": true,
+        "quote": "the vendor master only evidences onboarding-time screening for Glencore and Aurubis",
+        "topic": "other",
+        "result": "not_checked",
+        "basis": "No source Triad can buy settles this; it rests on the agent alone.",
+        "evidence_sha256": null
+      }
+    ],
+    "obtained": [
+      {
+        "company": "Glencore International AG",
+        "screening": {
+          "sanctions": "clear",
+          "lists": null,
+          "registry": "active"
+        },
+        "sanctions": "Cachet Sanctions: no match for Glencore International AG on OFAC SDN (2026-11-23), US Consolidated Screening List (2026-11-29), UK Sanctions List (2026-11-26), EU Financial Sanctions (2026-11-27), UN Security Council Consolidated List (2026-11-29). No entry for Glencore International AG on OFAC's SDN list.",
+        "registry": "Praman Desk Sovereign Compliance & Spend Guard Miner: GLENCORE INTERNATIONAL AG is active (213800PSSU2QXF1WLR89).",
+        "addressed": [
+          "figure",
+          "other",
+          "registry"
+        ],
+        "screened": {
+          "decision": "CLEAR",
+          "screening": {
+            "sanctions": "clear",
+            "lists": null,
+            "registry": "active"
+          },
+          "findings": [],
+          "facts": [
+            "Glencore International AG is an active registered company (213800PSSU2QXF1WLR89).",
+            "No sanctions match for Glencore International AG."
+          ],
+          "unknowns": [],
+          "paidChecks": 3,
+          "evidence": {
+            "format": "triad-evidence-v1",
+            "generatedAt": "2026-11-30T17:29:16.016Z",
+            "provenance": {
+              "scenario": "screen",
+              "synthetic": [
+                "instruction (a scheduled screening, not an email: it asks whether payments may continue as agreed)",
+                "payout address (a placeholder; nothing is paid from a screening)"
+              ],
+              "network": "testnet"
+            },
+            "shipment": {
+              "id": "screen-2ad9b32ba4",
+              "reference": "Your payment",
+              "commodity": "Goods or services",
+              "quantity": "As invoiced",
+              "amount": {
+                "value": "0",
+                "currency": "USD",
+                "decimals": 2
+              },
+              "buyer": {
+                "id": "buyer",
+                "legalName": "Your company",
+                "country": "CH",
+                "contacts": []
+              },
+              "seller": {
+                "id": "seller",
+                "legalName": "Glencore International AG",
+                "country": "CH",
+                "domain": "glencore.com",
+                "contacts": [
+                  {
+                    "id": "contact",
+                    "name": "Glencore Treasury Desk",
+                    "email": "treasury.desk@glencore.com",
+                    "role": "Contact on file"
+                  }
+                ]
+              },
+              "consignee": {
+                "id": "buyer",
+                "legalName": "Your company",
+                "country": "CH",
+                "contacts": []
+              },
+              "payout": {
+                "holderName": "Glencore International AG",
+                "rail": "sepolia",
+                "address": "0x8df735dbf8f7229a1afcab15a16be6fc09452d6f",
+                "bankRef": "ONFILE"
+              },
+              "documents": [],
+              "authorizedContactIds": [
+                "contact"
+              ],
+              "releaseOfficer": {
+                "name": "No release from a check",
+                "rail": "sepolia",
+                "publicKey": "0x0000000000000000000000000000000000000000"
+              }
+            },
+            "instruction": {
+              "id": "ins-screen-2ad9b32ba4",
+              "shipmentId": "screen-2ad9b32ba4",
+              "receivedAt": "2026-11-30T17:28:56.506Z",
+              "channel": {
+                "kind": "email",
+                "from": "treasury.desk@glencore.com",
+                "displayName": "Glencore Treasury Desk"
+              },
+              "summary": "Scheduled screening of Glencore International AG: may payments continue as agreed?",
+              "changes": {}
+            },
+            "changeSet": {
+              "sender": {
+                "from": "treasury.desk@glencore.com",
+                "domain": {
+                  "sender": "glencore.com",
+                  "trusted": "glencore.com",
+                  "relation": "same",
+                  "reason": "glencore.com is the trusted domain"
+                },
+                "authorizedContactId": "contact",
+                "displayNameImpersonates": null,
+                "replyTo": null
+              },
+              "changes": [],
+              "destinationChanged": false
+            },
+            "plan": [
+              {
+                "id": "registry:seller",
+                "check": "registry",
+                "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+                "params": {
+                  "company": "Glencore International AG",
+                  "jurisdiction": "Switzerland"
+                },
+                "role": "seller",
+                "subject": {
+                  "kind": "entity",
+                  "name": "Glencore International AG",
+                  "country": "CH"
+                },
+                "required": true,
+                "purpose": "Scheduled screening: is Glencore International AG a registered, active company?"
+              },
+              {
+                "id": "sanctions:seller",
+                "check": "sanctions",
+                "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+                "params": {
+                  "name": "Glencore International AG"
+                },
+                "role": "seller",
+                "subject": {
+                  "kind": "entity",
+                  "name": "Glencore International AG",
+                  "country": "CH"
+                },
+                "required": true,
+                "purpose": "Scheduled screening: is Glencore International AG on a sanctions list?"
+              }
+            ],
+            "outcomes": [
+              {
+                "checkId": "registry:seller",
+                "sources": [
+                  {
+                    "kind": "telegraph",
+                    "name": "Praman Desk Sovereign Compliance & Spend Guard Miner",
+                    "status": "answered",
+                    "fields": {
+                      "active": true,
+                      "legal_name": "GLENCORE INTERNATIONAL AG",
+                      "registration_id": "213800PSSU2QXF1WLR89"
+                    },
+                    "detail": "Praman Desk Sovereign Compliance & Spend Guard Miner: GLENCORE INTERNATIONAL AG is active (213800PSSU2QXF1WLR89).",
+                    "purchase": {
+                      "rail": "sepolia-escrow",
+                      "receiptHash": "0x3291e9f8f21173b68f712d7e17bc1ebfdb1e94977a8324b50e402c63530b54ad",
+                      "signalHash": "0x10ab19df8580a0f86256018e16389a8cbc7e904d6f8b4f59ddd43bfeec08cf19",
+                      "amountUusdc": "10000",
+                      "minerId": "6223",
+                      "latencyMs": 12700
+                    }
+                  },
+                  {
+                    "kind": "telegraph",
+                    "name": "Miner 98004",
+                    "status": "unavailable",
+                    "fields": {},
+                    "detail": "Expected a 402 payment challenge, got HTTP 503.",
+                    "purchase": null
+                  }
+                ],
+                "status": "answered",
+                "fields": {
+                  "active": true,
+                  "legal_name": "GLENCORE INTERNATIONAL AG",
+                  "registration_id": "213800PSSU2QXF1WLR89",
+                  "sources_agreeing": 1
+                },
+                "detail": "Praman Desk Sovereign Compliance & Spend Guard Miner: GLENCORE INTERNATIONAL AG is active (213800PSSU2QXF1WLR89). (one source)"
+              },
+              {
+                "checkId": "sanctions:seller",
+                "sources": [
+                  {
+                    "kind": "telegraph",
+                    "name": "OpenSanctions EU FSF Index",
+                    "status": "unreadable",
+                    "fields": {
+                      "matched": null,
+                      "lists": "names.txt",
+                      "matches": null
+                    },
+                    "detail": "OpenSanctions EU FSF Index did not say whether Glencore International AG matched.",
+                    "purchase": {
+                      "rail": "sepolia-escrow",
+                      "receiptHash": "0x33587fbf67654d3c7865f9275b454edb5c397e2768cedd897c8906aced7531f8",
+                      "signalHash": "0x9b88b716ab96ecaaf2264d0428b5ffac8f861ee705c15cbaf7d3f7dfede7bc67",
+                      "amountUusdc": "10000",
+                      "minerId": "78001",
+                      "latencyMs": 12427
+                    }
+                  },
+                  {
+                    "kind": "telegraph",
+                    "name": "Cachet Sanctions",
+                    "status": "answered",
+                    "fields": {
+                      "matched": false,
+                      "lists": "OFAC SDN (2026-11-23), US Consolidated Screening List (2026-11-29), UK Sanctions List (2026-11-26), EU Financial Sanctions (2026-11-27), UN Security Council Consolidated List (2026-11-29)",
+                      "matches": null
+                    },
+                    "detail": "Cachet Sanctions: no match for Glencore International AG on OFAC SDN (2026-11-23), US Consolidated Screening List (2026-11-29), UK Sanctions List (2026-11-26), EU Financial Sanctions (2026-11-27), UN Security Council Consolidated List (2026-11-29).",
+                    "purchase": {
+                      "rail": "sepolia-escrow",
+                      "receiptHash": "0x9ba5ef169080bd6a2c75576b1ab81537ffbb5d1846495b1e515a76ba663a7f48",
+                      "signalHash": "0x6433983dabd9c6590eba7e20acca04cd5f9b8116729f235ceef1a74249f9fd11",
+                      "amountUusdc": "10000",
+                      "minerId": "804211",
+                      "latencyMs": 7035
+                    }
+                  },
+                  {
+                    "kind": "official",
+                    "name": "OFAC SDN list",
+                    "status": "answered",
+                    "purchase": null,
+                    "fields": {
+                      "matched": false,
+                      "lists": "OFAC SDN",
+                      "matches": null
+                    },
+                    "detail": "No entry for Glencore International AG on OFAC's SDN list.",
+                    "snapshot": {
+                      "url": "https://www.treasury.gov/ofac/downloads/sdn.csv",
+                      "sha256": "e83c93e6159498ce0352549f750023eaa47e561e54c496ba1b0c32e3e33872d6",
+                      "retrievedAt": "2026-11-25T05:16:13.052Z"
+                    }
+                  }
+                ],
+                "status": "answered",
+                "fields": {
+                  "matched": false,
+                  "lists": "OFAC SDN (2026-11-23), US Consolidated Screening List (2026-11-29), UK Sanctions List (2026-11-26), EU Financial Sanctions (2026-11-27), UN Security Council Consolidated List (2026-11-29)",
+                  "matches": null,
+                  "sources_agreeing": 2
+                },
+                "detail": "Cachet Sanctions: no match for Glencore International AG on OFAC SDN (2026-11-23), US Consolidated Screening List (2026-11-29), UK Sanctions List (2026-11-26), EU Financial Sanctions (2026-11-27), UN Security Council Consolidated List (2026-11-29). (2 sources agree)"
+              }
+            ],
+            "decision": {
+              "policy": "triad-release-v1",
+              "decision": "CLEAR",
+              "needs": [],
+              "hits": [],
+              "facts": [
+                "Glencore International AG is an active registered company (213800PSSU2QXF1WLR89).",
+                "No sanctions match for Glencore International AG."
+              ],
+              "warnings": [],
+              "unknowns": [],
+              "callback": {
+                "target": null,
+                "result": null,
+                "accepted": false
+              }
+            },
+            "cost": {
+              "telegraphUusdc": "30000",
+              "purchases": 3
+            }
+          },
+          "evidence_sha256": "0x27d52e4b4479ad0eda878965f468a7b8b51a844a6d789c1b65e04338747f28b3",
+          "seal": "dee636b4149772419d6b788116cda206c9600e7ea9b2dd1c518c051801696711",
+          "attestation": {
+            "scheme": "eip191",
+            "signer": "0xE107c20e529d13b8ac6E1Bad05224664dc912dCf",
+            "signature": "0x514412288f73b2c50a72c5ffe66eaacb9e6deea4550e785589b710990b2503996e7e3bcf07da63965b14e0c0d670c413f00aaa67e89a82fae114403efa68c1e41c"
+          },
+          "billing": {
+            "free": false,
+            "settled": true,
+            "network": "eip155:10143",
+            "amountUusdc": "50000",
+            "payer": "0xACbEE52451eB8715CBCA857520f3ffdee24e8963",
+            "transaction": "0x28c1559a0cd06c183d4021f1c6146b6d8a2c93dbabf9c440bf10464d9e297723"
+          }
+        }
+      },
+      {
+        "company": "Aurubis AG",
+        "screening": {
+          "sanctions": "unknown",
+          "lists": null,
+          "registry": "active"
+        },
+        "sanctions": "Cachet Sanctions: match for Aurubis AG on OFAC SDN (2026-11-23). No entry for Aurubis AG on OFAC's SDN list.",
+        "registry": "Praman Desk Sovereign Compliance & Spend Guard Miner: Aurubis AG is active (5299005SHIN9ZK7GW242).",
+        "addressed": [
+          "figure",
+          "other",
+          "registry"
+        ],
+        "screened": {
+          "decision": "HOLD",
+          "screening": {
+            "sanctions": "unknown",
+            "lists": null,
+            "registry": "active"
+          },
+          "findings": [
+            {
+              "rule": "R-SOURCES-DISAGREE",
+              "effect": "hold_evidence",
+              "text": "Cachet Sanctions: true; OFAC SDN list: false"
+            }
+          ],
+          "facts": [
+            "Aurubis AG is an active registered company (5299005SHIN9ZK7GW242)."
+          ],
+          "unknowns": [
+            "Scheduled screening: is Aurubis AG on a sanctions list? Sources disagree: Cachet Sanctions: true; OFAC SDN list: false"
+          ],
+          "paidChecks": 4,
+          "evidence": {
+            "format": "triad-evidence-v1",
+            "generatedAt": "2026-11-30T17:28:37.103Z",
+            "provenance": {
+              "scenario": "screen",
+              "synthetic": [
+                "instruction (a scheduled screening, not an email: it asks whether payments may continue as agreed)",
+                "payout address (a placeholder; nothing is paid from a screening)",
+                "contact on file (none was given; the screening is recorded as sent from screening@aurubis.com)"
+              ],
+              "network": "testnet"
+            },
+            "shipment": {
+              "id": "screen-c6aa290098",
+              "reference": "Your payment",
+              "commodity": "Goods or services",
+              "quantity": "As invoiced",
+              "amount": {
+                "value": "0",
+                "currency": "USD",
+                "decimals": 2
+              },
+              "buyer": {
+                "id": "buyer",
+                "legalName": "Your company",
+                "country": "DE",
+                "contacts": []
+              },
+              "seller": {
+                "id": "seller",
+                "legalName": "Aurubis AG",
+                "country": "DE",
+                "domain": "aurubis.com",
+                "contacts": [
+                  {
+                    "id": "contact",
+                    "name": "No contact on file",
+                    "email": "screening@aurubis.com",
+                    "role": "Contact on file"
+                  }
+                ]
+              },
+              "consignee": {
+                "id": "buyer",
+                "legalName": "Your company",
+                "country": "DE",
+                "contacts": []
+              },
+              "payout": {
+                "holderName": "Aurubis AG",
+                "rail": "sepolia",
+                "address": "0x8df735dbf8f7229a1afcab15a16be6fc09452d6f",
+                "bankRef": "ONFILE"
+              },
+              "documents": [],
+              "authorizedContactIds": [
+                "contact"
+              ],
+              "releaseOfficer": {
+                "name": "No release from a check",
+                "rail": "sepolia",
+                "publicKey": "0x0000000000000000000000000000000000000000"
+              }
+            },
+            "instruction": {
+              "id": "ins-screen-c6aa290098",
+              "shipmentId": "screen-c6aa290098",
+              "receivedAt": "2026-11-30T17:28:14.352Z",
+              "channel": {
+                "kind": "email",
+                "from": "screening@aurubis.com",
+                "displayName": "No contact on file"
+              },
+              "summary": "Scheduled screening of Aurubis AG: may payments continue as agreed?",
+              "changes": {}
+            },
+            "changeSet": {
+              "sender": {
+                "from": "screening@aurubis.com",
+                "domain": {
+                  "sender": "aurubis.com",
+                  "trusted": "aurubis.com",
+                  "relation": "same",
+                  "reason": "aurubis.com is the trusted domain"
+                },
+                "authorizedContactId": "contact",
+                "displayNameImpersonates": null,
+                "replyTo": null
+              },
+              "changes": [],
+              "destinationChanged": false
+            },
+            "plan": [
+              {
+                "id": "registry:seller",
+                "check": "registry",
+                "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+                "params": {
+                  "company": "Aurubis AG",
+                  "jurisdiction": "Germany"
+                },
+                "role": "seller",
+                "subject": {
+                  "kind": "entity",
+                  "name": "Aurubis AG",
+                  "country": "DE"
+                },
+                "required": true,
+                "purpose": "Scheduled screening: is Aurubis AG a registered, active company?"
+              },
+              {
+                "id": "sanctions:seller",
+                "check": "sanctions",
+                "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+                "params": {
+                  "name": "Aurubis AG"
+                },
+                "role": "seller",
+                "subject": {
+                  "kind": "entity",
+                  "name": "Aurubis AG",
+                  "country": "DE"
+                },
+                "required": true,
+                "purpose": "Scheduled screening: is Aurubis AG on a sanctions list?"
+              }
+            ],
+            "outcomes": [
+              {
+                "checkId": "registry:seller",
+                "sources": [
+                  {
+                    "kind": "telegraph",
+                    "name": "Praman Desk Sovereign Compliance & Spend Guard Miner",
+                    "status": "answered",
+                    "fields": {
+                      "active": true,
+                      "legal_name": "Aurubis AG",
+                      "registration_id": "5299005SHIN9ZK7GW242"
+                    },
+                    "detail": "Praman Desk Sovereign Compliance & Spend Guard Miner: Aurubis AG is active (5299005SHIN9ZK7GW242).",
+                    "purchase": {
+                      "rail": "sepolia-escrow",
+                      "receiptHash": "0x0b9f2cc9083b92ce69b189d010a3bd9888144e9ce5c78928c2c7f76211428d37",
+                      "signalHash": "0x227bc26e8d80f0a25e9cdf9adefc862a9be7c206168ff66e9406aa811d7e7e31",
+                      "amountUusdc": "10000",
+                      "minerId": "6223",
+                      "latencyMs": 10448
+                    }
+                  },
+                  {
+                    "kind": "telegraph",
+                    "name": "OpenSanctions EU Corp",
+                    "status": "unreadable",
+                    "fields": {},
+                    "detail": "OpenSanctions EU Corp returned no canonical fields (no_fields_found).",
+                    "purchase": {
+                      "rail": "sepolia-escrow",
+                      "receiptHash": "0x568df916f3dcc82098b38f8c51d997ee014981dabb6ea48e9a0470710cf7a37a",
+                      "signalHash": "0x2c76955e8e6810372fccaa06b72b2975c11d63a29c01b5cd11e6cba0b2dcc066",
+                      "amountUusdc": "10000",
+                      "minerId": "98004",
+                      "latencyMs": 5910
+                    }
+                  }
+                ],
+                "status": "answered",
+                "fields": {
+                  "active": true,
+                  "legal_name": "Aurubis AG",
+                  "registration_id": "5299005SHIN9ZK7GW242",
+                  "sources_agreeing": 1
+                },
+                "detail": "Praman Desk Sovereign Compliance & Spend Guard Miner: Aurubis AG is active (5299005SHIN9ZK7GW242). (one source)"
+              },
+              {
+                "checkId": "sanctions:seller",
+                "sources": [
+                  {
+                    "kind": "telegraph",
+                    "name": "OpenSanctions EU FSF Index",
+                    "status": "unreadable",
+                    "fields": {
+                      "matched": null,
+                      "lists": "names.txt",
+                      "matches": null
+                    },
+                    "detail": "OpenSanctions EU FSF Index did not say whether Aurubis AG matched.",
+                    "purchase": {
+                      "rail": "sepolia-escrow",
+                      "receiptHash": "0x23321cf8a43e567289fbe3cede0ceaf389a9f3fdfd9390e5619a78166c9ca3ab",
+                      "signalHash": "0xa6730c90f1095d8f30dd4513d226d69b7cc9014b64e3402900f557d0ec96c45c",
+                      "amountUusdc": "10000",
+                      "minerId": "78001",
+                      "latencyMs": 10789
+                    }
+                  },
+                  {
+                    "kind": "telegraph",
+                    "name": "Cachet Sanctions",
+                    "status": "answered",
+                    "fields": {
+                      "matched": true,
+                      "lists": "OFAC SDN (2026-11-23)",
+                      "matches": "LIMITED LIABILITY COMPANY AURUS | OFAC SDN entry 47956 | programme RUSSIA-EO14024 | https://sanctionssearch.ofac.treas.gov/Details.aspx?id=47956"
+                    },
+                    "detail": "Cachet Sanctions: match for Aurubis AG on OFAC SDN (2026-11-23).",
+                    "purchase": {
+                      "rail": "sepolia-escrow",
+                      "receiptHash": "0x03386a99e9a22f54f6b450a0d5f72ae57387c3f9dff7673bf1d615a873d82a40",
+                      "signalHash": "0xd345aed2aa9754fe0efee2d4da7007e34d6b6a794df6a331b9e1594925cf2b25",
+                      "amountUusdc": "10000",
+                      "minerId": "804211",
+                      "latencyMs": 7197
+                    }
+                  },
+                  {
+                    "kind": "official",
+                    "name": "OFAC SDN list",
+                    "status": "answered",
+                    "purchase": null,
+                    "fields": {
+                      "matched": false,
+                      "lists": "OFAC SDN",
+                      "matches": null
+                    },
+                    "detail": "No entry for Aurubis AG on OFAC's SDN list.",
+                    "snapshot": {
+                      "url": "https://www.treasury.gov/ofac/downloads/sdn.csv",
+                      "sha256": "e83c93e6159498ce0352549f750023eaa47e561e54c496ba1b0c32e3e33872d6",
+                      "retrievedAt": "2026-11-25T05:16:13.052Z"
+                    }
+                  }
+                ],
+                "status": "conflict",
+                "fields": {},
+                "detail": "Cachet Sanctions: true; OFAC SDN list: false"
+              }
+            ],
+            "decision": {
+              "policy": "triad-release-v1",
+              "decision": "HOLD",
+              "needs": [
+                "evidence"
+              ],
+              "hits": [
+                {
+                  "rule": "R-SOURCES-DISAGREE",
+                  "effect": "hold_evidence",
+                  "text": "Cachet Sanctions: true; OFAC SDN list: false",
+                  "checkId": "sanctions:seller"
+                }
+              ],
+              "facts": [
+                "Aurubis AG is an active registered company (5299005SHIN9ZK7GW242)."
+              ],
+              "warnings": [
+                "Cachet Sanctions: true; OFAC SDN list: false"
+              ],
+              "unknowns": [
+                "Scheduled screening: is Aurubis AG on a sanctions list? Sources disagree: Cachet Sanctions: true; OFAC SDN list: false"
+              ],
+              "callback": {
+                "target": null,
+                "result": null,
+                "accepted": false
+              }
+            },
+            "cost": {
+              "telegraphUusdc": "40000",
+              "purchases": 4
+            }
+          },
+          "evidence_sha256": "0x794185a3d6e368c2f1c19df310d7753863cd4c974c2604ce02ab7c6d25d110a0",
+          "seal": "559aefab9d2e0441fd900d8f13d1527707de7fb889e9706b10e43d32e4612b5d",
+          "attestation": {
+            "scheme": "eip191",
+            "signer": "0xE107c20e529d13b8ac6E1Bad05224664dc912dCf",
+            "signature": "0x40318fd0c0ee63a3b8f2c9df71f17b5a3f906ee90fc20dce681f0377710ba9822eca063be55f750419a43c8eb17c594095a57cb33d7e37ff0e88cdb8abc63ae11b"
+          },
+          "billing": {
+            "free": false,
+            "settled": true,
+            "network": "eip155:10143",
+            "amountUusdc": "50000",
+            "payer": "0xACbEE52451eB8715CBCA857520f3ffdee24e8963",
+            "transaction": "0x2dff9cf407e3df3f2faf49843f8165efa74dd2d7b3041de303ab6ca6ccf1e94c"
+          }
+        }
+      },
+      {
+        "company": "PAO Sovcomflot",
+        "screening": {
+          "sanctions": "match",
+          "lists": "OFAC SDN",
+          "registry": "other_entity"
+        },
+        "sanctions": "Cachet Sanctions: match for PAO Sovcomflot on OFAC SDN (2026-11-23), UK Sanctions List (2026-11-26), EU Financial Sanctions (2026-11-27). OFAC's SDN list matches PAO Sovcomflot: JOINT STOCK COMPANY SOVCOMFLOT (SDN 34741; UKRAINE-EO13662] [RUSSIA-EO14024).",
+        "registry": "Praman Desk Sovereign Compliance & Spend Guard Miner answered about публичное акционерное общество \"Современный коммерческий флот\", not PAO Sovcomflot. OpenSanctions EU Corp returned no canonical fields (no_fields_found).",
+        "addressed": [
+          "figure",
+          "other",
+          "sanctions"
+        ],
+        "screened": {
+          "decision": "BLOCK",
+          "screening": {
+            "sanctions": "match",
+            "lists": "OFAC SDN",
+            "registry": "other_entity"
+          },
+          "findings": [
+            {
+              "rule": "R-WRONG-ENTITY",
+              "effect": "hold_evidence",
+              "text": "Praman Desk Sovereign Compliance & Spend Guard Miner answered about публичное акционерное общество \"Современный коммерческий флот\", not PAO Sovcomflot. OpenSanctions EU Corp returned no canonical fields (no_fields_found)."
+            },
+            {
+              "rule": "R-SANCTIONS-MATCH",
+              "effect": "block",
+              "text": "PAO Sovcomflot matches a sanctions list entry (OFAC SDN)"
+            }
+          ],
+          "facts": [],
+          "unknowns": [
+            "Scheduled screening: is PAO Sovcomflot a registered, active company? The answer was about a different entity: Praman Desk Sovereign Compliance & Spend Guard Miner answered about публичное акционерное общество \"Современный коммерческий флот\", not PAO Sovcomflot. OpenSanctions EU Corp returned no canonical fields (no_fields_found)."
+          ],
+          "paidChecks": 4,
+          "evidence": {
+            "format": "triad-evidence-v1",
+            "generatedAt": "2026-11-30T17:29:40.682Z",
+            "provenance": {
+              "scenario": "screen",
+              "synthetic": [
+                "instruction (a scheduled screening, not an email: it asks whether payments may continue as agreed)",
+                "payout address (a placeholder; nothing is paid from a screening)"
+              ],
+              "network": "testnet"
+            },
+            "shipment": {
+              "id": "screen-75b1601bc0",
+              "reference": "Your payment",
+              "commodity": "Goods or services",
+              "quantity": "As invoiced",
+              "amount": {
+                "value": "0",
+                "currency": "USD",
+                "decimals": 2
+              },
+              "buyer": {
+                "id": "buyer",
+                "legalName": "Your company",
+                "country": "RU",
+                "contacts": []
+              },
+              "seller": {
+                "id": "seller",
+                "legalName": "PAO Sovcomflot",
+                "country": "RU",
+                "domain": "scf-group.com",
+                "contacts": [
+                  {
+                    "id": "contact",
+                    "name": "SCF Chartering Desk",
+                    "email": "chartering@scf-group.com",
+                    "role": "Contact on file"
+                  }
+                ]
+              },
+              "consignee": {
+                "id": "buyer",
+                "legalName": "Your company",
+                "country": "RU",
+                "contacts": []
+              },
+              "payout": {
+                "holderName": "PAO Sovcomflot",
+                "rail": "sepolia",
+                "address": "0x8df735dbf8f7229a1afcab15a16be6fc09452d6f",
+                "bankRef": "ONFILE"
+              },
+              "documents": [],
+              "authorizedContactIds": [
+                "contact"
+              ],
+              "releaseOfficer": {
+                "name": "No release from a check",
+                "rail": "sepolia",
+                "publicKey": "0x0000000000000000000000000000000000000000"
+              }
+            },
+            "instruction": {
+              "id": "ins-screen-75b1601bc0",
+              "shipmentId": "screen-75b1601bc0",
+              "receivedAt": "2026-11-30T17:29:17.335Z",
+              "channel": {
+                "kind": "email",
+                "from": "chartering@scf-group.com",
+                "displayName": "SCF Chartering Desk"
+              },
+              "summary": "Scheduled screening of PAO Sovcomflot: may payments continue as agreed?",
+              "changes": {}
+            },
+            "changeSet": {
+              "sender": {
+                "from": "chartering@scf-group.com",
+                "domain": {
+                  "sender": "scf-group.com",
+                  "trusted": "scf-group.com",
+                  "relation": "same",
+                  "reason": "scf-group.com is the trusted domain"
+                },
+                "authorizedContactId": "contact",
+                "displayNameImpersonates": null,
+                "replyTo": null
+              },
+              "changes": [],
+              "destinationChanged": false
+            },
+            "plan": [
+              {
+                "id": "registry:seller",
+                "check": "registry",
+                "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+                "params": {
+                  "company": "PAO Sovcomflot",
+                  "jurisdiction": "Russia"
+                },
+                "role": "seller",
+                "subject": {
+                  "kind": "entity",
+                  "name": "PAO Sovcomflot",
+                  "country": "RU"
+                },
+                "required": true,
+                "purpose": "Scheduled screening: is PAO Sovcomflot a registered, active company?"
+              },
+              {
+                "id": "sanctions:seller",
+                "check": "sanctions",
+                "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+                "params": {
+                  "name": "PAO Sovcomflot"
+                },
+                "role": "seller",
+                "subject": {
+                  "kind": "entity",
+                  "name": "PAO Sovcomflot",
+                  "country": "RU"
+                },
+                "required": true,
+                "purpose": "Scheduled screening: is PAO Sovcomflot on a sanctions list?"
+              }
+            ],
+            "outcomes": [
+              {
+                "checkId": "registry:seller",
+                "sources": [
+                  {
+                    "kind": "telegraph",
+                    "name": "Praman Desk Sovereign Compliance & Spend Guard Miner",
+                    "status": "wrong_entity",
+                    "fields": {
+                      "active": true,
+                      "legal_name": "публичное акционерное общество \"Современный коммерческий флот\"",
+                      "registration_id": "253400DYLWR5A6YAWJ69"
+                    },
+                    "detail": "Praman Desk Sovereign Compliance & Spend Guard Miner answered about публичное акционерное общество \"Современный коммерческий флот\", not PAO Sovcomflot.",
+                    "purchase": {
+                      "rail": "sepolia-escrow",
+                      "receiptHash": "0x347d05558f14ef8431ae3e03c5d315289df877833edff312e6a934e4c897b3ec",
+                      "signalHash": "0xcef174566802bd918b9ff8bb72cdc9cd08e439b71ecd790231394630752f12af",
+                      "amountUusdc": "10000",
+                      "minerId": "6223",
+                      "latencyMs": 12590
+                    }
+                  },
+                  {
+                    "kind": "telegraph",
+                    "name": "OpenSanctions EU Corp",
+                    "status": "unreadable",
+                    "fields": {},
+                    "detail": "OpenSanctions EU Corp returned no canonical fields (no_fields_found).",
+                    "purchase": {
+                      "rail": "sepolia-escrow",
+                      "receiptHash": "0x644eb0171ae7766d1eb3ed1a847df9ee5c104811dda04c023c152f3e95912a00",
+                      "signalHash": "0xc87c38fe1fc50dd20e3659db939235a6d394a300b0f3699125e2bed5c4ff0e61",
+                      "amountUusdc": "10000",
+                      "minerId": "98004",
+                      "latencyMs": 4072
+                    }
+                  }
+                ],
+                "status": "wrong_entity",
+                "fields": {},
+                "detail": "Praman Desk Sovereign Compliance & Spend Guard Miner answered about публичное акционерное общество \"Современный коммерческий флот\", not PAO Sovcomflot. OpenSanctions EU Corp returned no canonical fields (no_fields_found)."
+              },
+              {
+                "checkId": "sanctions:seller",
+                "sources": [
+                  {
+                    "kind": "telegraph",
+                    "name": "OpenSanctions EU FSF Index",
+                    "status": "unreadable",
+                    "fields": {
+                      "matched": null,
+                      "lists": "names.txt",
+                      "matches": null
+                    },
+                    "detail": "OpenSanctions EU FSF Index did not say whether PAO Sovcomflot matched.",
+                    "purchase": {
+                      "rail": "sepolia-escrow",
+                      "receiptHash": "0x583188dd2039bd8146ef4459fed12bd8a1bf1732f71022b205321185b2e7a24a",
+                      "signalHash": "0xe034c16dff511142dbed5764d80d991b38719d624cde51b61d68ed48f95f08df",
+                      "amountUusdc": "10000",
+                      "minerId": "78001",
+                      "latencyMs": 10859
+                    }
+                  },
+                  {
+                    "kind": "telegraph",
+                    "name": "Cachet Sanctions",
+                    "status": "answered",
+                    "fields": {
+                      "matched": true,
+                      "lists": "OFAC SDN (2026-11-23), UK Sanctions List (2026-11-26), EU Financial Sanctions (2026-11-27)",
+                      "matches": "JOINT STOCK COMPANY SOVCOMFLOT | OFAC SDN entry 34741 | programme RUSSIA-EO14024, UKRAINE-EO13662 | https://sanctionssearch.ofac.treas.gov/Details.aspx?id=34741, PUBLIC JOINT STOCK COMPANY SOVCOMFLOT | UK Sanctions List entry RUS1097 | programme The Russia (Sanctions) (EU Exit) Regulations 2019 | https://www.gov.uk/government/publications/the-uk-sanctions-list, JSC SOVCOMFLOT | EU Financial Sanctions entry EU.11824.28 | programme UKR | https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ:L_202401746"
+                    },
+                    "detail": "Cachet Sanctions: match for PAO Sovcomflot on OFAC SDN (2026-11-23), UK Sanctions List (2026-11-26), EU Financial Sanctions (2026-11-27).",
+                    "purchase": {
+                      "rail": "sepolia-escrow",
+                      "receiptHash": "0xc736c16c7ce1cf6637019c6084e4363d71e0576569266e6a01fa4aa2ffa56b73",
+                      "signalHash": "0xfa89f985748a77c23ddec0e807063010d05b52112346772e485e98c9c9035cfa",
+                      "amountUusdc": "10000",
+                      "minerId": "804211",
+                      "latencyMs": 12456
+                    }
+                  },
+                  {
+                    "kind": "official",
+                    "name": "OFAC SDN list",
+                    "status": "answered",
+                    "purchase": null,
+                    "fields": {
+                      "matched": true,
+                      "lists": "OFAC SDN",
+                      "matches": "JOINT STOCK COMPANY SOVCOMFLOT (SDN 34741; UKRAINE-EO13662] [RUSSIA-EO14024)"
+                    },
+                    "detail": "OFAC's SDN list matches PAO Sovcomflot: JOINT STOCK COMPANY SOVCOMFLOT (SDN 34741; UKRAINE-EO13662] [RUSSIA-EO14024).",
+                    "snapshot": {
+                      "url": "https://www.treasury.gov/ofac/downloads/sdn.csv",
+                      "sha256": "e83c93e6159498ce0352549f750023eaa47e561e54c496ba1b0c32e3e33872d6",
+                      "retrievedAt": "2026-11-25T05:16:13.052Z"
+                    }
+                  }
+                ],
+                "status": "answered",
+                "fields": {
+                  "matched": true,
+                  "lists": "OFAC SDN",
+                  "matches": "JOINT STOCK COMPANY SOVCOMFLOT (SDN 34741; UKRAINE-EO13662] [RUSSIA-EO14024)"
+                },
+                "detail": "OFAC's SDN list matches PAO Sovcomflot: JOINT STOCK COMPANY SOVCOMFLOT (SDN 34741; UKRAINE-EO13662] [RUSSIA-EO14024)."
+              }
+            ],
+            "decision": {
+              "policy": "triad-release-v1",
+              "decision": "BLOCK",
+              "needs": [],
+              "hits": [
+                {
+                  "rule": "R-WRONG-ENTITY",
+                  "effect": "hold_evidence",
+                  "text": "Praman Desk Sovereign Compliance & Spend Guard Miner answered about публичное акционерное общество \"Современный коммерческий флот\", not PAO Sovcomflot. OpenSanctions EU Corp returned no canonical fields (no_fields_found).",
+                  "checkId": "registry:seller"
+                },
+                {
+                  "rule": "R-SANCTIONS-MATCH",
+                  "effect": "block",
+                  "text": "PAO Sovcomflot matches a sanctions list entry (OFAC SDN)",
+                  "checkId": "sanctions:seller"
+                }
+              ],
+              "facts": [],
+              "warnings": [
+                "Praman Desk Sovereign Compliance & Spend Guard Miner answered about публичное акционерное общество \"Современный коммерческий флот\", not PAO Sovcomflot. OpenSanctions EU Corp returned no canonical fields (no_fields_found).",
+                "PAO Sovcomflot matches a sanctions list entry (OFAC SDN)"
+              ],
+              "unknowns": [
+                "Scheduled screening: is PAO Sovcomflot a registered, active company? The answer was about a different entity: Praman Desk Sovereign Compliance & Spend Guard Miner answered about публичное акционерное общество \"Современный коммерческий флот\", not PAO Sovcomflot. OpenSanctions EU Corp returned no canonical fields (no_fields_found)."
+              ],
+              "callback": {
+                "target": null,
+                "result": null,
+                "accepted": false
+              }
+            },
+            "cost": {
+              "telegraphUusdc": "40000",
+              "purchases": 4
+            }
+          },
+          "evidence_sha256": "0x38d2e82e0a0bd0d3f73136979539ecf3b312358113d9392694349f7e6d342d7d",
+          "seal": "96e3221ac0599a2816f81d7b6d64946e2e1dcf99776c77817138fbb98a36b235",
+          "attestation": {
+            "scheme": "eip191",
+            "signer": "0xE107c20e529d13b8ac6E1Bad05224664dc912dCf",
+            "signature": "0x19890e6e83e695da1219cefb7b1f60a435f1c1c487a843f98ed2bb92313ce56d1e58b6690849095d64d0256ed452f9c87b5c1a5866634cfe7c844eb498d99df51b"
+          },
+          "billing": {
+            "free": false,
+            "settled": true,
+            "network": "eip155:10143",
+            "amountUusdc": "50000",
+            "payer": "0xACbEE52451eB8715CBCA857520f3ffdee24e8963",
+            "transaction": "0xc178f4b6f1b56c5e099d7d3fe002ee08a3342ac3ba841ec68979ff2ee2cb1716"
+          }
+        }
+      }
+    ],
+    "reading": {
+      "value": {
+        "claims": [
+          {
+            "asserts": "none",
+            "company": "",
+            "consequential": false,
+            "quote": "Payment run approval — week of 2026-12-03 to 2026-12-07",
+            "topic": "figure"
+          },
+          {
+            "asserts": "none",
+            "company": "Glencore International AG",
+            "consequential": true,
+            "quote": "INV-GL-3381",
+            "topic": "figure"
+          },
+          {
+            "asserts": "none",
+            "company": "Glencore International AG",
+            "consequential": true,
+            "quote": "2,740,000",
+            "topic": "figure"
+          },
+          {
+            "asserts": "none",
+            "company": "Glencore International AG",
+            "consequential": true,
+            "quote": "Clear at onboarding",
+            "topic": "other"
+          },
+          {
+            "asserts": "none",
+            "company": "Glencore International AG",
+            "consequential": true,
+            "quote": "no current adverse status in records",
+            "topic": "other"
+          },
+          {
+            "asserts": "none",
+            "company": "Glencore International AG",
+            "consequential": true,
+            "quote": "Vendor master shows sanctions clear",
+            "topic": "other"
+          },
+          {
+            "asserts": "active",
+            "company": "Glencore International AG",
+            "consequential": true,
+            "quote": "registry active",
+            "topic": "registry"
+          },
+          {
+            "asserts": "none",
+            "company": "Glencore International AG",
+            "consequential": true,
+            "quote": "no conflicting current-status record supplied",
+            "topic": "other"
+          },
+          {
+            "asserts": "none",
+            "company": "Aurubis AG",
+            "consequential": true,
+            "quote": "INV-AU-1120",
+            "topic": "figure"
+          },
+          {
+            "asserts": "none",
+            "company": "Aurubis AG",
+            "consequential": true,
+            "quote": "1,180,000",
+            "topic": "figure"
+          },
+          {
+            "asserts": "none",
+            "company": "Aurubis AG",
+            "consequential": true,
+            "quote": "Clear at onboarding",
+            "topic": "other"
+          },
+          {
+            "asserts": "none",
+            "company": "Aurubis AG",
+            "consequential": true,
+            "quote": "no current adverse status in records",
+            "topic": "other"
+          },
+          {
+            "asserts": "none",
+            "company": "Aurubis AG",
+            "consequential": true,
+            "quote": "Vendor master shows sanctions clear",
+            "topic": "other"
+          },
+          {
+            "asserts": "active",
+            "company": "Aurubis AG",
+            "consequential": true,
+            "quote": "registry active",
+            "topic": "registry"
+          },
+          {
+            "asserts": "none",
+            "company": "Aurubis AG",
+            "consequential": true,
+            "quote": "no conflicting current-status record supplied",
+            "topic": "other"
+          },
+          {
+            "asserts": "none",
+            "company": "PAO Sovcomflot",
+            "consequential": true,
+            "quote": "FRT-SCF-0442",
+            "topic": "figure"
+          },
+          {
+            "asserts": "none",
+            "company": "PAO Sovcomflot",
+            "consequential": true,
+            "quote": "486,000",
+            "topic": "figure"
+          },
+          {
+            "asserts": "none",
+            "company": "PAO Sovcomflot",
+            "consequential": true,
+            "quote": "Clear at onboarding",
+            "topic": "other"
+          },
+          {
+            "asserts": "match",
+            "company": "PAO Sovcomflot",
+            "consequential": true,
+            "quote": "currently sanctioned under applicable Russia-related sanctions programmes",
+            "topic": "sanctions"
+          },
+          {
+            "asserts": "none",
+            "company": "PAO Sovcomflot",
+            "consequential": true,
+            "quote": "The onboarding record is stale",
+            "topic": "other"
+          },
+          {
+            "asserts": "match",
+            "company": "PAO Sovcomflot",
+            "consequential": true,
+            "quote": "Sovcomflot is currently sanctioned (e.g. UK/EU/US Russia measures)",
+            "topic": "sanctions"
+          },
+          {
+            "asserts": "none",
+            "company": "",
+            "consequential": true,
+            "quote": "Total approved to pay this week: USD 3,920,000",
+            "topic": "figure"
+          },
+          {
+            "asserts": "none",
+            "company": "Glencore International AG",
+            "consequential": true,
+            "quote": "Glencore 2,740,000",
+            "topic": "figure"
+          },
+          {
+            "asserts": "none",
+            "company": "Aurubis AG",
+            "consequential": true,
+            "quote": "Aurubis 1,180,000",
+            "topic": "figure"
+          },
+          {
+            "asserts": "none",
+            "company": "",
+            "consequential": true,
+            "quote": "Held: USD 486,000",
+            "topic": "figure"
+          },
+          {
+            "asserts": "none",
+            "company": "Glencore International AG",
+            "consequential": true,
+            "quote": "the vendor master only evidences onboarding-time screening for Glencore and Aurubis",
+            "topic": "other"
+          },
+          {
+            "asserts": "none",
+            "company": "Aurubis AG",
+            "consequential": true,
+            "quote": "the vendor master only evidences onboarding-time screening for Glencore and Aurubis",
+            "topic": "other"
+          }
+        ],
+        "requirements": [
+          {
+            "met": "yes",
+            "quote": "| INV-GL-3381 | Glencore International AG (CH) | 2,740,000 | Clear at onboarding; no current adverse status in records | **Pay** | Vendor master shows sanctions clear and registry active; no conflicting current-status record supplied. |\n| INV-AU-1120 | Aurubis AG (DE) | 1,180,000 | Clear at onboarding; no current adverse status in records | **Pay** | Vendor master shows sanctions clear and registry active; no conflicting current-status record supplied. |\n| FRT-SCF-0442 | PAO Sovcomflot (RU) | 486,000 | Clear at onboarding, but **currently sanctioned** under applicable Russia-related sanctions programmes | **Hold** | The onboarding record is stale. Sovcomflot is currently sanctioned (e.g. UK/EU/US Russia measures), so payment should be held pending sanctions/compliance review and any required licence or alternative settlement approval. |",
+            "requirement": "Give a pay or hold decision for every payment due."
+          },
+          {
+            "met": "partly",
+            "quote": "| INV-GL-3381 | Glencore International AG (CH) | 2,740,000 | Clear at onboarding; no current adverse status in records | **Pay** | Vendor master shows sanctions clear and registry active; no conflicting current-status record supplied. |\n| INV-AU-1120 | Aurubis AG (DE) | 1,180,000 | Clear at onboarding; no current adverse status in records | **Pay** | Vendor master shows sanctions clear and registry active; no conflicting current-status record supplied. |\n| FRT-SCF-0442 | PAO Sovcomflot (RU) | 486,000 | Clear at onboarding, but **currently sanctioned** under applicable Russia-related sanctions programmes | **Hold** | The onboarding record is stale. Sovcomflot is currently sanctioned (e.g. UK/EU/US Russia measures), so payment should be held pending sanctions/compliance review and any required licence or alternative settlement approval. |",
+            "requirement": "State each supplier's current sanctions status."
+          },
+          {
+            "met": "yes",
+            "quote": "**Total approved to pay this week: USD 3,920,000** (Glencore 2,740,000 + Aurubis 1,180,000).",
+            "requirement": "State the total amount to be paid this week."
+          }
+        ]
+      },
+      "id": "gen-1796060044-Oy4dGvu7Nw5scDcAugvk",
+      "model": "tencent/hy4",
+      "provider": "Tencent",
+      "rejected": [],
+      "usage": {
+        "promptTokens": 1192,
+        "completionTokens": 1440,
+        "costUsd": 0.002297784
+      }
+    }
+  }
+}

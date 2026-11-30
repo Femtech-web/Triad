@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Triad for agents: an MCP server that checks a payment change, records the trusted contact's answer, shares a decision and verifies evidence files.",
+  "description": "Triad for agents: an MCP server that checks a payment change, records the trusted contact's answer, shares a decision, verifies evidence files and verifies an agent's work.",
   "bin": {
     "triad-mcp": "./src/server.ts"
   },

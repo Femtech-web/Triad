@@ -71,15 +71,17 @@ export class SdnList {
   }
 
   // Every token of the queried name must appear in one name of the entry. A one-word query must also be distinctive:
-  // at least five letters and found in no more than three entries, so "Global" alone never matches.
+  // at least five letters and found in no more than three entries, so "Global" alone never matches. A word in more
+  // entries still matches a name that is that word alone: "PJSC Lukoil" is the entry listed as "LUKOIL", though four
+  // Lukoil subsidiaries are listed too.
   matchName(name: string): SdnMatch[] {
     const query = nameTokens(name);
-    if (!query.length) return [];
-    if (query.length === 1 && (query[0]!.length < 5 || (this.frequency.get(query[0]!) ?? 0) > 3)) return [];
+    if (!query.length || (query.length === 1 && query[0]!.length < 5)) return [];
+    const distinctive = query.length > 1 || (this.frequency.get(query[0]!) ?? 0) <= 3;
     const matches = new Map<string, SdnMatch>();
     for (const { entry, name: listed, tokens } of this.tokenSets) {
       const set = new Set(tokens);
-      if (query.every((t) => set.has(t)) && !matches.has(entry.entNum)) matches.set(entry.entNum, { entNum: entry.entNum, name: entry.name, programs: entry.programs, matchedOn: listed });
+      if ((distinctive || tokens.length === 1) && query.every((t) => set.has(t)) && !matches.has(entry.entNum)) matches.set(entry.entNum, { entNum: entry.entNum, name: entry.name, programs: entry.programs, matchedOn: listed });
     }
     return [...matches.values()];
   }

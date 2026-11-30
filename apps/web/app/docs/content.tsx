@@ -199,7 +199,7 @@ function Agents() {
   "supplier": {"legalName": "Aurubis AG", "country": "DE", "domain": "aurubis.com"},
   "contact":  {"name": "Aurubis Accounts Payable", "email": "ap@aurubis.com"}
 }'`}</Code>
-      <p>The answer carries <code>decision</code>, the evidence file and <code>billing</code> as above, the <code>findings</code>, and <code>screening</code>: <code>sanctions</code> (match, clear or unknown, with the <code>lists</code>) and <code>registry</code> (active, inactive, other_entity or unknown), the states a watch compares from one run to the next.</p>
+      <p><code>contact</code> is the contact on file and can be left out for a company you don’t yet deal with; the evidence file then says none was given. The answer carries <code>decision</code>, the evidence file and <code>billing</code> as above, the <code>findings</code>, and <code>screening</code>: <code>sanctions</code> (match, clear or unknown, with the <code>lists</code>) and <code>registry</code> (active, inactive, other_entity or unknown), the states a watch compares from one run to the next.</p>
       <h2 id="pricing">Free, then $0.05 over x402</h2>
       <p>Each address gets <b>5 free checks a day</b>, and at most 30 an hour. After that, a check costs <b>$0.05 in test USDC over x402, on Solana devnet or Monad testnet</b>, whichever your client pays with:</p>
       <ol>
@@ -211,6 +211,7 @@ function Agents() {
       <p>An accounts-payable agent that pays this way before each payment run is {ext('https://github.com/Femtech-web/Triad/blob/main/apps/mcp/src/payment-run.ts', <code>apps/mcp/src/payment-run.ts</code>)}. Its runs on Monad, with every transaction, what Triad spent on Telegraph for each check and the margin, are in {ext('https://github.com/Femtech-web/Triad/tree/main/docs/results/payment-runs', <code>docs/results/payment-runs</code>)}.</p>
       <p>{ext('https://github.com/Femtech-web/Triad/blob/main/apps/mcp/src/assure.ts', <code>apps/mcp/src/assure.ts</code>)} pays the same way and adds Tencent Hunyuan: it reads the supplier’s email, has Triad investigate, and writes a decision memo that shows whether Telegraph’s answers changed the outcome. Triad’s rules decide; Hunyuan explains. The memos are in {ext('https://github.com/Femtech-web/Triad/tree/main/docs/results/assurance', <code>docs/results/assurance</code>)}.</p>
       <p>{ext('https://github.com/Femtech-web/Triad/blob/main/apps/mcp/src/watch.ts', <code>apps/mcp/src/watch.ts</code>)} screens a whole watchlist of suppliers on a schedule. When a supplier changes, such as a new sanctions listing, it holds every pending payment to that supplier and has Hunyuan write the investigation; a supplier that hasn’t changed costs one screening. Its cycles are in {ext('https://github.com/Femtech-web/Triad/tree/main/docs/results/watch', <code>docs/results/watch</code>)}.</p>
+      <p>{ext('https://github.com/Femtech-web/Triad/blob/main/apps/mcp/src/verifier.ts', <code>apps/mcp/src/verifier.ts</code>)} checks another agent’s work before anyone acts on it. Hunyuan lists the claims in the agent’s answer, quoting it word for word, and which of the task’s requirements it meets; Triad screens every company the task names through this endpoint, and fixed rules judge each claim against what was bought and against the records the agent was given. The verdict is Fulfilled, Incomplete or Incorrect, with corrections. Its runs on five enterprise tasks are in {ext('https://github.com/Femtech-web/Triad/tree/main/docs/results/verification', <code>docs/results/verification</code>)}.</p>
     </>
   );
 }
@@ -219,12 +220,13 @@ function Mcp() {
   return (
     <>
       <h1>MCP server</h1>
-      <p className={s.lead}>Gives any MCP client four tools over the same API, and pays the x402 price by itself once the free allowance is used.</p>
+      <p className={s.lead}>Gives any MCP client five tools over the same API, and pays the x402 price by itself once the free allowance is used.</p>
       <KV rows={[
         [<code key="1">check_payment_change</code>, 'Runs a check and returns the decision, next steps and evidence hash.'],
         [<code key="2">record_callback_answer</code>, 'Records whether the trusted contact confirmed or denied the change, and returns the new decision.'],
         [<code key="3">share_decision</code>, 'Publishes one decision at a permalink, only with its owner’s consent.'],
         [<code key="4">verify_evidence</code>, 'Recomputes an evidence file’s hash, checks its receipts, and recovers who signed it.'],
+        [<code key="5">verify_agent_work</code>, 'Checks another agent’s answer to a task: which requirements it meets, and each claim against registry and sanctions evidence Triad buys for the companies named. Needs OPENROUTER_API_KEY for Hunyuan.'],
       ]} />
       <Code>{`pnpm --filter @triad/mcp start
 

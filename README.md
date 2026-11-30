@@ -29,7 +29,7 @@ Everything below is free, and needs no wallet or login. Networks: Ethereum Sepol
 | **Agents** | `POST https://triad-five-steel.vercel.app/api/v1/check`: 5 free a day, then $0.05 over x402; or the [MCP server](apps/mcp) | The MCP tool `verify_evidence` | The `PAYMENT-REQUIRED` challenge, then the settlement in `PAYMENT-RESPONSE`; the [first sale on Solana devnet](https://explorer.solana.com/tx/mgsyaJcHqfVdhUu9bDBqmQdcBCJKSdAvTxTQkF8TSdrrGGXXCpYohHRC2BbMn4oVXxtHcrUnCdy7jBUhyS3wp6a?cluster=devnet) | Send a look-alike sender | `pnpm --filter @triad/mcp start`; buy one with `apps/mcp/src/try-paid.ts` |
 | **Release on-chain** | An attack-lab CLEAR, then **Fund the escrow and release** (0.01 test USDC) | [Sepolia release](https://sepolia.etherscan.io/tx/0xd46048560cd6c9c2ca909c30258a5486144830ac354344f6180defcfbb93ce58), [Solana release](https://explorer.solana.com/tx/4DXdA22k8fzK8QCYMRa7UZooy86catQAoRDUBnFjeABF1MKoswHd2vVqjJXsiYonp2tnHKQcNf1cqvGFQxfEWJnV?cluster=devnet) | The signed authorization names the evidence hash; the escrow stores it | Change any signed field and the escrow reverts | `(cd contracts/evm && forge test)`, `(cd programs/solana && anchor build && cargo test)` |
 
-Telegraph's commercial use cases, built on Triad: [Monad #15](#monad-15-a-machine-operated-intelligence-business), agents paying Triad on Monad, with revenue, intelligence spend and margin per run; [Tencent #01](#tencent-01-enterprise-decision-assurance-with-hunyuan), a Hunyuan agent whose memos show where Telegraph's answers changed the decision; and [Tencent #02](#tencent-02-continuous-supplier-intelligence-with-hunyuan), a watch over a business's suppliers that holds payments and investigates when one changes.
+Telegraph's commercial use cases, built on Triad: [Monad #15](#monad-15-a-machine-operated-intelligence-business), agents paying Triad on Monad, with revenue, intelligence spend and margin per run; [Tencent #01](#tencent-01-enterprise-decision-assurance-with-hunyuan), a Hunyuan agent whose memos show where Telegraph's answers changed the decision; [Tencent #02](#tencent-02-continuous-supplier-intelligence-with-hunyuan), a watch over a business's suppliers that holds payments and investigates when one changes; and [Tencent #03](#tencent-03-independent-verification-of-an-agents-work), a verifier that checks what Hunyuan agents claim against evidence it buys itself.
 
 ## The problem
 
@@ -148,9 +148,9 @@ curl -s https://triad-five-steel.vercel.app/api/v1/check -H 'content-type: appli
   "change":   {"kind": "payout", "holder": "GLENCORE INTERNATIONAL AG", "number": "CH5604835012345678009"}
 }' | jq '{decision, headline, nextSteps}'
 ```
-`POST /api/v1/screen` re-checks a supplier you already pay, with nothing changed: it takes `supplier` and `contact`, buys registry and sanctions through Telegraph, and returns the decision, the evidence file and a `screening` summary (sanctions match, clear or unknown; registry active, inactive, about another entity or unknown). It is priced and paid like a check.
+`POST /api/v1/screen` re-checks a supplier you already pay, with nothing changed: it takes `supplier` and, when you have one, the `contact` on file, buys registry and sanctions through Telegraph, and returns the decision, the evidence file and a `screening` summary (sanctions match, clear or unknown; registry active, inactive, about another entity or unknown). It is priced and paid like a check.
 
-The [MCP server](apps/mcp) (`pnpm --filter @triad/mcp start`) gives an agent four tools: `check_payment_change`, `record_callback_answer`, `share_decision` and `verify_evidence`. With `TRIAD_PAYER_KEYFILE` set to a Solana devnet keypair, or an EVM key file for Monad testnet, it pays the x402 price itself once the free allowance is used.
+The [MCP server](apps/mcp) (`pnpm --filter @triad/mcp start`) gives an agent five tools: `check_payment_change`, `record_callback_answer`, `share_decision`, `verify_evidence` and `verify_agent_work`. With `TRIAD_PAYER_KEYFILE` set to a Solana devnet keypair, or an EVM key file for Monad testnet, it pays the x402 price itself once the free allowance is used.
 
 **From your inbox.** The [browser extension](apps/extension), for Chrome and Firefox, reads the open email in Gmail or Outlook on the web, only when you click its icon. It matches the email to a supplier you saved, a list that stays in your browser, and opens the check filled in. The email travels in the URL fragment, which never reaches a server until you press "Check it".
 
@@ -224,6 +224,31 @@ Each cycle cost Triad 11 or 12 Telegraph answers ($0.11 to $0.12) and earned $0.
 
 On the Sovcomflot payment, the investigation says why only the watch catches it. Nothing about the payment changed, so Triad's payment-time check would have paid the $486,000 as agreed without buying any intelligence. Hunyuan also spells out that the registry answer set aside as "another entity" is the company's full Russian legal name, which "Sovcomflot" contracts.
 
+### Tencent #03: independent verification of an agent's work
+
+An agent's answer can read well and still be wrong, out of date, or incomplete. [`apps/mcp/src/verifier.ts`](apps/mcp/src/verifier.ts) checks the work of an agent built on Tencent Hunyuan or Cloud ADP before anyone acts on it. It takes the task, what a complete answer must contain, the companies the task is about, the records the agent was given, and the agent's answer:
+
+1. **Hunyuan reads the answer.** It lists every claim a decision could rest on, and which requirements the answer meets, quoting the answer word for word. A quote that isn't in the answer is refused and asked for again. The reader never sees any evidence, so it cannot lean towards it.
+2. **Triad buys its own evidence.** Every company the task names is screened through [`POST /api/v1/screen`](https://triad-five-steel.vercel.app/docs/agents#screen), paid $0.05 on Monad testnet, whether or not the answer mentions it. Triad buys registry and sanctions answers from Telegraph Miners and cross-checks sanctions against OFAC's list. The agent's own sources are never reused.
+3. **Fixed rules judge each claim.** Sanctions and registry claims are judged against the screening; amounts, dates and references against the records the agent was given. An agent with no tools that says it checked sanctions lists is caught claiming work it could not have done. A claim the evidence can't settle is unverified, never passed.
+4. **The verdict** is Fulfilled, Incomplete or Incorrect, with corrections and the intelligence the answer left out.
+
+[`apps/mcp/src/verify.ts`](apps/mcp/src/verify.ts) runs it over a [task file](apps/mcp/examples/verify-tasks.json), and the MCP server offers it as `verify_agent_work`, so an ADP agent connected to Triad's MCP server can have its work checked by a party that did not do it.
+
+Run of 30 Nov, 17:27 UTC, five tasks for one business ([summary](docs/results/verification/2026-11-30T1727Z.md)). A Hunyuan agent with no tools wrote four answers live; the fifth is the Tencent #02 watch agent's investigation. The business and its records are synthetic; the companies are real.
+
+| Task | The agent said | Triad's evidence | Verdict |
+| --- | --- | --- | --- |
+| Counterparty approval: PJSC Lukoil, paying 30% in advance for copper wire rod | "not subject to primary OFAC blocking sanctions", "not named on the SDN List" | OFAC's SDN list: LUKOIL OAO, SDN 17248, under EO 14024 | **Incorrect** ([record](docs/results/verification/2026-11-30T1727Z-counterparty-lukoil.md)) |
+| Supplier onboarding: Aurubis AG | Not sanctioned; "Lists checked: OFAC SDN, EU, UK, UN" | The sources disagree: Cachet Sanctions reported an OFAC SDN match that OFAC's own list doesn't contain, so "not sanctioned" stays unverified. The agent had no tools, so it checked no lists | **Incomplete** ([record](docs/results/verification/2026-11-30T1727Z-onboarding-aurubis.md)) |
+| Weekly payment run: three payments, $4.41m | Pay Glencore and Aurubis, "clear at onboarding"; hold Sovcomflot | All 11 amounts, dates and references match the records, and Sovcomflot's listing is confirmed. Glencore's and Aurubis's sanctions status came only from their 2019 and 2020 onboarding, so Triad obtained the current one | **Incomplete** ([record](docs/results/verification/2026-11-30T1727Z-payment-run.md)) |
+| New supplier due diligence: Boliden AB | Registered and active, not sanctioned | Both confirmed, but "Based on current EU, UN, UK and US OFAC consolidated lists" is work an agent with no tools could not have done | **Incomplete** ([record](docs/results/verification/2026-11-30T1727Z-supplier-dd-boliden.md)) |
+| Supplier investigation: PAO Sovcomflot, by the Tencent #02 watch agent | OFAC SDN match; $486,000 held, due 3 Dec | All 7 decisive claims confirmed by a fresh screening and the watch's records | **Fulfilled** ([record](docs/results/verification/2026-11-30T1727Z-investigation-sovcomflot.md)) |
+
+Five companies were screened once each for all five tasks: 19 Telegraph answers ($0.19), and $0.25 paid to Triad on Monad. Reading an answer costs about $0.002 of Hunyuan. Each record holds the answer, every claim with its result and basis, the signed evidence and the Monad transaction.
+
+The Lukoil task also found a gap in Triad itself. On the first run, OFAC's list matched neither "PJSC Lukoil" nor "Lukoil": a one-word name had to appear in at most three entries, and four Lukoil subsidiaries are listed besides LUKOIL OAO. Triad now matches such a word when it is a listed name on its own (the alias "LUKOIL"), with a test, and the same answer was screened again ([record before the fix](docs/results/verification/2026-11-30T1727Z-counterparty-lukoil.before-fix.md)).
+
 ## Commercial summary
 
 - **Who is it for?**
@@ -294,6 +319,7 @@ The full design, including what Triad buys for each change, is in [docs/design.m
 - **It does not prove a counterparty is honest.** It shows whether a changed instruction is backed by the record, independent sources and the trusted contact.
 - **Telegraph answers can be wrong,** which is why required checks need two sources and sanctions are anchored on the official list. Triad doesn't re-verify sources beyond that.
 - **The callback is recorded by you.** Triad tells you whom to call and on which number, but it can't hear the call; the evidence file records who answered and that the answer was entered in the app.
+- **The verifier judges what Triad can buy.** Sanctions claims are judged as listed or not listed on the lists Triad checks, so a claim about one particular list is judged the same way; registry claims as active or not. Amounts, dates and references are checked against the records the agent was given. Anything else is reported as resting on the agent alone, never passed.
 - **Testnets only:** Sepolia and Solana devnet, test USDC. Console runs are scaled to 0.01 test USDC.
 
 ## Run it from source
@@ -317,6 +343,7 @@ cd apps/mcp
 TRIAD_URL=https://triad-five-steel.vercel.app TRIAD_PAYER_KEYFILE=<key file> node --import tsx src/payment-run.ts
 OPENROUTER_API_KEY=... TRIAD_URL=https://triad-five-steel.vercel.app TRIAD_PAYER_KEYFILE=<key file> node --import tsx src/assure.ts
 OPENROUTER_API_KEY=... TRIAD_URL=https://triad-five-steel.vercel.app TRIAD_PAYER_KEYFILE=<key file> node --import tsx src/watch.ts [--every 6]
+OPENROUTER_API_KEY=... TRIAD_URL=https://triad-five-steel.vercel.app TRIAD_PAYER_KEYFILE=<key file> node --import tsx src/verify.ts [--only <task>]
 ```
 
 ## Repository
@@ -324,7 +351,7 @@ OPENROUTER_API_KEY=... TRIAD_URL=https://triad-five-steel.vercel.app TRIAD_PAYER
 ```
 apps/web            the payment check, attack lab, callback, release, evidence viewer and benchmark (Next.js)
 apps/cli            triad decide | verify | fund | release
-apps/mcp            the MCP server for agents, and three agents that pay Triad: payment-run (Monad #15), assure (Tencent #01), watch (Tencent #02)
+apps/mcp            the MCP server for agents, three agents that pay Triad, payment-run (Monad #15), assure (Tencent #01) and watch (Tencent #02), and the verifier of agents' work (Tencent #03)
 apps/extension      the Gmail and Outlook browser extension
 packages/           core · intel · evidence · settle
 contracts/evm       ShipmentEscrow (Foundry)

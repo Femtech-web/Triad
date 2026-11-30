@@ -3,12 +3,14 @@ import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
 import { z } from 'zod';
 import { createTriadClient, verifyEvidenceFile } from './client.js';
+import { screenInput, verifyWork } from './verifier.js';
 
 // Triad for agents over MCP (stdio). An agent about to pay a supplier, or release cargo, on a changed instruction asks
 // check_payment_change first; if Triad holds for a callback, a person makes the call and the agent records the answer.
 //   TRIAD_URL           the Triad app (default: the live testnet deployment)
 //   TRIAD_PAYER_KEYFILE optional payer for $0.05 a check once the free allowance is used: a Solana devnet keypair with
 //                       devnet USDC, or an EVM key file ({ "private_key": "0x..." }) with test USDC on Monad testnet
+//   OPENROUTER_API_KEY  for verify_agent_work, which reads an agent's answer with Tencent Hunyuan
 
 const client = createTriadClient({
   baseUrl: (process.env.TRIAD_URL ?? 'https://triad-five-steel.vercel.app').replace(/\/$/, ''),
@@ -59,5 +61,24 @@ server.registerTool('verify_evidence', {
   description: 'Recomputes the file\'s SHA-256 from its canonical bytes, checks every paid answer has a receipt, and recovers who signed it. Trusts nothing from Triad.',
   inputSchema: { file: z.string().describe('the evidence file as JSON text: { evidence_sha256, evidence, attestation }') },
 }, async ({ file }) => json(await verifyEvidenceFile(JSON.parse(file))));
+
+server.registerTool('verify_agent_work', {
+  title: 'Verify an agent\'s work independently',
+  description: 'For an enterprise agent built on Tencent Hunyuan or Cloud ADP: give the task it was set, what a complete answer must contain, the companies the task is about, and its answer. Hunyuan lists the answer\'s claims, quoting it, and which requirements it meets; Triad buys its own registry and sanctions evidence for each company through Telegraph and judges every claim with fixed rules. Returns fulfilled, incomplete or incorrect, with reasons, corrections and evidence hashes. Each company screened is priced like a check.',
+  inputSchema: {
+    task: z.string(), requirements: z.array(z.string()).min(1).max(10),
+    companies: z.array(z.object({ legalName: z.string(), country: iso, domain: z.string().describe('the company\'s website domain') })).min(1).max(5),
+    answer: z.string().describe('the agent\'s answer, as the people acting on it see it'),
+    records: z.string().optional().describe('the records the agent was given, as JSON text; amounts, dates and references in the answer are checked against them'),
+    tools: z.array(z.string()).optional().describe('what the agent could use; [] when it had none, so claims of checks it could not have run are caught'),
+  },
+}, async ({ task, requirements, companies, answer, records, tools }) => {
+  const v = await verifyWork({ task, requirements, companies, ...(records ? { records: JSON.parse(records) } : {}), ...(tools ? { tools } : {}), output: answer }, (c) => client.screen(screenInput(c)));
+  return json({
+    verdict: v.verdict, reasons: v.reasons, corrections: v.corrections, requirements: v.requirements,
+    claims: v.claims.map(({ quote, company, topic, result, basis, evidence_sha256 }) => ({ quote, company, topic, result, basis, evidence_sha256 })),
+    obtained: v.obtained.map((o) => ({ company: o.company, screening: o.screening, evidence_sha256: o.screened.evidence_sha256, billing: o.screened.billing })),
+  });
+});
 
 await server.connect(new StdioServerTransport());

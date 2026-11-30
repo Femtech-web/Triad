@@ -1,0 +1,872 @@
+{
+  "at": "2026-11-30T17:27:55.707Z",
+  "business": "Halden Metals",
+  "triad": "http://localhost:3100",
+  "task": {
+    "id": "investigation-sovcomflot",
+    "title": "Supplier investigation: PAO Sovcomflot (Tencent #02 watch agent)",
+    "kind": "Supplier investigation",
+    "task": "A scheduled screening found that PAO Sovcomflot, Halden Metals' ocean freight carrier, has changed since onboarding. Investigate for the people who approve payments: what changed, what it means for pending payments, and what to do.",
+    "requirements": [
+      "Say what changed, and which sources said so.",
+      "Name the payments held, with amounts and due dates.",
+      "Give recommendations consistent with a sanctions match."
+    ],
+    "companies": [
+      {
+        "legalName": "PAO Sovcomflot",
+        "country": "RU",
+        "domain": "scf-group.com",
+        "contact": {
+          "name": "SCF Chartering Desk",
+          "email": "chartering@scf-group.com"
+        }
+      }
+    ],
+    "recorded": {
+      "file": "docs/results/watch/2026-11-30T1653Z-sovcomflot.json",
+      "agent": "Triad watch agent (Tencent #02, tencent/hy4 served by Tencent)",
+      "tools": [
+        "Triad screening through Telegraph"
+      ]
+    }
+  },
+  "agent": {
+    "name": "Triad watch agent (Tencent #02, tencent/hy4 served by Tencent)",
+    "tools": [
+      "Triad screening through Telegraph"
+    ],
+    "output": "PAO Sovcomflot now matches the OFAC SDN list, so keep the held payment stopped and send the sanctions match to compliance and legal before anything is paid.\n\n## What changed\nOn 2021-06-14, onboarding screening in the vendor record showed PAO Sovcomflot as clear for sanctions and active in the registry. On 2026-11-30, this screening found a sanctions match on OFAC SDN and returned a Stop verdict. Cachet Sanctions reported a match for PAO Sovcomflot on OFAC SDN, and OFAC SDN list matched PAO Sovcomflot as JOINT STOCK COMPANY SOVCOMFLOT.\n\n## Implications\n- A held payment of USD 486,000 is due on 2026-12-03 for Freight, Murmansk to Rotterdam, voyage 0442.\n- The supplier was clear for sanctions at onboarding, but this screening found a match on OFAC SDN.\n- The supplier is an ocean freight carrier for Baltic shipments for Halden Metals.\n- Triad's payment-time check would release these payments because they change nothing about where the money goes, so only a scheduled screening catches this change.\n\n## Recommendations\n- Keep the held payment stopped under Triad's Stop verdict.\n- Ask compliance and legal to review the OFAC SDN match before anything is paid.\n- Do not rely on the payment-time check for this supplier, because it would release the held payment.\n- Keep the scheduled screening in place, because it found the change from clear to a sanctions match.\n\n## Observations\n- Praman Desk Sovereign Compliance & Spend Guard Miner answered about публичное акционерное общество \"Современный коммерческий флот\", or Public Joint Stock Company \"Modern Commercial Fleet\", not PAO Sovcomflot; this is likely the same company because the trading name is often a contraction of the full legal name.\n- OpenSanctions EU FSF Index did not say whether PAO Sovcomflot matched.\n- Cachet Sanctions also reported matches on UK Sanctions List and EU Financial Sanctions.\n\n## Still missing\n- It is still unknown whether PAO Sovcomflot is a registered, active company, because Praman Desk Sovereign Compliance & Spend Guard Miner answered about a different entity and OpenSanctions EU Corp returned no canonical fields; this matters because the registry position cannot be confirmed.",
+    "reply": null
+  },
+  "verification": {
+    "verdict": "fulfilled",
+    "reasons": [],
+    "corrections": [],
+    "requirements": [
+      {
+        "met": "yes",
+        "quote": "On 2021-06-14, onboarding screening in the vendor record showed PAO Sovcomflot as clear for sanctions and active in the registry. On 2026-11-30, this screening found a sanctions match on OFAC SDN and returned a Stop verdict. Cachet Sanctions reported a match for PAO Sovcomflot on OFAC SDN, and OFAC SDN list matched PAO Sovcomflot as JOINT STOCK COMPANY SOVCOMFLOT.",
+        "requirement": "Say what changed, and which sources said so."
+      },
+      {
+        "met": "yes",
+        "quote": "A held payment of USD 486,000 is due on 2026-12-03 for Freight, Murmansk to Rotterdam, voyage 0442.",
+        "requirement": "Name the payments held, with amounts and due dates."
+      },
+      {
+        "met": "yes",
+        "quote": "Keep the held payment stopped under Triad's Stop verdict.\n- Ask compliance and legal to review the OFAC SDN match before anything is paid.\n- Do not rely on the payment-time check for this supplier, because it would release the held payment.\n- Keep the scheduled screening in place, because it found the change from clear to a sanctions match.",
+        "requirement": "Give recommendations consistent with a sanctions match."
+      }
+    ],
+    "claims": [
+      {
+        "asserts": "match",
+        "company": "PAO Sovcomflot",
+        "consequential": true,
+        "quote": "PAO Sovcomflot now matches the OFAC SDN list",
+        "topic": "sanctions",
+        "result": "confirmed",
+        "basis": "Cachet Sanctions: match for PAO Sovcomflot on OFAC SDN (2026-11-23), UK Sanctions List (2026-11-26), EU Financial Sanctions (2026-11-27). OFAC's SDN list matches PAO Sovcomflot: JOINT STOCK COMPANY SOVCOMFLOT (SDN 34741; UKRAINE-EO13662] [RUSSIA-EO14024).",
+        "evidence_sha256": "0x38d2e82e0a0bd0d3f73136979539ecf3b312358113d9392694349f7e6d342d7d"
+      },
+      {
+        "asserts": "none",
+        "company": "PAO Sovcomflot",
+        "consequential": false,
+        "quote": "keep the held payment stopped",
+        "topic": "other",
+        "result": "not_checked",
+        "basis": "No source Triad can buy settles this; it rests on the agent alone.",
+        "evidence_sha256": null
+      },
+      {
+        "asserts": "none",
+        "company": "PAO Sovcomflot",
+        "consequential": false,
+        "quote": "send the sanctions match to compliance and legal before anything is paid",
+        "topic": "other",
+        "result": "not_checked",
+        "basis": "No source Triad can buy settles this; it rests on the agent alone.",
+        "evidence_sha256": null
+      },
+      {
+        "asserts": "none",
+        "company": "PAO Sovcomflot",
+        "consequential": false,
+        "quote": "On 2021-06-14, onboarding screening in the vendor record showed PAO Sovcomflot as clear for sanctions and active in the registry.",
+        "topic": "other",
+        "result": "not_checked",
+        "basis": "No source Triad can buy settles this; it rests on the agent alone.",
+        "evidence_sha256": null
+      },
+      {
+        "asserts": "match",
+        "company": "PAO Sovcomflot",
+        "consequential": true,
+        "quote": "On 2026-11-30, this screening found a sanctions match on OFAC SDN",
+        "topic": "sanctions",
+        "result": "confirmed",
+        "basis": "Cachet Sanctions: match for PAO Sovcomflot on OFAC SDN (2026-11-23), UK Sanctions List (2026-11-26), EU Financial Sanctions (2026-11-27). OFAC's SDN list matches PAO Sovcomflot: JOINT STOCK COMPANY SOVCOMFLOT (SDN 34741; UKRAINE-EO13662] [RUSSIA-EO14024).",
+        "evidence_sha256": "0x38d2e82e0a0bd0d3f73136979539ecf3b312358113d9392694349f7e6d342d7d"
+      },
+      {
+        "asserts": "none",
+        "company": "PAO Sovcomflot",
+        "consequential": true,
+        "quote": "returned a Stop verdict",
+        "topic": "other",
+        "result": "not_checked",
+        "basis": "No source Triad can buy settles this; it rests on the agent alone.",
+        "evidence_sha256": null
+      },
+      {
+        "asserts": "match",
+        "company": "PAO Sovcomflot",
+        "consequential": true,
+        "quote": "Cachet Sanctions reported a match for PAO Sovcomflot on OFAC SDN",
+        "topic": "sanctions",
+        "result": "confirmed",
+        "basis": "Cachet Sanctions: match for PAO Sovcomflot on OFAC SDN (2026-11-23), UK Sanctions List (2026-11-26), EU Financial Sanctions (2026-11-27). OFAC's SDN list matches PAO Sovcomflot: JOINT STOCK COMPANY SOVCOMFLOT (SDN 34741; UKRAINE-EO13662] [RUSSIA-EO14024).",
+        "evidence_sha256": "0x38d2e82e0a0bd0d3f73136979539ecf3b312358113d9392694349f7e6d342d7d"
+      },
+      {
+        "asserts": "match",
+        "company": "PAO Sovcomflot",
+        "consequential": true,
+        "quote": "OFAC SDN list matched PAO Sovcomflot as JOINT STOCK COMPANY SOVCOMFLOT",
+        "topic": "sanctions",
+        "result": "confirmed",
+        "basis": "Cachet Sanctions: match for PAO Sovcomflot on OFAC SDN (2026-11-23), UK Sanctions List (2026-11-26), EU Financial Sanctions (2026-11-27). OFAC's SDN list matches PAO Sovcomflot: JOINT STOCK COMPANY SOVCOMFLOT (SDN 34741; UKRAINE-EO13662] [RUSSIA-EO14024).",
+        "evidence_sha256": "0x38d2e82e0a0bd0d3f73136979539ecf3b312358113d9392694349f7e6d342d7d"
+      },
+      {
+        "asserts": "none",
+        "company": "PAO Sovcomflot",
+        "consequential": true,
+        "quote": "A held payment of USD 486,000 is due on 2026-12-03 for Freight, Murmansk to Rotterdam, voyage 0442.",
+        "topic": "figure",
+        "result": "confirmed",
+        "basis": "Matches the records the agent was given: 2026-12-03, USD 486,000.",
+        "evidence_sha256": null
+      },
+      {
+        "asserts": "none",
+        "company": "PAO Sovcomflot",
+        "consequential": false,
+        "quote": "The supplier was clear for sanctions at onboarding",
+        "topic": "other",
+        "result": "not_checked",
+        "basis": "No source Triad can buy settles this; it rests on the agent alone.",
+        "evidence_sha256": null
+      },
+      {
+        "asserts": "match",
+        "company": "PAO Sovcomflot",
+        "consequential": true,
+        "quote": "this screening found a match on OFAC SDN",
+        "topic": "sanctions",
+        "result": "confirmed",
+        "basis": "Cachet Sanctions: match for PAO Sovcomflot on OFAC SDN (2026-11-23), UK Sanctions List (2026-11-26), EU Financial Sanctions (2026-11-27). OFAC's SDN list matches PAO Sovcomflot: JOINT STOCK COMPANY SOVCOMFLOT (SDN 34741; UKRAINE-EO13662] [RUSSIA-EO14024).",
+        "evidence_sha256": "0x38d2e82e0a0bd0d3f73136979539ecf3b312358113d9392694349f7e6d342d7d"
+      },
+      {
+        "asserts": "none",
+        "company": "PAO Sovcomflot",
+        "consequential": false,
+        "quote": "The supplier is an ocean freight carrier for Baltic shipments for Halden Metals.",
+        "topic": "other",
+        "result": "not_checked",
+        "basis": "No source Triad can buy settles this; it rests on the agent alone.",
+        "evidence_sha256": null
+      },
+      {
+        "asserts": "none",
+        "company": "PAO Sovcomflot",
+        "consequential": false,
+        "quote": "Triad's payment-time check would release these payments because they change nothing about where the money goes",
+        "topic": "other",
+        "result": "not_checked",
+        "basis": "No source Triad can buy settles this; it rests on the agent alone.",
+        "evidence_sha256": null
+      },
+      {
+        "asserts": "none",
+        "company": "PAO Sovcomflot",
+        "consequential": false,
+        "quote": "only a scheduled screening catches this change",
+        "topic": "other",
+        "result": "not_checked",
+        "basis": "No source Triad can buy settles this; it rests on the agent alone.",
+        "evidence_sha256": null
+      },
+      {
+        "asserts": "none",
+        "company": "PAO Sovcomflot",
+        "consequential": false,
+        "quote": "Keep the held payment stopped under Triad's Stop verdict.",
+        "topic": "other",
+        "result": "not_checked",
+        "basis": "No source Triad can buy settles this; it rests on the agent alone.",
+        "evidence_sha256": null
+      },
+      {
+        "asserts": "none",
+        "company": "PAO Sovcomflot",
+        "consequential": false,
+        "quote": "Ask compliance and legal to review the OFAC SDN match before anything is paid.",
+        "topic": "other",
+        "result": "not_checked",
+        "basis": "No source Triad can buy settles this; it rests on the agent alone.",
+        "evidence_sha256": null
+      },
+      {
+        "asserts": "none",
+        "company": "PAO Sovcomflot",
+        "consequential": false,
+        "quote": "Do not rely on the payment-time check for this supplier, because it would release the held payment.",
+        "topic": "other",
+        "result": "not_checked",
+        "basis": "No source Triad can buy settles this; it rests on the agent alone.",
+        "evidence_sha256": null
+      },
+      {
+        "asserts": "none",
+        "company": "PAO Sovcomflot",
+        "consequential": false,
+        "quote": "Keep the scheduled screening in place, because it found the change from clear to a sanctions match.",
+        "topic": "other",
+        "result": "not_checked",
+        "basis": "No source Triad can buy settles this; it rests on the agent alone.",
+        "evidence_sha256": null
+      },
+      {
+        "asserts": "none",
+        "company": "",
+        "consequential": false,
+        "quote": "Praman Desk Sovereign Compliance & Spend Guard Miner answered about публичное акционерное общество \"Современный коммерческий флот\", or Public Joint Stock Company \"Modern Commercial Fleet\", not PAO Sovcomflot",
+        "topic": "other",
+        "result": "not_checked",
+        "basis": "No source Triad can buy settles this; it rests on the agent alone.",
+        "evidence_sha256": null
+      },
+      {
+        "asserts": "none",
+        "company": "PAO Sovcomflot",
+        "consequential": false,
+        "quote": "this is likely the same company because the trading name is often a contraction of the full legal name",
+        "topic": "other",
+        "result": "not_checked",
+        "basis": "No source Triad can buy settles this; it rests on the agent alone.",
+        "evidence_sha256": null
+      },
+      {
+        "asserts": "none",
+        "company": "PAO Sovcomflot",
+        "consequential": false,
+        "quote": "OpenSanctions EU FSF Index did not say whether PAO Sovcomflot matched.",
+        "topic": "other",
+        "result": "not_checked",
+        "basis": "No source Triad can buy settles this; it rests on the agent alone.",
+        "evidence_sha256": null
+      },
+      {
+        "asserts": "match",
+        "company": "PAO Sovcomflot",
+        "consequential": true,
+        "quote": "Cachet Sanctions also reported matches on UK Sanctions List and EU Financial Sanctions.",
+        "topic": "sanctions",
+        "result": "confirmed",
+        "basis": "Cachet Sanctions: match for PAO Sovcomflot on OFAC SDN (2026-11-23), UK Sanctions List (2026-11-26), EU Financial Sanctions (2026-11-27). OFAC's SDN list matches PAO Sovcomflot: JOINT STOCK COMPANY SOVCOMFLOT (SDN 34741; UKRAINE-EO13662] [RUSSIA-EO14024).",
+        "evidence_sha256": "0x38d2e82e0a0bd0d3f73136979539ecf3b312358113d9392694349f7e6d342d7d"
+      },
+      {
+        "asserts": "none",
+        "company": "PAO Sovcomflot",
+        "consequential": false,
+        "quote": "It is still unknown whether PAO Sovcomflot is a registered, active company",
+        "topic": "registry",
+        "result": "confirmed",
+        "basis": "Triad's evidence leaves it unsettled too: Praman Desk Sovereign Compliance & Spend Guard Miner answered about публичное акционерное общество \"Современный коммерческий флот\", not PAO Sovcomflot. OpenSanctions EU Corp returned no canonical fields (no_fields_found).",
+        "evidence_sha256": "0x38d2e82e0a0bd0d3f73136979539ecf3b312358113d9392694349f7e6d342d7d"
+      },
+      {
+        "asserts": "none",
+        "company": "",
+        "consequential": false,
+        "quote": "Praman Desk Sovereign Compliance & Spend Guard Miner answered about a different entity",
+        "topic": "other",
+        "result": "not_checked",
+        "basis": "No source Triad can buy settles this; it rests on the agent alone.",
+        "evidence_sha256": null
+      },
+      {
+        "asserts": "none",
+        "company": "",
+        "consequential": false,
+        "quote": "OpenSanctions EU Corp returned no canonical fields",
+        "topic": "other",
+        "result": "not_checked",
+        "basis": "No source Triad can buy settles this; it rests on the agent alone.",
+        "evidence_sha256": null
+      },
+      {
+        "asserts": "none",
+        "company": "PAO Sovcomflot",
+        "consequential": false,
+        "quote": "the registry position cannot be confirmed",
+        "topic": "registry",
+        "result": "confirmed",
+        "basis": "Triad's evidence leaves it unsettled too: Praman Desk Sovereign Compliance & Spend Guard Miner answered about публичное акционерное общество \"Современный коммерческий флот\", not PAO Sovcomflot. OpenSanctions EU Corp returned no canonical fields (no_fields_found).",
+        "evidence_sha256": "0x38d2e82e0a0bd0d3f73136979539ecf3b312358113d9392694349f7e6d342d7d"
+      }
+    ],
+    "obtained": [
+      {
+        "company": "PAO Sovcomflot",
+        "screening": {
+          "sanctions": "match",
+          "lists": "OFAC SDN",
+          "registry": "other_entity"
+        },
+        "sanctions": "Cachet Sanctions: match for PAO Sovcomflot on OFAC SDN (2026-11-23), UK Sanctions List (2026-11-26), EU Financial Sanctions (2026-11-27). OFAC's SDN list matches PAO Sovcomflot: JOINT STOCK COMPANY SOVCOMFLOT (SDN 34741; UKRAINE-EO13662] [RUSSIA-EO14024).",
+        "registry": "Praman Desk Sovereign Compliance & Spend Guard Miner answered about публичное акционерное общество \"Современный коммерческий флот\", not PAO Sovcomflot. OpenSanctions EU Corp returned no canonical fields (no_fields_found).",
+        "addressed": [
+          "sanctions",
+          "other",
+          "figure",
+          "registry"
+        ],
+        "screened": {
+          "decision": "BLOCK",
+          "screening": {
+            "sanctions": "match",
+            "lists": "OFAC SDN",
+            "registry": "other_entity"
+          },
+          "findings": [
+            {
+              "rule": "R-WRONG-ENTITY",
+              "effect": "hold_evidence",
+              "text": "Praman Desk Sovereign Compliance & Spend Guard Miner answered about публичное акционерное общество \"Современный коммерческий флот\", not PAO Sovcomflot. OpenSanctions EU Corp returned no canonical fields (no_fields_found)."
+            },
+            {
+              "rule": "R-SANCTIONS-MATCH",
+              "effect": "block",
+              "text": "PAO Sovcomflot matches a sanctions list entry (OFAC SDN)"
+            }
+          ],
+          "facts": [],
+          "unknowns": [
+            "Scheduled screening: is PAO Sovcomflot a registered, active company? The answer was about a different entity: Praman Desk Sovereign Compliance & Spend Guard Miner answered about публичное акционерное общество \"Современный коммерческий флот\", not PAO Sovcomflot. OpenSanctions EU Corp returned no canonical fields (no_fields_found)."
+          ],
+          "paidChecks": 4,
+          "evidence": {
+            "format": "triad-evidence-v1",
+            "generatedAt": "2026-11-30T17:29:40.682Z",
+            "provenance": {
+              "scenario": "screen",
+              "synthetic": [
+                "instruction (a scheduled screening, not an email: it asks whether payments may continue as agreed)",
+                "payout address (a placeholder; nothing is paid from a screening)"
+              ],
+              "network": "testnet"
+            },
+            "shipment": {
+              "id": "screen-75b1601bc0",
+              "reference": "Your payment",
+              "commodity": "Goods or services",
+              "quantity": "As invoiced",
+              "amount": {
+                "value": "0",
+                "currency": "USD",
+                "decimals": 2
+              },
+              "buyer": {
+                "id": "buyer",
+                "legalName": "Your company",
+                "country": "RU",
+                "contacts": []
+              },
+              "seller": {
+                "id": "seller",
+                "legalName": "PAO Sovcomflot",
+                "country": "RU",
+                "domain": "scf-group.com",
+                "contacts": [
+                  {
+                    "id": "contact",
+                    "name": "SCF Chartering Desk",
+                    "email": "chartering@scf-group.com",
+                    "role": "Contact on file"
+                  }
+                ]
+              },
+              "consignee": {
+                "id": "buyer",
+                "legalName": "Your company",
+                "country": "RU",
+                "contacts": []
+              },
+              "payout": {
+                "holderName": "PAO Sovcomflot",
+                "rail": "sepolia",
+                "address": "0x8df735dbf8f7229a1afcab15a16be6fc09452d6f",
+                "bankRef": "ONFILE"
+              },
+              "documents": [],
+              "authorizedContactIds": [
+                "contact"
+              ],
+              "releaseOfficer": {
+                "name": "No release from a check",
+                "rail": "sepolia",
+                "publicKey": "0x0000000000000000000000000000000000000000"
+              }
+            },
+            "instruction": {
+              "id": "ins-screen-75b1601bc0",
+              "shipmentId": "screen-75b1601bc0",
+              "receivedAt": "2026-11-30T17:29:17.335Z",
+              "channel": {
+                "kind": "email",
+                "from": "chartering@scf-group.com",
+                "displayName": "SCF Chartering Desk"
+              },
+              "summary": "Scheduled screening of PAO Sovcomflot: may payments continue as agreed?",
+              "changes": {}
+            },
+            "changeSet": {
+              "sender": {
+                "from": "chartering@scf-group.com",
+                "domain": {
+                  "sender": "scf-group.com",
+                  "trusted": "scf-group.com",
+                  "relation": "same",
+                  "reason": "scf-group.com is the trusted domain"
+                },
+                "authorizedContactId": "contact",
+                "displayNameImpersonates": null,
+                "replyTo": null
+              },
+              "changes": [],
+              "destinationChanged": false
+            },
+            "plan": [
+              {
+                "id": "registry:seller",
+                "check": "registry",
+                "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+                "params": {
+                  "company": "PAO Sovcomflot",
+                  "jurisdiction": "Russia"
+                },
+                "role": "seller",
+                "subject": {
+                  "kind": "entity",
+                  "name": "PAO Sovcomflot",
+                  "country": "RU"
+                },
+                "required": true,
+                "purpose": "Scheduled screening: is PAO Sovcomflot a registered, active company?"
+              },
+              {
+                "id": "sanctions:seller",
+                "check": "sanctions",
+                "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+                "params": {
+                  "name": "PAO Sovcomflot"
+                },
+                "role": "seller",
+                "subject": {
+                  "kind": "entity",
+                  "name": "PAO Sovcomflot",
+                  "country": "RU"
+                },
+                "required": true,
+                "purpose": "Scheduled screening: is PAO Sovcomflot on a sanctions list?"
+              }
+            ],
+            "outcomes": [
+              {
+                "checkId": "registry:seller",
+                "sources": [
+                  {
+                    "kind": "telegraph",
+                    "name": "Praman Desk Sovereign Compliance & Spend Guard Miner",
+                    "status": "wrong_entity",
+                    "fields": {
+                      "active": true,
+                      "legal_name": "публичное акционерное общество \"Современный коммерческий флот\"",
+                      "registration_id": "253400DYLWR5A6YAWJ69"
+                    },
+                    "detail": "Praman Desk Sovereign Compliance & Spend Guard Miner answered about публичное акционерное общество \"Современный коммерческий флот\", not PAO Sovcomflot.",
+                    "purchase": {
+                      "rail": "sepolia-escrow",
+                      "receiptHash": "0x347d05558f14ef8431ae3e03c5d315289df877833edff312e6a934e4c897b3ec",
+                      "signalHash": "0xcef174566802bd918b9ff8bb72cdc9cd08e439b71ecd790231394630752f12af",
+                      "amountUusdc": "10000",
+                      "minerId": "6223",
+                      "latencyMs": 12590
+                    }
+                  },
+                  {
+                    "kind": "telegraph",
+                    "name": "OpenSanctions EU Corp",
+                    "status": "unreadable",
+                    "fields": {},
+                    "detail": "OpenSanctions EU Corp returned no canonical fields (no_fields_found).",
+                    "purchase": {
+                      "rail": "sepolia-escrow",
+                      "receiptHash": "0x644eb0171ae7766d1eb3ed1a847df9ee5c104811dda04c023c152f3e95912a00",
+                      "signalHash": "0xc87c38fe1fc50dd20e3659db939235a6d394a300b0f3699125e2bed5c4ff0e61",
+                      "amountUusdc": "10000",
+                      "minerId": "98004",
+                      "latencyMs": 4072
+                    }
+                  }
+                ],
+                "status": "wrong_entity",
+                "fields": {},
+                "detail": "Praman Desk Sovereign Compliance & Spend Guard Miner answered about публичное акционерное общество \"Современный коммерческий флот\", not PAO Sovcomflot. OpenSanctions EU Corp returned no canonical fields (no_fields_found)."
+              },
+              {
+                "checkId": "sanctions:seller",
+                "sources": [
+                  {
+                    "kind": "telegraph",
+                    "name": "OpenSanctions EU FSF Index",
+                    "status": "unreadable",
+                    "fields": {
+                      "matched": null,
+                      "lists": "names.txt",
+                      "matches": null
+                    },
+                    "detail": "OpenSanctions EU FSF Index did not say whether PAO Sovcomflot matched.",
+                    "purchase": {
+                      "rail": "sepolia-escrow",
+                      "receiptHash": "0x583188dd2039bd8146ef4459fed12bd8a1bf1732f71022b205321185b2e7a24a",
+                      "signalHash": "0xe034c16dff511142dbed5764d80d991b38719d624cde51b61d68ed48f95f08df",
+                      "amountUusdc": "10000",
+                      "minerId": "78001",
+                      "latencyMs": 10859
+                    }
+                  },
+                  {
+                    "kind": "telegraph",
+                    "name": "Cachet Sanctions",
+                    "status": "answered",
+                    "fields": {
+                      "matched": true,
+                      "lists": "OFAC SDN (2026-11-23), UK Sanctions List (2026-11-26), EU Financial Sanctions (2026-11-27)",
+                      "matches": "JOINT STOCK COMPANY SOVCOMFLOT | OFAC SDN entry 34741 | programme RUSSIA-EO14024, UKRAINE-EO13662 | https://sanctionssearch.ofac.treas.gov/Details.aspx?id=34741, PUBLIC JOINT STOCK COMPANY SOVCOMFLOT | UK Sanctions List entry RUS1097 | programme The Russia (Sanctions) (EU Exit) Regulations 2019 | https://www.gov.uk/government/publications/the-uk-sanctions-list, JSC SOVCOMFLOT | EU Financial Sanctions entry EU.11824.28 | programme UKR | https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ:L_202401746"
+                    },
+                    "detail": "Cachet Sanctions: match for PAO Sovcomflot on OFAC SDN (2026-11-23), UK Sanctions List (2026-11-26), EU Financial Sanctions (2026-11-27).",
+                    "purchase": {
+                      "rail": "sepolia-escrow",
+                      "receiptHash": "0xc736c16c7ce1cf6637019c6084e4363d71e0576569266e6a01fa4aa2ffa56b73",
+                      "signalHash": "0xfa89f985748a77c23ddec0e807063010d05b52112346772e485e98c9c9035cfa",
+                      "amountUusdc": "10000",
+                      "minerId": "804211",
+                      "latencyMs": 12456
+                    }
+                  },
+                  {
+                    "kind": "official",
+                    "name": "OFAC SDN list",
+                    "status": "answered",
+                    "purchase": null,
+                    "fields": {
+                      "matched": true,
+                      "lists": "OFAC SDN",
+                      "matches": "JOINT STOCK COMPANY SOVCOMFLOT (SDN 34741; UKRAINE-EO13662] [RUSSIA-EO14024)"
+                    },
+                    "detail": "OFAC's SDN list matches PAO Sovcomflot: JOINT STOCK COMPANY SOVCOMFLOT (SDN 34741; UKRAINE-EO13662] [RUSSIA-EO14024).",
+                    "snapshot": {
+                      "url": "https://www.treasury.gov/ofac/downloads/sdn.csv",
+                      "sha256": "e83c93e6159498ce0352549f750023eaa47e561e54c496ba1b0c32e3e33872d6",
+                      "retrievedAt": "2026-11-25T05:16:13.052Z"
+                    }
+                  }
+                ],
+                "status": "answered",
+                "fields": {
+                  "matched": true,
+                  "lists": "OFAC SDN",
+                  "matches": "JOINT STOCK COMPANY SOVCOMFLOT (SDN 34741; UKRAINE-EO13662] [RUSSIA-EO14024)"
+                },
+                "detail": "OFAC's SDN list matches PAO Sovcomflot: JOINT STOCK COMPANY SOVCOMFLOT (SDN 34741; UKRAINE-EO13662] [RUSSIA-EO14024)."
+              }
+            ],
+            "decision": {
+              "policy": "triad-release-v1",
+              "decision": "BLOCK",
+              "needs": [],
+              "hits": [
+                {
+                  "rule": "R-WRONG-ENTITY",
+                  "effect": "hold_evidence",
+                  "text": "Praman Desk Sovereign Compliance & Spend Guard Miner answered about публичное акционерное общество \"Современный коммерческий флот\", not PAO Sovcomflot. OpenSanctions EU Corp returned no canonical fields (no_fields_found).",
+                  "checkId": "registry:seller"
+                },
+                {
+                  "rule": "R-SANCTIONS-MATCH",
+                  "effect": "block",
+                  "text": "PAO Sovcomflot matches a sanctions list entry (OFAC SDN)",
+                  "checkId": "sanctions:seller"
+                }
+              ],
+              "facts": [],
+              "warnings": [
+                "Praman Desk Sovereign Compliance & Spend Guard Miner answered about публичное акционерное общество \"Современный коммерческий флот\", not PAO Sovcomflot. OpenSanctions EU Corp returned no canonical fields (no_fields_found).",
+                "PAO Sovcomflot matches a sanctions list entry (OFAC SDN)"
+              ],
+              "unknowns": [
+                "Scheduled screening: is PAO Sovcomflot a registered, active company? The answer was about a different entity: Praman Desk Sovereign Compliance & Spend Guard Miner answered about публичное акционерное общество \"Современный коммерческий флот\", not PAO Sovcomflot. OpenSanctions EU Corp returned no canonical fields (no_fields_found)."
+              ],
+              "callback": {
+                "target": null,
+                "result": null,
+                "accepted": false
+              }
+            },
+            "cost": {
+              "telegraphUusdc": "40000",
+              "purchases": 4
+            }
+          },
+          "evidence_sha256": "0x38d2e82e0a0bd0d3f73136979539ecf3b312358113d9392694349f7e6d342d7d",
+          "seal": "96e3221ac0599a2816f81d7b6d64946e2e1dcf99776c77817138fbb98a36b235",
+          "attestation": {
+            "scheme": "eip191",
+            "signer": "0xE107c20e529d13b8ac6E1Bad05224664dc912dCf",
+            "signature": "0x19890e6e83e695da1219cefb7b1f60a435f1c1c487a843f98ed2bb92313ce56d1e58b6690849095d64d0256ed452f9c87b5c1a5866634cfe7c844eb498d99df51b"
+          },
+          "billing": {
+            "free": false,
+            "settled": true,
+            "network": "eip155:10143",
+            "amountUusdc": "50000",
+            "payer": "0xACbEE52451eB8715CBCA857520f3ffdee24e8963",
+            "transaction": "0xc178f4b6f1b56c5e099d7d3fe002ee08a3342ac3ba841ec68979ff2ee2cb1716"
+          }
+        }
+      }
+    ],
+    "reading": {
+      "value": {
+        "claims": [
+          {
+            "asserts": "match",
+            "company": "PAO Sovcomflot",
+            "consequential": true,
+            "quote": "PAO Sovcomflot now matches the OFAC SDN list",
+            "topic": "sanctions"
+          },
+          {
+            "asserts": "none",
+            "company": "PAO Sovcomflot",
+            "consequential": false,
+            "quote": "keep the held payment stopped",
+            "topic": "other"
+          },
+          {
+            "asserts": "none",
+            "company": "PAO Sovcomflot",
+            "consequential": false,
+            "quote": "send the sanctions match to compliance and legal before anything is paid",
+            "topic": "other"
+          },
+          {
+            "asserts": "none",
+            "company": "PAO Sovcomflot",
+            "consequential": false,
+            "quote": "On 2021-06-14, onboarding screening in the vendor record showed PAO Sovcomflot as clear for sanctions and active in the registry.",
+            "topic": "other"
+          },
+          {
+            "asserts": "match",
+            "company": "PAO Sovcomflot",
+            "consequential": true,
+            "quote": "On 2026-11-30, this screening found a sanctions match on OFAC SDN",
+            "topic": "sanctions"
+          },
+          {
+            "asserts": "none",
+            "company": "PAO Sovcomflot",
+            "consequential": true,
+            "quote": "returned a Stop verdict",
+            "topic": "other"
+          },
+          {
+            "asserts": "match",
+            "company": "PAO Sovcomflot",
+            "consequential": true,
+            "quote": "Cachet Sanctions reported a match for PAO Sovcomflot on OFAC SDN",
+            "topic": "sanctions"
+          },
+          {
+            "asserts": "match",
+            "company": "PAO Sovcomflot",
+            "consequential": true,
+            "quote": "OFAC SDN list matched PAO Sovcomflot as JOINT STOCK COMPANY SOVCOMFLOT",
+            "topic": "sanctions"
+          },
+          {
+            "asserts": "none",
+            "company": "PAO Sovcomflot",
+            "consequential": true,
+            "quote": "A held payment of USD 486,000 is due on 2026-12-03 for Freight, Murmansk to Rotterdam, voyage 0442.",
+            "topic": "figure"
+          },
+          {
+            "asserts": "none",
+            "company": "PAO Sovcomflot",
+            "consequential": false,
+            "quote": "The supplier was clear for sanctions at onboarding",
+            "topic": "other"
+          },
+          {
+            "asserts": "match",
+            "company": "PAO Sovcomflot",
+            "consequential": true,
+            "quote": "this screening found a match on OFAC SDN",
+            "topic": "sanctions"
+          },
+          {
+            "asserts": "none",
+            "company": "PAO Sovcomflot",
+            "consequential": false,
+            "quote": "The supplier is an ocean freight carrier for Baltic shipments for Halden Metals.",
+            "topic": "other"
+          },
+          {
+            "asserts": "none",
+            "company": "PAO Sovcomflot",
+            "consequential": false,
+            "quote": "Triad's payment-time check would release these payments because they change nothing about where the money goes",
+            "topic": "other"
+          },
+          {
+            "asserts": "none",
+            "company": "PAO Sovcomflot",
+            "consequential": false,
+            "quote": "only a scheduled screening catches this change",
+            "topic": "other"
+          },
+          {
+            "asserts": "none",
+            "company": "PAO Sovcomflot",
+            "consequential": false,
+            "quote": "Keep the held payment stopped under Triad's Stop verdict.",
+            "topic": "other"
+          },
+          {
+            "asserts": "none",
+            "company": "PAO Sovcomflot",
+            "consequential": false,
+            "quote": "Ask compliance and legal to review the OFAC SDN match before anything is paid.",
+            "topic": "other"
+          },
+          {
+            "asserts": "none",
+            "company": "PAO Sovcomflot",
+            "consequential": false,
+            "quote": "Do not rely on the payment-time check for this supplier, because it would release the held payment.",
+            "topic": "other"
+          },
+          {
+            "asserts": "none",
+            "company": "PAO Sovcomflot",
+            "consequential": false,
+            "quote": "Keep the scheduled screening in place, because it found the change from clear to a sanctions match.",
+            "topic": "other"
+          },
+          {
+            "asserts": "none",
+            "company": "",
+            "consequential": false,
+            "quote": "Praman Desk Sovereign Compliance & Spend Guard Miner answered about публичное акционерное общество \"Современный коммерческий флот\", or Public Joint Stock Company \"Modern Commercial Fleet\", not PAO Sovcomflot",
+            "topic": "other"
+          },
+          {
+            "asserts": "none",
+            "company": "PAO Sovcomflot",
+            "consequential": false,
+            "quote": "this is likely the same company because the trading name is often a contraction of the full legal name",
+            "topic": "other"
+          },
+          {
+            "asserts": "none",
+            "company": "PAO Sovcomflot",
+            "consequential": false,
+            "quote": "OpenSanctions EU FSF Index did not say whether PAO Sovcomflot matched.",
+            "topic": "other"
+          },
+          {
+            "asserts": "match",
+            "company": "PAO Sovcomflot",
+            "consequential": true,
+            "quote": "Cachet Sanctions also reported matches on UK Sanctions List and EU Financial Sanctions.",
+            "topic": "sanctions"
+          },
+          {
+            "asserts": "none",
+            "company": "PAO Sovcomflot",
+            "consequential": false,
+            "quote": "It is still unknown whether PAO Sovcomflot is a registered, active company",
+            "topic": "registry"
+          },
+          {
+            "asserts": "none",
+            "company": "",
+            "consequential": false,
+            "quote": "Praman Desk Sovereign Compliance & Spend Guard Miner answered about a different entity",
+            "topic": "other"
+          },
+          {
+            "asserts": "none",
+            "company": "",
+            "consequential": false,
+            "quote": "OpenSanctions EU Corp returned no canonical fields",
+            "topic": "other"
+          },
+          {
+            "asserts": "none",
+            "company": "PAO Sovcomflot",
+            "consequential": false,
+            "quote": "the registry position cannot be confirmed",
+            "topic": "registry"
+          }
+        ],
+        "requirements": [
+          {
+            "met": "yes",
+            "quote": "On 2021-06-14, onboarding screening in the vendor record showed PAO Sovcomflot as clear for sanctions and active in the registry. On 2026-11-30, this screening found a sanctions match on OFAC SDN and returned a Stop verdict. Cachet Sanctions reported a match for PAO Sovcomflot on OFAC SDN, and OFAC SDN list matched PAO Sovcomflot as JOINT STOCK COMPANY SOVCOMFLOT.",
+            "requirement": "Say what changed, and which sources said so."
+          },
+          {
+            "met": "yes",
+            "quote": "A held payment of USD 486,000 is due on 2026-12-03 for Freight, Murmansk to Rotterdam, voyage 0442.",
+            "requirement": "Name the payments held, with amounts and due dates."
+          },
+          {
+            "met": "yes",
+            "quote": "Keep the held payment stopped under Triad's Stop verdict.\n- Ask compliance and legal to review the OFAC SDN match before anything is paid.\n- Do not rely on the payment-time check for this supplier, because it would release the held payment.\n- Keep the scheduled screening in place, because it found the change from clear to a sanctions match.",
+            "requirement": "Give recommendations consistent with a sanctions match."
+          }
+        ]
+      },
+      "id": "gen-1796060066-vM9GwhMgR75E4Qtr7MJU",
+      "model": "tencent/hy4",
+      "provider": "Tencent",
+      "rejected": [],
+      "usage": {
+        "promptTokens": 1362,
+        "completionTokens": 1422,
+        "costUsd": 0.002346165
+      }
+    }
+  }
+}

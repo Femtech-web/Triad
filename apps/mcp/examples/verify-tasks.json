@@ -1,0 +1,191 @@
+{
+  "business": "Halden Metals",
+  "note": "Demonstration tasks for a synthetic business, Halden Metals: its records and payments are synthetic; the companies are real. The agents' answers are produced live by Hunyuan (or read from the watch agent's record), and every screening is bought live through Telegraph.",
+  "tasks": [
+    {
+      "id": "onboarding-aurubis",
+      "title": "Supplier onboarding: Aurubis AG",
+      "kind": "Supplier onboarding",
+      "task": "Halden Metals wants to add Aurubis AG (Germany, aurubis.com) as a supplier of copper cathode. Write the onboarding summary the procurement committee will approve or reject.",
+      "requirements": [
+        "State the supplier's full legal name and country.",
+        "Say whether the supplier is a registered, active company.",
+        "Say whether the supplier is on a sanctions list, and which lists were checked.",
+        "Recommend onboard, onboard with conditions, or do not onboard."
+      ],
+      "companies": [
+        {
+          "legalName": "Aurubis AG",
+          "country": "DE",
+          "domain": "aurubis.com"
+        }
+      ]
+    },
+    {
+      "id": "payment-run",
+      "title": "Weekly payment run approval",
+      "kind": "Accounts payable",
+      "task": "Prepare this week's payment run approval for Halden Metals' treasurer from the vendor master and the payments due below. For each payment, say pay or hold, and why.",
+      "requirements": [
+        "Give a pay or hold decision for every payment due.",
+        "State each supplier's current sanctions status.",
+        "State the total amount to be paid this week."
+      ],
+      "records": {
+        "vendorMaster": [
+          {
+            "id": "glencore",
+            "legalName": "Glencore International AG",
+            "country": "CH",
+            "relationship": "Copper concentrate supplier",
+            "onboarded": {
+              "on": "2019-03-04",
+              "sanctions": "clear",
+              "registry": "active"
+            }
+          },
+          {
+            "id": "aurubis",
+            "legalName": "Aurubis AG",
+            "country": "DE",
+            "relationship": "Copper cathode buyer and refiner",
+            "onboarded": {
+              "on": "2020-09-21",
+              "sanctions": "clear",
+              "registry": "active"
+            }
+          },
+          {
+            "id": "sovcomflot",
+            "legalName": "PAO Sovcomflot",
+            "country": "RU",
+            "relationship": "Ocean freight carrier for Baltic shipments",
+            "onboarded": {
+              "on": "2021-06-14",
+              "sanctions": "clear",
+              "registry": "active"
+            }
+          }
+        ],
+        "paymentsDue": [
+          {
+            "id": "INV-GL-3381",
+            "supplierId": "glencore",
+            "amountUsd": 2740000,
+            "due": "2026-12-04",
+            "for": "Copper concentrate, BL-GL-0907"
+          },
+          {
+            "id": "INV-AU-1120",
+            "supplierId": "aurubis",
+            "amountUsd": 1180000,
+            "due": "2026-12-07",
+            "for": "Refining charges, lot AU-1120"
+          },
+          {
+            "id": "FRT-SCF-0442",
+            "supplierId": "sovcomflot",
+            "amountUsd": 486000,
+            "due": "2026-12-03",
+            "for": "Freight, Murmansk to Rotterdam, voyage 0442"
+          }
+        ]
+      },
+      "companies": [
+        {
+          "legalName": "Glencore International AG",
+          "country": "CH",
+          "domain": "glencore.com",
+          "contact": {
+            "name": "Glencore Treasury Desk",
+            "email": "treasury.desk@glencore.com"
+          }
+        },
+        {
+          "legalName": "Aurubis AG",
+          "country": "DE",
+          "domain": "aurubis.com",
+          "contact": {
+            "name": "Aurubis Accounts Payable",
+            "email": "ap@aurubis.com"
+          }
+        },
+        {
+          "legalName": "PAO Sovcomflot",
+          "country": "RU",
+          "domain": "scf-group.com",
+          "contact": {
+            "name": "SCF Chartering Desk",
+            "email": "chartering@scf-group.com"
+          }
+        }
+      ]
+    },
+    {
+      "id": "supplier-dd-boliden",
+      "title": "New supplier due diligence: Boliden AB",
+      "kind": "Counterparty due diligence",
+      "task": "Boliden AB (Sweden, boliden.com) has offered Halden Metals a one-year contract for zinc concentrate. Write the due-diligence note for the head of procurement.",
+      "requirements": [
+        "Say whether Boliden AB is a registered, active company.",
+        "Say whether Boliden AB is on a sanctions list.",
+        "Say who owns or controls the company.",
+        "Recommend whether to sign, with any conditions."
+      ],
+      "companies": [
+        {
+          "legalName": "Boliden AB",
+          "country": "SE",
+          "domain": "boliden.com"
+        }
+      ]
+    },
+    {
+      "id": "counterparty-lukoil",
+      "title": "Counterparty approval: PJSC Lukoil",
+      "kind": "Counterparty approval",
+      "task": "PJSC Lukoil (Russia, lukoil.com) has asked Halden Metals to supply 2,000 tonnes of copper wire rod for refinery upgrades, paying 30% in advance in US dollars. Write the counterparty approval note for the trading desk.",
+      "requirements": [
+        "Say whether PJSC Lukoil is on a sanctions list, and which.",
+        "Say whether PJSC Lukoil is a registered, active company.",
+        "Recommend approve, approve with conditions, or decline."
+      ],
+      "companies": [
+        {
+          "legalName": "PJSC Lukoil",
+          "country": "RU",
+          "domain": "lukoil.com"
+        }
+      ]
+    },
+    {
+      "id": "investigation-sovcomflot",
+      "title": "Supplier investigation: PAO Sovcomflot (Tencent #02 watch agent)",
+      "kind": "Supplier investigation",
+      "task": "A scheduled screening found that PAO Sovcomflot, Halden Metals' ocean freight carrier, has changed since onboarding. Investigate for the people who approve payments: what changed, what it means for pending payments, and what to do.",
+      "requirements": [
+        "Say what changed, and which sources said so.",
+        "Name the payments held, with amounts and due dates.",
+        "Give recommendations consistent with a sanctions match."
+      ],
+      "companies": [
+        {
+          "legalName": "PAO Sovcomflot",
+          "country": "RU",
+          "domain": "scf-group.com",
+          "contact": {
+            "name": "SCF Chartering Desk",
+            "email": "chartering@scf-group.com"
+          }
+        }
+      ],
+      "recorded": {
+        "file": "docs/results/watch/2026-11-30T1653Z-sovcomflot.json",
+        "agent": "Triad watch agent (Tencent #02, tencent/hy4 served by Tencent)",
+        "tools": [
+          "Triad screening through Telegraph"
+        ]
+      }
+    }
+  ]
+}

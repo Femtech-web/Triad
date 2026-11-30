@@ -12,7 +12,7 @@ import type { Attestation, EvidenceFile } from '@triad/evidence';
 import { createEscrowClient, createEscrowTelegraphClient, gather, TELEGRAPH_TESTNET } from '@triad/intel';
 import { authorizeEvmRelease, createEvmSettlement, shipmentKey, toHex } from '@triad/settle';
 import { consoleCase } from '../cases';
-import { CHECK_SYNTHETIC, checkInputSchema, SCREEN_SYNTHETIC, screenInputSchema, toCase, toScreenCase } from '../check-model';
+import { CHECK_SYNTHETIC, checkInputSchema, screenInputSchema, screenSynthetic, toCase, toScreenCase } from '../check-model';
 import { evidenceByHash } from '../data';
 import { recordDecision, shareEvidence } from './ledger';
 import type { Step, Surface } from './ledger';
@@ -109,7 +109,7 @@ export async function runScreen(submitted: unknown, progress: Progress = {}): Pr
   const instruction = instructionSchema.safeParse(built.instruction);
   if (!shipment.success) throw invalid('record', shipment.error.issues);
   if (!instruction.success) throw invalid('screening', instruction.error.issues);
-  return decideLive(shipment.data, instruction.data, { scenario: 'screen', synthetic: SCREEN_SYNTHETIC, network: 'testnet' }, 'check', progress, screenChecks(shipment.data.seller));
+  return decideLive(shipment.data, instruction.data, { scenario: 'screen', synthetic: screenSynthetic(parsed.data), network: 'testnet' }, 'check', progress, screenChecks(shipment.data.seller));
 }
 
 // Evidence the server may build on: one it sealed, or one the repository records.

@@ -41,6 +41,8 @@ test("OFAC's list catches what the ranked answer missed, by alias and by vessel 
   assert.deepEqual(sdn.matchName('Sovcomflot').map((m) => m.entNum), ['34741'], 'one distinctive word is enough');
   assert.deepEqual(sdn.matchName('Glencore International AG'), []);
   assert.deepEqual(sdn.matchName('Global'), [], 'a common word alone never matches');
+  assert.deepEqual(sdn.matchName('PJSC Lukoil').map((m) => m.entNum), ['17248'], 'a word in many entries matches the one listed under that name alone');
+  assert.deepEqual(sdn.matchName('Lukoil Perm').map((m) => m.entNum), ['53647']);
   assert.equal(sdn.matchImo('IMO9413559')?.name, 'NS ANTARCTIC');
   const missed = interpret(check('sanctions', { kind: 'entity', name: 'PAO Sovcomflot', country: 'RU' }, probes[2]!.params), delivery(2));
   assert.equal(missed.fields.matched, false, 'the routed answer on 24 Nov said no match');
