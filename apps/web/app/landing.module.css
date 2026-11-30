@@ -121,6 +121,8 @@
 :global(.js-reveal) .steps[data-reveal]:global(.in) .stepNum { border-color: rgba(var(--accent-rgb) / 0.6); color: var(--accent); transition: border-color 400ms ease calc(var(--i, 0) * 220ms + 300ms), color 400ms ease calc(var(--i, 0) * 220ms + 300ms); }
 
 .proof { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.uses { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.uses .proofFacts { flex-wrap: wrap; row-gap: 12px; }
 .proofCard { padding: 24px; display: flex; flex-direction: column; gap: 12px; }
 .proofCard > p { margin: 0; color: var(--text-2); flex: 1; }
 .proofCard b { color: var(--text); }
@@ -149,7 +151,7 @@
   .steps li { border-right: 0; border-bottom: 1px solid var(--line); }
 }
 @media (max-width: 900px) {
-  .windowGrid, .witnesses, .proof, .chains, .gates { grid-template-columns: 1fr; }
+  .windowGrid, .witnesses, .proof, .uses, .chains, .gates { grid-template-columns: 1fr; }
   .mail { border-right: 0; border-bottom: 1px solid var(--line); }
   .cta { flex-direction: column; align-items: flex-start; padding: 32px 24px; }
 }

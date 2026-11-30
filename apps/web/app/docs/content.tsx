@@ -5,6 +5,7 @@ import { Verdict } from '@/components/verdict';
 import { benchmarkReport, bestDecision, lookalikeResults, releases, roiReport, sales } from '@/lib/data';
 import { money } from '@/lib/format';
 import { GATES, NOTE, noteSerial } from '@/lib/gates';
+import { USE_CASES } from '@/lib/use-cases';
 import s from './docs.module.css';
 
 // The body of each docs page, keyed by slug. Figures come from the public record the app ships with.
@@ -41,6 +42,7 @@ function Welcome() {
         <li><b>An agent</b> calls <Link href="/docs/agents"><code>POST /api/v1/check</code></Link>, <Link href="/docs/agents#screen"><code>POST /api/v1/screen</code></Link> to re-check a supplier on record, or the <Link href="/docs/mcp">MCP server</Link>, free for five calls a day and then $0.05 over x402 on Solana devnet or Monad testnet.</li>
         <li><b>A sceptic</b> opens the <Link href="/docs/attack-lab">attack lab</Link> and tries to get a payment past it, with a real escrow release when it says CLEAR.</li>
       </ul>
+      <p>Four of Telegraph’s commercial use cases run on Triad, with agents that pay for it on Monad and Tencent Hunyuan working alongside its rules: see <Link href="/docs/use-cases">Use cases</Link>.</p>
       <h2 id="where">Where everything lives</h2>
       <KV rows={[
         ['The app', ext(APP, 'triad-five-steel.vercel.app')],
@@ -50,6 +52,7 @@ function Welcome() {
         ['Public ledger', <Link key="g" href="/ledger">/ledger</Link>],
         ['Verify a note', <Link key="e" href="/evidence">/evidence</Link>],
         ['Agent API', <><code key="a">POST /api/v1/check</code> · <code key="s">POST /api/v1/screen</code></>],
+        ['Use cases', <Link key="u" href="/docs/use-cases">Monad #15 · Tencent #01, #02, #03</Link>],
         ['Policy', <Link key="p" href="/docs/policy"><code>{POLICY_VERSION}</code>, {Object.keys(RULES).length} rules</Link>],
         ['Escrow on Ethereum Sepolia', ext('https://sepolia.etherscan.io/address/0x313060d737a2ba1f2eb5e62278a61286bff8d7eb', <code>ShipmentEscrow 0x3130…8d7eb</code>)],
         ['Escrow on Solana devnet', ext('https://explorer.solana.com/address/7hRAkLUZ2EMuFpsc3mtKfKnfxUJvcbgJqhWDShtxz567?cluster=devnet', <code>triad_escrow 7hRAkLUZ…xz567</code>)],
@@ -240,6 +243,48 @@ function Mcp() {
   );
 }
 
+const REPO = 'https://github.com/Femtech-web/Triad';
+const slugOf = (id: string) => id.toLowerCase().replace(/\s*#/, '-');
+
+function UseCases() {
+  const [monad, assurance, watch, verify] = USE_CASES;
+  const Facts = ({ u }: { u: (typeof USE_CASES)[number] }) => (
+    <KV rows={[...u.facts, ['Run record', ext(u.record.href, u.record.label)], ['The agent', ext(u.agent.href, <code>{`apps/mcp/src/${u.agent.label}`}</code>)]]} />
+  );
+  return (
+    <>
+      <h1>Use cases</h1>
+      <p className={s.lead}>Four of Telegraph’s commercial use cases, built on Triad and run live on testnets. Each agent is in {ext(`${REPO}/tree/main/apps/mcp/src`, <code>apps/mcp/src</code>)}, and each run is recorded in {ext(`${REPO}/tree/main/docs/results`, <code>docs/results</code>)} with its payments, the Telegraph answers bought and the signed evidence.</p>
+      <p>Hunyuan is Tencent’s <code>tencent/hy4</code>, reached through OpenRouter pinned to Tencent as the provider with no fallback. In every case Triad’s fixed rules decide and Hunyuan explains, investigates or reads; it never changes a verdict.</p>
+
+      <h2 id={slugOf(monad!.id)}>{monad!.id}: {monad!.title}</h2>
+      <p>Triad sells its check to other agents and pays for the intelligence behind each one. An accounts-payable agent sends every pending instruction through Triad before each payment run and pays $0.05 a check over x402, settled on Monad testnet. An instruction that changes nothing, or that the email alone settles, costs Triad nothing to answer, which is where the margin comes from.</p>
+      <Facts u={monad!} />
+
+      <h2 id={slugOf(assurance!.id)}>{assurance!.id}: {assurance!.title}</h2>
+      <p>Hunyuan reads the supplier’s email and pulls out what it asks to change. The agent pays Triad for a check, and Hunyuan writes the decision memo from the signed evidence: the material risks, what is still missing, the next steps, and what the same rules would decide from the email and record alone. In the Sovcomflot case, a confirmed phone call alone would have released $3.52m of copper concentrate; Telegraph’s sanctions answers stopped it.</p>
+      <Facts u={assurance!} />
+
+      <h2 id={slugOf(watch!.id)}>{watch!.id}: {watch!.title}</h2>
+      <p>Triad’s payment check buys nothing when a payment changes nothing, so it cannot see a supplier that changes while its emails stay the same. The watch re-screens each supplier through <Link href="/docs/agents#screen"><code>POST /api/v1/screen</code></Link> on a schedule and compares the result with what was last known. When a supplier changes, it holds every pending payment to it and Hunyuan writes the investigation; a supplier that hasn’t changed costs one screening.</p>
+      <Facts u={watch!} />
+
+      <h2 id={slugOf(verify!.id)}>{verify!.id}: {verify!.title}</h2>
+      <p>An agent’s answer can read well and still be wrong, out of date, or incomplete. The verifier checks the work of an agent built on Hunyuan or Tencent Cloud ADP before anyone acts on it:</p>
+      <ol>
+        <li><b>Hunyuan reads the answer.</b> It lists every claim a decision could rest on, and which of the task’s requirements the answer meets, quoting the answer word for word. A quote that isn’t in the answer is refused. The reader never sees any evidence.</li>
+        <li><b>Triad buys its own evidence.</b> Every company the task names is screened through Telegraph and OFAC’s list, whether or not the answer mentions it. The agent’s own sources are never reused.</li>
+        <li><b>Fixed rules judge each claim.</b> Sanctions and registry claims against the screening; amounts, dates and references against the records the agent was given. An agent with no tools that says it checked sanctions lists is caught claiming work it could not have done.</li>
+        <li><b>The verdict</b> is Fulfilled, Incomplete or Incorrect, with corrections and the intelligence the answer left out.</li>
+      </ol>
+      <p>On five tasks for one business: an agent that said PJSC Lukoil is “not named on the SDN List” was judged <b>Incorrect</b> (LUKOIL OAO, SDN 17248). Three answers were <b>Incomplete</b>: sanctions status taken from 2019 and 2020 onboarding records, a sanctions answer the sources disagree on, and list checks claimed by an agent with no tools. The Tencent #02 investigation was <b>Fulfilled</b>, all seven deciding claims confirmed.</p>
+      <Facts u={verify!} />
+      <p>Any MCP client can use it as <Link href="/docs/mcp"><code>verify_agent_work</code></Link>: give the task, what a complete answer must contain, the companies it is about, and the answer.</p>
+      <Callout title="A gap it found in Triad">On its first run, Triad’s own OFAC check missed “PJSC Lukoil”: a one-word name had to appear in at most three entries, and four Lukoil subsidiaries are listed besides LUKOIL OAO. Nothing was wrongly confirmed, because Telegraph’s Cachet Sanctions Miner reported the match and the disagreement left the claim unverified. Triad now matches such a word when it is a listed name on its own, with a test, and the same answer was checked again.</Callout>
+    </>
+  );
+}
+
 function Gates() {
   return (
     <>
@@ -421,6 +466,7 @@ function Limits() {
       <ul>
         <li><b>It doesn’t prove a counterparty is honest.</b> It shows whether a changed instruction is backed by the record, independent sources and the trusted contact.</li>
         <li><b>Telegraph answers can be wrong.</b> That is why required checks need two sources and sanctions are anchored on the official list. Triad doesn’t re-verify sources beyond that.</li>
+        <li><b>The verifier judges only what Triad can buy.</b> Sanctions claims are judged as listed or not on the lists Triad checks, so a claim about one particular list is judged the same way; registry claims as active or not; amounts, dates and references against the records the agent was given. Anything else is reported as resting on the agent alone, never passed.</li>
         <li><b>It can’t hear the call.</b> It tells you whom to call and on which number. The evidence file records the answer you entered and who answered.</li>
         <li><b>Testnets only:</b> Ethereum Sepolia and Solana devnet, test USDC. Attack-lab releases are scaled to 0.01 test USDC.</li>
       </ul>
@@ -475,6 +521,6 @@ benchmark/          triad-v1 frozen cases and results; the independent look-alik
 }
 
 export const CONTENT: Record<string, () => React.JSX.Element> = {
-  '': Welcome, 'how-it-works': HowItWorks, check: Check, 'attack-lab': AttackLab, extension: Extension, agents: Agents, mcp: Mcp,
+  '': Welcome, 'how-it-works': HowItWorks, check: Check, 'attack-lab': AttackLab, extension: Extension, agents: Agents, mcp: Mcp, 'use-cases': UseCases,
   gates: Gates, policy: Policy, telegraph: Telegraph, evidence: Evidence, settlement: Settlement, benchmark: Benchmark, ledger: Ledger, limits: Limits, 'self-hosting': SelfHosting,
 };

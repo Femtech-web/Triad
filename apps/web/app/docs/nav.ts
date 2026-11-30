@@ -11,8 +11,9 @@ export const DOC_GROUPS: DocGroup[] = [
     { slug: 'check', title: 'Check a payment change', blurb: 'the everyday check, in the browser' },
     { slug: 'attack-lab', title: 'The attack lab', blurb: 'try to get a payment past it' },
     { slug: 'extension', title: 'Gmail and Outlook', blurb: 'check an email where it arrives' },
-    { slug: 'agents', title: 'Agent API', blurb: 'POST /api/v1/check, free or paid over x402' },
+    { slug: 'agents', title: 'Agent API', blurb: 'check and screen, free or paid over x402' },
     { slug: 'mcp', title: 'MCP server', blurb: 'five tools for any MCP client' },
+    { slug: 'use-cases', title: 'Use cases', blurb: 'Monad #15 and Tencent #01, #02, #03, run live' },
   ] },
   { label: 'How it decides', items: [
     { slug: 'gates', title: 'Gates', blurb: 'one engine, a gate per kind of change' },

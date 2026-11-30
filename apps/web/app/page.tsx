@@ -7,6 +7,7 @@ import { Stamp } from '@/components/note';
 import { benchmarkReport, bestDecision, deployment, releases, roiReport, sales } from '@/lib/data';
 import { money, short } from '@/lib/format';
 import { GATES, NOTE, noteSerial } from '@/lib/gates';
+import { USE_CASES } from '@/lib/use-cases';
 import s from './landing.module.css';
 
 // The ledger list reads live decisions; the rest of the page is the shipped record.
@@ -147,6 +148,28 @@ export default function Home() {
               : <p>Twenty legitimate changes and twenty attacks, frozen and hashed before any paid run, against a registry-and-sanctions baseline and a frontier model. Results land as the run completes.</p>}
             <Link className={s.proofLink} href="/benchmark">The cases and every answer →</Link>
           </article>
+        </div>
+      </section>
+
+      <section className={`wrap ${s.section}`}>
+        <div className={s.sectionHead} data-reveal="head">
+          <p className="label">Built on Triad</p>
+          <h2 className="h2"><Words lines={['Four of Telegraph’s use cases, run live.']} /></h2>
+          <p className={s.brief}>Agents pay Triad for checks and screenings over x402 on Monad testnet, and Tencent Hunyuan works alongside its rules: writing the memo, the investigation, or the reading of another agent’s answer. Every run is recorded with its payments and signed evidence.</p>
+        </div>
+        <div className={s.uses} data-reveal="stagger">
+          {USE_CASES.map((u, i) => (
+            <article key={u.id} className={`card ${s.proofCard}`} style={{ ['--i' as string]: i }}>
+              <div className={s.proofTop}><span className="chip accent">{u.id}</span><span className="mono muted">{u.agent.label}</span></div>
+              <h3 className="h3">{u.title}</h3>
+              <p>{u.text}</p>
+              <dl className={s.proofFacts}>{u.facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+              <div className={s.gateFoot}>
+                <a href={u.record.href} target="_blank" rel="noreferrer">{u.record.label} →</a>
+                <Link href={u.docs}>How it works →</Link>
+              </div>
+            </article>
+          ))}
         </div>
       </section>
 
