@@ -13,6 +13,7 @@ import { createTriadClient } from './client.js';
 import type { Issued } from './client.js';
 import { askHunyuan } from './hunyuan.js';
 import type { HunyuanReply } from './hunyuan.js';
+import { ADVICE, bullets, EFFECTS, evidenceLines, list, NETWORKS, sources, usdc, VERDICT } from './plain.js';
 
 interface Brief {
   id: string; decision: string; amountUsd: number;
@@ -35,14 +36,13 @@ const REQUESTED = { name: 'requested_change', schema: {
     country: nullable('pickup only: that party\'s country as an ISO 3166-1 alpha-2 code'),
   },
 } };
-const list = (description: string) => ({ type: 'array', items: { type: 'string' }, description });
 const MEMO = { name: 'decision_memo', schema: {
   type: 'object', additionalProperties: false, required: ['headline', 'materialRisks', 'whatTheIntelligenceChanged', 'observations', 'stillMissing', 'nextSteps'],
   properties: {
     headline: { type: 'string', description: 'One sentence the reader can act on: the advice and the main reason for it. Not a title.' },
     materialRisks: list('The findings behind the verdict, most serious first (anything that stops the decision comes first), each one sentence naming its source when it has one (a finding from Triad\'s own rules has none). The amount or a country alone is not a risk.'),
     whatTheIntelligenceChanged: { type: 'string', description: 'Two or three sentences: what the email and the vendor record alone would have led to, including after a phone confirmation, and which answer or list changed that.' },
-    observations: list('At most three things a careful reader would miss and fixed rules cannot see, in plain sentences with no prefix. For an answer set aside as being about another entity, give that name in English (translate or transliterate it) and say whether it is likely the same company. Do not repeat a source\'s status. Empty if nothing.'),
+    observations: list('At most three things a careful reader would miss and fixed rules cannot see, in plain sentences with no prefix. For an answer set aside as being about another entity, give that name in English (translate or transliterate it) and say whether it is likely the same company; a trading name is often a contraction of the full legal name. Do not repeat a source\'s status. Empty if nothing.'),
     stillMissing: list('What is still unknown or unverified, and why it matters. Empty if nothing.'),
     nextSteps: list('Concrete actions for the business, in order, consistent with the verdict.'),
   },
@@ -64,10 +64,6 @@ const usable = (m: Memo) => m.headline.trim().length < 25 || /^decision memo/i.t
   : m.observations.length > 3 ? 'more than three observations'
   : !m.nextSteps.length ? 'there are no next steps'
   : JARGON.test(JSON.stringify(m)) ? 'it uses internal terms' : null;
-
-const NETWORKS: Record<string, string> = { 'eip155:10143': 'Monad testnet (eip155:10143)', 'solana:EtWTRABZaYq6iMfeYKouRu166VU2xqa1': 'Solana devnet' };
-const VERDICT = { CLEAR: 'Release', HOLD: 'Hold', BLOCK: 'Stop' } as const;
-const ADVICE = { CLEAR: 'Proceed.', HOLD: 'Do not proceed yet.', BLOCK: 'Do not proceed.' } as const;
 
 const base = (process.env.TRIAD_URL ?? 'https://triad-five-steel.vercel.app').replace(/\/$/, '');
 const args = process.argv.slice(2);
@@ -100,21 +96,6 @@ function counterfactuals(issued: Issued) {
   };
 }
 
-const CHECKS: Record<string, string> = { registry: 'Company registry', sanctions: 'Sanctions', vat: 'Tax number', identity: 'Business identity', mail: 'Email security', document: 'Document', vessel: 'Vessel' };
-const ROLES: Record<string, string> = { seller: 'the supplier', payee: 'the payee', consignee: 'the consignee', pickup_party: 'the new pickup party', sender_domain: 'the sender’s domain', vessel: 'the vessel', document: 'the document' };
-const label = (checkId: string) => { const [check = '', role = ''] = checkId.split(':'); return `${CHECKS[check] ?? check} check on ${ROLES[role] ?? role}`; };
-const EFFECTS: Record<string, string> = { block: 'stops the decision', hold_callback: 'needs the trusted contact to confirm', hold_evidence: 'needs more evidence' };
-
-function sources(issued: Issued) {
-  return issued.evidence.outcomes.flatMap((o) => o.sources.map((s) => ({
-    check: label(o.checkId), source: s.name, kind: s.kind, status: s.status, said: s.detail,
-    receipt: s.purchase ? { receiptHash: s.purchase.receiptHash, signalHash: s.purchase.signalHash, amountUusdc: s.purchase.amountUusdc } : null,
-  })));
-}
-
-const usdc = (uusdc: number) => `$${(uusdc / 1e6).toFixed(2)}`;
-const bullets = (items: string[]) => items.length ? items.map((i) => `- ${i}`).join('\n') : '- None.';
-
 function render(brief: Brief, requested: HunyuanReply<Requested>, billing: Billing, final: Issued, retried: boolean, memo: HunyuanReply<Memo>, cf: Counterfactuals): string {
   const d = final.evidence.decision.decision;
   const hunyuanCost = [requested, memo].reduce((n, r) => n + (r.usage.costUsd ?? 0), 0);
@@ -140,7 +121,7 @@ ${memo.value.whatTheIntelligenceChanged}
 ${[row('Email and vendor record alone', cf.emailAndRecordAlone), row('Same, after the trusted contact confirms', cf.aloneAfterConfirmedCallback), row('After Triad\'s investigation (Telegraph answers and official lists)', cf.withTelegraph), row('After the investigation, once the trusted contact confirms', cf.withTelegraphAfterConfirmedCallback)].filter(Boolean).join('\n')}
 
 ## Evidence
-${!sources(final).length ? '- Triad bought no answers: the email and the vendor record were enough for its rules to decide.' : bullets(sources(final).map((s) => `${s.check}: ${s.source} (${s.status}). ${s.said}${s.receipt ? ` Receipt ${s.receipt.receiptHash?.slice(0, 12) ?? 'unnamed'}…, ${usdc(Number(s.receipt.amountUusdc))}.` : ''}`))}${retried ? '\n\nA required check came back without a usable answer, so the agent had Triad buy it again before writing this memo.' : ''}
+${!sources(final).length ? '- Triad bought no answers: the email and the vendor record were enough for its rules to decide.' : bullets(evidenceLines(final))}${retried ? '\n\nA required check came back without a usable answer, so the agent had Triad buy it again before writing this memo.' : ''}
 
 ${memo.value.observations.length ? `## Observations by Hunyuan (not used by the rules)\n${bullets(memo.value.observations)}\n\n` : ''}## Still missing
 ${bullets(memo.value.stillMissing)}

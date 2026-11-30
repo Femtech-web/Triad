@@ -1,0 +1,41 @@
+{
+  "glencore": {
+    "sanctions": {
+      "value": "clear",
+      "lists": null,
+      "on": "2026-11-30T16:57:01.634Z",
+      "source": "Triad screening"
+    },
+    "registry": {
+      "value": "active",
+      "on": "2026-11-30T16:57:01.634Z",
+      "source": "Triad screening"
+    }
+  },
+  "aurubis": {
+    "sanctions": {
+      "value": "clear",
+      "lists": null,
+      "on": "2020-09-21",
+      "source": "onboarding screening in the vendor record"
+    },
+    "registry": {
+      "value": "active",
+      "on": "2026-11-30T16:57:01.634Z",
+      "source": "Triad screening"
+    }
+  },
+  "sovcomflot": {
+    "sanctions": {
+      "value": "match",
+      "lists": "OFAC SDN",
+      "on": "2026-11-30T16:57:01.634Z",
+      "source": "Triad screening"
+    },
+    "registry": {
+      "value": "active",
+      "on": "2021-06-14",
+      "source": "onboarding screening in the vendor record"
+    }
+  }
+}

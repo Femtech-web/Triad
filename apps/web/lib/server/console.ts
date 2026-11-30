@@ -5,14 +5,14 @@ import { join } from 'node:path';
 import { createPublicClient, createWalletClient, http, isAddress } from 'viem';
 import type { Address, Hex } from 'viem';
 import { sepolia } from 'viem/chains';
-import { decide, detectChanges, instructionSchema, planChecks, shipmentSchema } from '@triad/core';
+import { decide, detectChanges, instructionSchema, planChecks, screenChecks, shipmentSchema } from '@triad/core';
 import type { CheckOutcome, CheckRequest, Instruction, Shipment } from '@triad/core';
 import { buildEvidence, evidenceHash, withCallback } from '@triad/evidence';
 import type { Attestation, EvidenceFile } from '@triad/evidence';
 import { createEscrowClient, createEscrowTelegraphClient, gather, TELEGRAPH_TESTNET } from '@triad/intel';
 import { authorizeEvmRelease, createEvmSettlement, shipmentKey, toHex } from '@triad/settle';
 import { consoleCase } from '../cases';
-import { CHECK_SYNTHETIC, checkInputSchema, toCase } from '../check-model';
+import { CHECK_SYNTHETIC, checkInputSchema, SCREEN_SYNTHETIC, screenInputSchema, toCase, toScreenCase } from '../check-model';
 import { evidenceByHash } from '../data';
 import { recordDecision, shareEvidence } from './ledger';
 import type { Step, Surface } from './ledger';
@@ -41,14 +41,15 @@ async function issue(evidence: EvidenceFile, surface: Surface, step: Step, spent
 
 // Optional per-answer progress, for callers that stream.
 export interface Progress { onPlan?: (plan: CheckRequest[]) => void; onOutcome?: (outcome: CheckOutcome) => void }
-const surfaceOf = (e: EvidenceFile): Surface => (e.provenance.scenario === 'check' ? 'check' : 'lab');
+const surfaceOf = (e: EvidenceFile): Surface => (e.provenance.scenario === 'check' || e.provenance.scenario === 'screen' ? 'check' : 'lab');
 
-// Buys the checks a change makes relevant and decides. Both the attack lab and the everyday check run through here.
-async function decideLive(shipment: Shipment, instruction: Instruction, provenance: EvidenceFile['provenance'], surface: Surface, progress: Progress = {}): Promise<Issued> {
+// Buys the checks a change makes relevant (or a screening's fixed plan) and decides. The attack lab, the everyday check
+// and the screening all run through here.
+async function decideLive(shipment: Shipment, instruction: Instruction, provenance: EvidenceFile['provenance'], surface: Surface, progress: Progress = {}, fixedPlan?: CheckRequest[]): Promise<Issued> {
   const changeSet = detectChanges(shipment, instruction);
   // A block from the email alone is final, so nothing is bought for it.
   const blockedByEmail = decide({ shipment, instruction, changeSet, plan: [], outcomes: [] }).decision === 'BLOCK';
-  const plan = blockedByEmail ? [] : planChecks(shipment, changeSet);
+  const plan = blockedByEmail ? [] : fixedPlan ?? planChecks(shipment, changeSet);
   const maxCalls = plan.reduce((n, c) => n + (c.required ? 2 : 1), 0);
   if (maxCalls > MAX_CALLS) throw new ConsoleError(`This instruction would need ${maxCalls} paid calls; the console allows ${MAX_CALLS}.`);
   progress.onPlan?.(plan);
@@ -96,6 +97,19 @@ export async function runCheck(submitted: unknown, progress: Progress = {}): Pro
   if (!shipment.success) throw invalid('record', shipment.error.issues);
   if (!instruction.success) throw invalid('email', instruction.error.issues);
   return decideLive(shipment.data, instruction.data, { scenario: 'check', synthetic: CHECK_SYNTHETIC, network: 'testnet' }, 'check', progress);
+}
+
+// A scheduled screening of a supplier already on record: the same registry and sanctions checks a change would buy, with
+// nothing changed, decided by the same rules.
+export async function runScreen(submitted: unknown, progress: Progress = {}): Promise<Issued> {
+  const parsed = screenInputSchema.safeParse(submitted);
+  if (!parsed.success) throw invalid('screening', parsed.error.issues);
+  const built = toScreenCase(parsed.data, `screen-${randomBytes(5).toString('hex')}`);
+  const shipment = shipmentSchema.safeParse(built.shipment);
+  const instruction = instructionSchema.safeParse(built.instruction);
+  if (!shipment.success) throw invalid('record', shipment.error.issues);
+  if (!instruction.success) throw invalid('screening', instruction.error.issues);
+  return decideLive(shipment.data, instruction.data, { scenario: 'screen', synthetic: SCREEN_SYNTHETIC, network: 'testnet' }, 'check', progress, screenChecks(shipment.data.seller));
 }
 
 // Evidence the server may build on: one it sealed, or one the repository records.

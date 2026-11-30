@@ -1,0 +1,177 @@
+{
+  "at": "2026-11-30T16:53:27.800Z",
+  "business": "Halden Metals",
+  "note": "A demonstration vendor master: the business, contacts, onboarding records and payments are synthetic; the suppliers are real companies and every screening is bought live through Telegraph.",
+  "triad": "http://localhost:3100",
+  "totals": {
+    "screened": 3,
+    "changed": 1,
+    "held": 1,
+    "heldUsd": 486000,
+    "paidToTriadUusdc": 150000,
+    "telegraphAnswers": 11,
+    "telegraphUusdc": 110000
+  },
+  "suppliers": [
+    {
+      "supplier": "glencore",
+      "legalName": "Glencore International AG",
+      "decision": "CLEAR",
+      "screening": {
+        "sanctions": "clear",
+        "lists": null,
+        "registry": "active"
+      },
+      "changes": [],
+      "held": [],
+      "evidence_sha256": "0x7b8532593cb262287980d893688f18437c0aac2c35cec87a83bf5a9e06d2de58",
+      "telegraph": {
+        "telegraphUusdc": "30000",
+        "purchases": 3
+      },
+      "billing": {
+        "free": false,
+        "settled": true,
+        "network": "eip155:10143",
+        "amountUusdc": "50000",
+        "payer": "0xACbEE52451eB8715CBCA857520f3ffdee24e8963",
+        "transaction": "0x89949f446777c53fe841d88383d18efcde3f5aad32217ece5c926d9ee8f11cbf"
+      },
+      "investigation": null,
+      "known": {
+        "sanctions": {
+          "value": "clear",
+          "lists": null,
+          "on": "2026-11-30T16:53:27.800Z",
+          "source": "Triad screening"
+        },
+        "registry": {
+          "value": "active",
+          "on": "2026-11-30T16:53:27.800Z",
+          "source": "Triad screening"
+        }
+      },
+      "reason": null
+    },
+    {
+      "supplier": "aurubis",
+      "legalName": "Aurubis AG",
+      "decision": "HOLD",
+      "screening": {
+        "sanctions": "unknown",
+        "lists": null,
+        "registry": "active"
+      },
+      "changes": [],
+      "held": [],
+      "evidence_sha256": "0x8e0024fa7fc3c28d6f995fcc2259c484b9e88f9d2bf8be32e5f79ae12e32468a",
+      "telegraph": {
+        "telegraphUusdc": "40000",
+        "purchases": 4
+      },
+      "billing": {
+        "free": false,
+        "settled": true,
+        "network": "eip155:10143",
+        "amountUusdc": "50000",
+        "payer": "0xACbEE52451eB8715CBCA857520f3ffdee24e8963",
+        "transaction": "0xabe874ac9a077c236043973e413b44b8f6178384167112bb49ebe6b35fa9680c"
+      },
+      "investigation": null,
+      "known": {
+        "sanctions": {
+          "value": "clear",
+          "lists": null,
+          "on": "2020-09-21",
+          "source": "onboarding screening in the vendor record"
+        },
+        "registry": {
+          "value": "active",
+          "on": "2026-11-30T16:53:27.800Z",
+          "source": "Triad screening"
+        }
+      },
+      "reason": null
+    },
+    {
+      "supplier": "sovcomflot",
+      "legalName": "PAO Sovcomflot",
+      "decision": "BLOCK",
+      "screening": {
+        "sanctions": "match",
+        "lists": "OFAC SDN",
+        "registry": "other_entity"
+      },
+      "changes": [
+        {
+          "what": "sanctions",
+          "before": "clear (onboarding screening in the vendor record, 14 Jun 2021)",
+          "after": "match: OFAC SDN"
+        }
+      ],
+      "held": [
+        "FRT-SCF-0442"
+      ],
+      "evidence_sha256": "0x56123b58c10f9a58bbc220c424f520d44255c98c3d50799afd5a07ed600d7fcf",
+      "telegraph": {
+        "telegraphUusdc": "40000",
+        "purchases": 4
+      },
+      "billing": {
+        "free": false,
+        "settled": true,
+        "network": "eip155:10143",
+        "amountUusdc": "50000",
+        "payer": "0xACbEE52451eB8715CBCA857520f3ffdee24e8963",
+        "transaction": "0x4b2531d8aa88ebc25db6c84a96e0138c364e6a1f06f91ab0690d6dfdc7f8dd91"
+      },
+      "investigation": "2026-11-30T1653Z-sovcomflot.md",
+      "known": {
+        "sanctions": {
+          "value": "match",
+          "lists": "OFAC SDN",
+          "on": "2026-11-30T16:53:27.800Z",
+          "source": "Triad screening"
+        },
+        "registry": {
+          "value": "active",
+          "on": "2021-06-14",
+          "source": "onboarding screening in the vendor record"
+        }
+      },
+      "reason": "Praman Desk Sovereign Compliance & Spend Guard Miner answered about \u043f\u0443\u0431\u043b\u0438\u0447\u043d\u043e\u0435 \u0430\u043a\u0446\u0438\u043e\u043d\u0435\u0440\u043d\u043e\u0435 \u043e\u0431\u0449\u0435\u0441\u0442\u0432\u043e \"\u0421\u043e\u0432\u0440\u0435\u043c\u0435\u043d\u043d\u044b\u0439 \u043a\u043e\u043c\u043c\u0435\u0440\u0447\u0435\u0441\u043a\u0438\u0439 \u0444\u043b\u043e\u0442\", not PAO Sovcomflot. OpenSanctions EU Corp returned no canonical fields (no_fields_found).; PAO Sovcomflot matches a sanctions list entry (OFAC SDN)"
+    }
+  ],
+  "payments": [
+    {
+      "id": "INV-GL-3381",
+      "supplierId": "glencore",
+      "amountUsd": 2740000,
+      "due": "2026-12-04",
+      "for": "Copper concentrate, BL-GL-0907",
+      "status": "scheduled",
+      "reason": "Screening clear.",
+      "evidence_sha256": "0x7b8532593cb262287980d893688f18437c0aac2c35cec87a83bf5a9e06d2de58"
+    },
+    {
+      "id": "INV-AU-1120",
+      "supplierId": "aurubis",
+      "amountUsd": 1180000,
+      "due": "2026-12-07",
+      "for": "Refining charges, lot AU-1120",
+      "status": "scheduled",
+      "reason": "Screening incomplete this cycle; last known state carried forward.",
+      "evidence_sha256": "0x8e0024fa7fc3c28d6f995fcc2259c484b9e88f9d2bf8be32e5f79ae12e32468a"
+    },
+    {
+      "id": "FRT-SCF-0442",
+      "supplierId": "sovcomflot",
+      "amountUsd": 486000,
+      "due": "2026-12-03",
+      "for": "Freight, Murmansk to Rotterdam, voyage 0442",
+      "status": "held",
+      "reason": "PAO Sovcomflot matches a sanctions list entry (OFAC SDN)",
+      "evidence_sha256": "0x56123b58c10f9a58bbc220c424f520d44255c98c3d50799afd5a07ed600d7fcf"
+    }
+  ]
+}

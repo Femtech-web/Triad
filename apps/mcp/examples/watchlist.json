@@ -1,0 +1,32 @@
+{
+  "business": "Halden Metals",
+  "note": "A demonstration vendor master: the business, contacts, onboarding records and payments are synthetic; the suppliers are real companies and every screening is bought live through Telegraph.",
+  "suppliers": [
+    {
+      "id": "glencore",
+      "relationship": "Copper concentrate supplier",
+      "supplier": { "legalName": "Glencore International AG", "country": "CH", "domain": "glencore.com" },
+      "contact": { "name": "Glencore Treasury Desk", "email": "treasury.desk@glencore.com", "phone": "+41410001005" },
+      "onboarded": { "on": "2019-03-04", "sanctions": "clear", "registry": "active" }
+    },
+    {
+      "id": "aurubis",
+      "relationship": "Copper cathode buyer and refiner",
+      "supplier": { "legalName": "Aurubis AG", "country": "DE", "domain": "aurubis.com" },
+      "contact": { "name": "Aurubis Accounts Payable", "email": "ap@aurubis.com", "phone": "+494078830001" },
+      "onboarded": { "on": "2020-09-21", "sanctions": "clear", "registry": "active" }
+    },
+    {
+      "id": "sovcomflot",
+      "relationship": "Ocean freight carrier for Baltic shipments",
+      "supplier": { "legalName": "PAO Sovcomflot", "country": "RU", "domain": "scf-group.com" },
+      "contact": { "name": "SCF Chartering Desk", "email": "chartering@scf-group.com", "phone": "+78123400101" },
+      "onboarded": { "on": "2021-06-14", "sanctions": "clear", "registry": "active" }
+    }
+  ],
+  "payments": [
+    { "id": "INV-GL-3381", "supplierId": "glencore", "amountUsd": 2740000, "due": "2026-12-04", "for": "Copper concentrate, BL-GL-0907" },
+    { "id": "INV-AU-1120", "supplierId": "aurubis", "amountUsd": 1180000, "due": "2026-12-07", "for": "Refining charges, lot AU-1120" },
+    { "id": "FRT-SCF-0442", "supplierId": "sovcomflot", "amountUsd": 486000, "due": "2026-12-03", "for": "Freight, Murmansk to Rotterdam, voyage 0442" }
+  ]
+}

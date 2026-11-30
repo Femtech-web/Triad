@@ -22,7 +22,7 @@ async function find(hash: string) {
 
 export async function generateMetadata({ params }: { params: Promise<{ hash: string }> }): Promise<Metadata> {
   const stored = await find((await params).hash);
-  return { title: stored ? `${stored.evidence.decision.decision} · ${stored.evidence.provenance.scenario === 'check' ? 'A payment check' : stored.evidence.provenance.scenario} · Triad` : 'Evidence · Triad' };
+  return { title: stored ? `${stored.evidence.decision.decision} · ${stored.evidence.provenance.scenario === 'check' ? 'A payment check' : stored.evidence.provenance.scenario === 'screen' ? 'A supplier screening' : stored.evidence.provenance.scenario} · Triad` : 'Evidence · Triad' };
 }
 
 export default async function EvidencePage({ params }: { params: Promise<{ hash: string }> }) {

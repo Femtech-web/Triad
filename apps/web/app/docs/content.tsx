@@ -38,7 +38,7 @@ function Welcome() {
       <h2 id="ways-in">Three ways in</h2>
       <ul>
         <li><b>A person</b> pastes the email into <Link href="/check">Check a payment change</Link>, or clicks the <Link href="/docs/extension">browser extension</Link> in Gmail or Outlook.</li>
-        <li><b>An agent</b> calls <Link href="/docs/agents"><code>POST /api/v1/check</code></Link> or the <Link href="/docs/mcp">MCP server</Link>, free for five checks a day and then $0.05 over x402 on Solana.</li>
+        <li><b>An agent</b> calls <Link href="/docs/agents"><code>POST /api/v1/check</code></Link>, <Link href="/docs/agents#screen"><code>POST /api/v1/screen</code></Link> to re-check a supplier on record, or the <Link href="/docs/mcp">MCP server</Link>, free for five calls a day and then $0.05 over x402 on Solana devnet or Monad testnet.</li>
         <li><b>A sceptic</b> opens the <Link href="/docs/attack-lab">attack lab</Link> and tries to get a payment past it, with a real escrow release when it says CLEAR.</li>
       </ul>
       <h2 id="where">Where everything lives</h2>
@@ -49,7 +49,7 @@ function Welcome() {
         ['Benchmark', <Link key="b" href="/benchmark">/benchmark</Link>],
         ['Public ledger', <Link key="g" href="/ledger">/ledger</Link>],
         ['Verify a note', <Link key="e" href="/evidence">/evidence</Link>],
-        ['Agent API', <code key="a">POST /api/v1/check</code>],
+        ['Agent API', <><code key="a">POST /api/v1/check</code> · <code key="s">POST /api/v1/screen</code></>],
         ['Policy', <Link key="p" href="/docs/policy"><code>{POLICY_VERSION}</code>, {Object.keys(RULES).length} rules</Link>],
         ['Escrow on Ethereum Sepolia', ext('https://sepolia.etherscan.io/address/0x313060d737a2ba1f2eb5e62278a61286bff8d7eb', <code>ShipmentEscrow 0x3130…8d7eb</code>)],
         ['Escrow on Solana devnet', ext('https://explorer.solana.com/address/7hRAkLUZ2EMuFpsc3mtKfKnfxUJvcbgJqhWDShtxz567?cluster=devnet', <code>triad_escrow 7hRAkLUZ…xz567</code>)],
@@ -193,6 +193,13 @@ function Agents() {
         [<code key="e">evidence</code>, <>The full evidence file, with <code>evidence_sha256</code> and Triad’s <code>attestation</code>.</>],
         [<code key="b">billing</code>, 'Whether this check was free, or the settled x402 transaction.'],
       ]} />
+      <h2 id="screen">Screening a supplier on record</h2>
+      <p><code>POST /api/v1/screen</code> re-checks a supplier you already pay, with nothing changed: Triad buys registry and sanctions answers through Telegraph, cross-checks them against the official list, and decides with the same rules. It is priced and paid like a check.</p>
+      <Code>{`curl -s ${APP}/api/v1/screen -H 'content-type: application/json' -d '{
+  "supplier": {"legalName": "Aurubis AG", "country": "DE", "domain": "aurubis.com"},
+  "contact":  {"name": "Aurubis Accounts Payable", "email": "ap@aurubis.com"}
+}'`}</Code>
+      <p>The answer carries <code>decision</code>, the evidence file and <code>billing</code> as above, the <code>findings</code>, and <code>screening</code>: <code>sanctions</code> (match, clear or unknown, with the <code>lists</code>) and <code>registry</code> (active, inactive, other_entity or unknown), the states a watch compares from one run to the next.</p>
       <h2 id="pricing">Free, then $0.05 over x402</h2>
       <p>Each address gets <b>5 free checks a day</b>, and at most 30 an hour. After that, a check costs <b>$0.05 in test USDC over x402, on Solana devnet or Monad testnet</b>, whichever your client pays with:</p>
       <ol>
@@ -203,6 +210,7 @@ function Agents() {
       {sales()[0] && <p>The first paid check settled on {new Date(sales()[0]!.at).toUTCString().slice(5, 16)}: {ext(sales()[0]!.explorer, 'see the transaction')}. The buyer was our own test wallet.</p>}
       <p>An accounts-payable agent that pays this way before each payment run is {ext('https://github.com/Femtech-web/Triad/blob/main/apps/mcp/src/payment-run.ts', <code>apps/mcp/src/payment-run.ts</code>)}. Its runs on Monad, with every transaction, what Triad spent on Telegraph for each check and the margin, are in {ext('https://github.com/Femtech-web/Triad/tree/main/docs/results/payment-runs', <code>docs/results/payment-runs</code>)}.</p>
       <p>{ext('https://github.com/Femtech-web/Triad/blob/main/apps/mcp/src/assure.ts', <code>apps/mcp/src/assure.ts</code>)} pays the same way and adds Tencent Hunyuan: it reads the supplier’s email, has Triad investigate, and writes a decision memo that shows whether Telegraph’s answers changed the outcome. Triad’s rules decide; Hunyuan explains. The memos are in {ext('https://github.com/Femtech-web/Triad/tree/main/docs/results/assurance', <code>docs/results/assurance</code>)}.</p>
+      <p>{ext('https://github.com/Femtech-web/Triad/blob/main/apps/mcp/src/watch.ts', <code>apps/mcp/src/watch.ts</code>)} screens a whole watchlist of suppliers on a schedule. When a supplier changes, such as a new sanctions listing, it holds every pending payment to that supplier and has Hunyuan write the investigation; a supplier that hasn’t changed costs one screening. Its cycles are in {ext('https://github.com/Femtech-web/Triad/tree/main/docs/results/watch', <code>docs/results/watch</code>)}.</p>
     </>
   );
 }

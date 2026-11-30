@@ -68,7 +68,7 @@ export function EvidenceView({ evidence, hash, compact, attestation, issuer }: {
         <header className={s.head}>
           <div className={s.headText}>
             <NoteLine verdict={decision.decision} hash={hash} changes={changeSet.changes.map((c) => c.kind)} press />
-            <h1 className={s.title}>{scenario === 'check' ? 'A payment check' : scenario?.replace(/^console:/, 'Attack lab: ') ?? 'Decision'}</h1>
+            <h1 className={s.title}>{scenario === 'check' ? 'A payment check' : scenario === 'screen' ? 'A supplier screening' : scenario?.replace(/^console:/, 'Attack lab: ') ?? 'Decision'}</h1>
             <p className={`mono ${s.hash}`}>{hash}</p>
             <p className="muted">Evidence file · {evidence.format}</p>
           </div>

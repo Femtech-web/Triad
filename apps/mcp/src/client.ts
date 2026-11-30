@@ -20,6 +20,11 @@ const MONAD_USDC = '0x534b2f3A21130d7a60830c2Df862319e593943A3';
 const MAX_PAYMENT_UUSDC = 100_000n;
 
 export interface Issued { evidence: EvidenceFile; evidence_sha256: string; seal?: string; attestation?: Attestation | null }
+export interface ScreenAnswer extends Issued {
+  decision: 'CLEAR' | 'HOLD' | 'BLOCK';
+  screening: { sanctions: 'match' | 'clear' | 'unknown'; lists: string | null; registry: 'active' | 'inactive' | 'other_entity' | 'unknown' };
+  findings: { rule: string; effect: string; text: string }[]; facts: string[]; unknowns: string[]; paidChecks: number; billing: Record<string, unknown>;
+}
 export interface CheckAnswer extends Issued {
   decision: 'CLEAR' | 'HOLD' | 'BLOCK'; headline: string; nextSteps: string[]; needs: string[];
   rules: { rule: string; effect: string; text: string }[]; callbackTarget: { name: string; channel: string; address: string } | null;
@@ -62,22 +67,27 @@ export function createTriadClient({ baseUrl, payerKeyFile, rpcUrl }: TriadClient
     return found;
   };
 
+  // payUpFront skips the free allowance: a request carrying no valid payment is answered with the 402 terms.
+  async function paid<T extends Issued>(path: string, input: unknown, payUpFront: boolean): Promise<T> {
+    let reply = await post<T & { error?: string }>(path, input, payUpFront ? { 'payment-signature': 'terms' } : {});
+    if (reply.status === 402) {
+      const pay = loadPayer();
+      if (!pay) throw new Error(`The free allowance is used and no payer is configured: ${(reply.data as { error?: string }).error ?? 'payment required'}. Set TRIAD_PAYER_KEYFILE to a Solana devnet keypair or an EVM key file holding test USDC on Monad testnet.`);
+      const { client, http } = await pay;
+      const required = JSON.parse(Buffer.from(reply.response.headers.get('payment-required') ?? '', 'base64').toString('utf8')) as Parameters<typeof client.createPaymentPayload>[0];
+      const payload = await client.createPaymentPayload(required);
+      reply = await post<T & { error?: string }>(path, input, http.encodePaymentSignatureHeader(payload));
+    }
+    if (reply.status >= 400) throw new Error(reply.data.error ?? `Triad answered HTTP ${reply.status}.`);
+    remember(reply.data);
+    return reply.data;
+  }
+
   return {
-    // payUpFront skips the free allowance: a request carrying no valid payment is answered with the 402 terms.
-    async check(input: unknown, { payUpFront = false } = {}): Promise<CheckAnswer> {
-      let reply = await post<CheckAnswer & { error?: string }>('/api/v1/check', input, payUpFront ? { 'payment-signature': 'terms' } : {});
-      if (reply.status === 402) {
-        const pay = loadPayer();
-        if (!pay) throw new Error(`The free allowance is used and no payer is configured: ${(reply.data as { error?: string }).error ?? 'payment required'}. Set TRIAD_PAYER_KEYFILE to a Solana devnet keypair or an EVM key file holding test USDC on Monad testnet.`);
-        const { client, http } = await pay;
-        const required = JSON.parse(Buffer.from(reply.response.headers.get('payment-required') ?? '', 'base64').toString('utf8')) as Parameters<typeof client.createPaymentPayload>[0];
-        const payload = await client.createPaymentPayload(required);
-        reply = await post<CheckAnswer & { error?: string }>('/api/v1/check', input, http.encodePaymentSignatureHeader(payload));
-      }
-      if (reply.status >= 400) throw new Error(reply.data.error ?? `Triad answered HTTP ${reply.status}.`);
-      remember(reply.data);
-      return reply.data;
-    },
+    check: (input: unknown, { payUpFront = false } = {}): Promise<CheckAnswer> => paid<CheckAnswer>('/api/v1/check', input, payUpFront),
+
+    // A scheduled screening of a supplier on record: registry and sanctions, with nothing changed.
+    screen: (input: unknown, { payUpFront = false } = {}): Promise<ScreenAnswer> => paid<ScreenAnswer>('/api/v1/screen', input, payUpFront),
 
     // Buys again only the required checks that came back unavailable or unreadable; Triad pays for these itself.
     async retryMissing(hash: string): Promise<Issued> {

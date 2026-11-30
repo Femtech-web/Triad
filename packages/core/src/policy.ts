@@ -1,5 +1,5 @@
 import type { ChangeSet } from './changes.js';
-import type { CheckRequest } from './checks.js';
+import type { CheckRequest, Role } from './checks.js';
 import type { Instruction, Payout, Shipment } from './model.js';
 
 export const POLICY_VERSION = 'triad-release-v1';
@@ -97,6 +97,20 @@ const account = (p: Payout) => (p.bankRef ? `account ${p.bankRef}` : p.address);
 const field = <T>(o: CheckOutcome, key: string, guard: (v: unknown) => v is T): T | null => (guard(o.fields[key]) ? o.fields[key] : null);
 const isBool = (v: unknown): v is boolean => typeof v === 'boolean';
 const isString = (v: unknown): v is string => typeof v === 'string' && v.length > 0;
+
+// What a screening found about a party, as states a watch can compare from one run to the next.
+export interface Screening { sanctions: 'match' | 'clear' | 'unknown'; lists: string | null; registry: 'active' | 'inactive' | 'other_entity' | 'unknown' }
+export function screening(outcomes: CheckOutcome[], role: Role = 'seller'): Screening {
+  const sanctions = outcomes.find((o) => o.checkId === `sanctions:${role}`);
+  const registry = outcomes.find((o) => o.checkId === `registry:${role}`);
+  const matched = sanctions?.status === 'answered' ? field(sanctions, 'matched', isBool) : null;
+  const active = registry?.status === 'answered' ? field(registry, 'active', isBool) : null;
+  return {
+    sanctions: matched === true ? 'match' : matched === false ? 'clear' : 'unknown',
+    lists: sanctions && matched === true ? field(sanctions, 'lists', isString) : null,
+    registry: registry?.status === 'wrong_entity' ? 'other_entity' : active === true ? 'active' : active === false ? 'inactive' : 'unknown',
+  };
+}
 
 function senderRules(changeSet: ChangeSet): RuleHit[] {
   const { sender } = changeSet;

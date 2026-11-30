@@ -64,6 +64,11 @@ function partyChecks(role: Role, party: Pick<Party, 'legalName' | 'country' | 'r
   ];
 }
 
+// A scheduled screening of a supplier already on record: the checks a change to it would buy, bought with nothing changed.
+export function screenChecks(party: Pick<Party, 'legalName' | 'country' | 'registrationId' | 'vatNumber'>): CheckRequest[] {
+  return partyChecks('seller', party, 'Scheduled screening');
+}
+
 export function planChecks(shipment: Shipment, changeSet: ChangeSet): CheckRequest[] {
   const plan: CheckRequest[] = [];
   for (const change of changeSet.changes) {

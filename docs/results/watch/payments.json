@@ -1,0 +1,36 @@
+{
+  "at": "2026-11-30T16:57:01.634Z",
+  "business": "Halden Metals",
+  "payments": [
+    {
+      "id": "INV-GL-3381",
+      "supplierId": "glencore",
+      "amountUsd": 2740000,
+      "due": "2026-12-04",
+      "for": "Copper concentrate, BL-GL-0907",
+      "status": "scheduled",
+      "reason": "Screening clear.",
+      "evidence_sha256": "0x48e75d782ea5cfab4add7316670ad6305881c241240e3915264fac5997ec3c62"
+    },
+    {
+      "id": "INV-AU-1120",
+      "supplierId": "aurubis",
+      "amountUsd": 1180000,
+      "due": "2026-12-07",
+      "for": "Refining charges, lot AU-1120",
+      "status": "scheduled",
+      "reason": "Screening incomplete this cycle; last known state carried forward.",
+      "evidence_sha256": "0x9c17d8c8bf4ae74218f7d9075c504cfc10b636d23fb4c7793825e9b942c7ffeb"
+    },
+    {
+      "id": "FRT-SCF-0442",
+      "supplierId": "sovcomflot",
+      "amountUsd": 486000,
+      "due": "2026-12-03",
+      "for": "Freight, Murmansk to Rotterdam, voyage 0442",
+      "status": "held",
+      "reason": "PAO Sovcomflot matches a sanctions list entry (OFAC SDN)",
+      "evidence_sha256": "0x8eb337eb830b720b0351c9eed033072db5397bbb78cb5508e7b1bbe2afe3322d"
+    }
+  ]
+}

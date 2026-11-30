@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { decide, detectChanges, planChecks, shipmentSchema } from '../src/index.js';
+import { decide, detectChanges, planChecks, screenChecks, screening, shipmentSchema } from '../src/index.js';
 import type { CallbackResult, CheckOutcome, Instruction } from '../src/index.js';
 import { answered, cleanEvidence, instruction, newAccount, shipment } from './fixtures.js';
 
@@ -122,4 +122,19 @@ test('with no vessel on record yet, a bank change buys no vessel checks and stil
   assert.deepEqual(plan.map((c) => c.id), ['registry:seller', 'sanctions:seller', 'vat:seller']);
   assert.deepEqual([decision.decision, decision.needs], ['HOLD', ['callback']]);
   assert.equal(run(bankChange(), () => cleanEvidence(), phoneConfirm, record).decision.decision, 'CLEAR');
+});
+
+test('a scheduled screening buys registry and sanctions on the supplier, and a new sanctions match stops payments as agreed', () => {
+  const ins = instruction();
+  const changeSet = detectChanges(shipment, ins);
+  const plan = screenChecks(shipment.seller);
+  assert.deepEqual(plan.map((c) => [c.id, c.required]), [['registry:seller', true], ['sanctions:seller', true], ['vat:seller', false]]);
+  const clean = decide({ shipment, instruction: ins, changeSet, plan, outcomes: cleanEvidence() });
+  assert.equal(clean.decision, 'CLEAR');
+  assert.deepEqual(screening(cleanEvidence()), { sanctions: 'clear', lists: null, registry: 'active' });
+  const listed = [answered('registry:seller', { active: true }), answered('sanctions:seller', { matched: true, lists: 'OFAC SDN' })];
+  const stopped = decide({ shipment, instruction: ins, changeSet, plan, outcomes: listed });
+  assert.deepEqual([stopped.decision, stopped.hits.map((h) => h.rule)], ['BLOCK', ['R-SANCTIONS-MATCH']]);
+  assert.deepEqual(screening(listed), { sanctions: 'match', lists: 'OFAC SDN', registry: 'active' });
+  assert.deepEqual(screening([{ ...answered('registry:seller', {}), status: 'wrong_entity' }]), { sanctions: 'unknown', lists: null, registry: 'other_entity' });
 });
