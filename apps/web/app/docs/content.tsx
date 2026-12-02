@@ -42,7 +42,7 @@ function Welcome() {
         <li><b>An agent</b> calls <Link href="/docs/agents"><code>POST /api/v1/check</code></Link>, <Link href="/docs/agents#screen"><code>POST /api/v1/screen</code></Link> to re-check a supplier on record, or the <Link href="/docs/mcp">MCP server</Link>, free for five calls a day and then $0.05 over x402 on Solana devnet or Monad testnet.</li>
         <li><b>A sceptic</b> opens the <Link href="/docs/attack-lab">attack lab</Link> and tries to get a payment past it, with a real escrow release when it says CLEAR.</li>
       </ul>
-      <p>Four of Telegraph’s commercial use cases run on Triad, with agents that pay for it on Monad and Tencent Hunyuan working alongside its rules: see <Link href="/docs/use-cases">Use cases</Link>.</p>
+      <p>Five of Telegraph’s commercial use cases run on Triad, with agents that pay for it on Monad, Tencent Hunyuan working alongside its rules, and NVIDIA Nemotron models measured on its work: see <Link href="/docs/use-cases">Use cases</Link>.</p>
       <h2 id="where">Where everything lives</h2>
       <KV rows={[
         ['The app', ext(APP, 'triad-five-steel.vercel.app')],
@@ -52,7 +52,7 @@ function Welcome() {
         ['Public ledger', <Link key="g" href="/ledger">/ledger</Link>],
         ['Verify a note', <Link key="e" href="/evidence">/evidence</Link>],
         ['Agent API', <><code key="a">POST /api/v1/check</code> · <code key="s">POST /api/v1/screen</code></>],
-        ['Use cases', <Link key="u" href="/docs/use-cases">Monad #15 · Tencent #01, #02, #03</Link>],
+        ['Use cases', <Link key="u" href="/docs/use-cases">Monad #15 · Tencent #01, #02, #03 · NVIDIA #22</Link>],
         ['Policy', <Link key="p" href="/docs/policy"><code>{POLICY_VERSION}</code>, {Object.keys(RULES).length} rules</Link>],
         ['Escrow on Ethereum Sepolia', ext('https://sepolia.etherscan.io/address/0x1e18b3ce3a079f4ef0ccd93870de6d756e76b977', <code>ShipmentEscrow 0x1e18…b977</code>)],
         ['Escrow on Solana devnet', ext('https://explorer.solana.com/address/7hRAkLUZ2EMuFpsc3mtKfKnfxUJvcbgJqhWDShtxz567?cluster=devnet', <code>triad_escrow 7hRAkLUZ…xz567</code>)],
@@ -247,14 +247,14 @@ const REPO = 'https://github.com/Femtech-web/Triad';
 const slugOf = (id: string) => id.toLowerCase().replace(/\s*#/, '-');
 
 function UseCases() {
-  const [monad, assurance, watch, verify] = USE_CASES;
+  const [monad, assurance, watch, verify, economics] = USE_CASES;
   const Facts = ({ u }: { u: (typeof USE_CASES)[number] }) => (
     <KV rows={[...u.facts, ['Run record', ext(u.record.href, u.record.label)], ['The agent', ext(u.agent.href, <code>{`apps/mcp/src/${u.agent.label}`}</code>)]]} />
   );
   return (
     <>
       <h1>Use cases</h1>
-      <p className={s.lead}>Four of Telegraph’s commercial use cases, built on Triad and run live on testnets. Each agent is in {ext(`${REPO}/tree/main/apps/mcp/src`, <code>apps/mcp/src</code>)}, and each run is recorded in {ext(`${REPO}/tree/main/docs/results`, <code>docs/results</code>)} with its payments, the Telegraph answers bought and the signed evidence.</p>
+      <p className={s.lead}>Five of Telegraph’s commercial use cases, built on Triad and run live on testnets. Each agent is in {ext(`${REPO}/tree/main/apps/mcp/src`, <code>apps/mcp/src</code>)}, and each run is recorded in {ext(`${REPO}/tree/main/docs/results`, <code>docs/results</code>)} with its payments, the Telegraph answers bought and the signed evidence.</p>
       <p>Hunyuan is Tencent’s <code>tencent/hy4</code>, reached through OpenRouter pinned to Tencent as the provider with no fallback. In every case Triad’s fixed rules decide and Hunyuan explains, investigates or reads; it never changes a verdict.</p>
 
       <h2 id={slugOf(monad!.id)}>{monad!.id}: {monad!.title}</h2>
@@ -281,6 +281,18 @@ function UseCases() {
       <Facts u={verify!} />
       <p>Any MCP client can use it as <Link href="/docs/mcp"><code>verify_agent_work</code></Link>: give the task, what a complete answer must contain, the companies it is about, and the answer.</p>
       <Callout title="A gap it found in Triad">On its first run, Triad’s own OFAC check missed “PJSC Lukoil”: a one-word name had to appear in at most three entries, and four Lukoil subsidiaries are listed besides LUKOIL OAO. Nothing was wrongly confirmed, because Telegraph’s Cachet Sanctions Miner reported the match and the disagreement left the claim unverified. Triad now matches such a word when it is a listed name on its own, with a test, and the same answer was checked again.</Callout>
+
+      <h2 id={slugOf(economics!.id)}>{economics!.id}: {economics!.title}</h2>
+      <p>Every check Triad runs starts with reading the email: which account, party or vessel does it ask to change? That reading is model work, and a model that reads a payment wrong costs more than its tokens. The economics run measures it on Triad’s own workload, not a public benchmark:</p>
+      <ol>
+        <li><b>The work.</b> Triad’s 40 frozen <Link href="/benchmark">benchmark</Link> cases, written out as the emails an accounts-payable desk receives. Every subject is the same, and the quoted thread repeats the account and vessel on record, so a careless reading picks up the old values.</li>
+        <li><b>The models.</b> Nemotron 3.5 Lightning, Nemotron 3 Nano 30B, Super 120B and Ultra 550B, with Hunyuan hy4 and Claude Sonnet 5.5 for comparison, each under the same JSON schema through OpenRouter. Costs are what OpenRouter charged, retries included.</li>
+        <li><b>The score.</b> Fixed code compares each reading field by field with the true change, then replays Triad’s decision with the Telegraph answers recorded for that case. A task is fulfilled when the reading is exact. A decision less strict than the true one, a release or hold where Triad would hold or block, is counted separately as the costly error.</li>
+        <li><b>The intelligence is held constant.</b> Every model is judged against the same 208 Telegraph answers, bought once. Telegraph’s ranking chooses who sells the intelligence; this run ranks the models that read the work.</li>
+      </ol>
+      <p>On 2 December, Nemotron 3 Ultra read all 40 exactly at $0.00066 per fulfilled task, as accurate as Claude Sonnet 5.5 at a ninth of the cost. Hunyuan hy4 read 39, at $0.00013. Super 120B read 36: on four emails that changed nothing it reported a payout change, which at worst costs a callback. Lightning is the cheapest to run, but it read 21 exactly, often taking the vessel from the quoted thread, and once it missed a sanctioned pickup agent, so Triad would hold that payment instead of blocking it. The full table is on the <Link href="/benchmark#models">benchmark page</Link>.</p>
+      <Facts u={economics!} />
+      <p>Run it with <code>node --import tsx apps/mcp/src/economics.ts</code>. <code>--every 24</code> re-runs it daily and records each run, so the ranking follows the models as providers change them.</p>
     </>
   );
 }

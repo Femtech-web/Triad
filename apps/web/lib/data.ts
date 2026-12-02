@@ -83,3 +83,17 @@ export function lookalikeResults(): LookalikeResults | null {
   const path = join(DATA, 'benchmark/lookalikes.json');
   return existsSync(path) ? readJson(path) : null;
 }
+
+export interface ModelSummary {
+  label: string; maker: string; model: string; providers: string[]; tasks: number; answered: number; fulfilled: number; fieldAccuracy: number;
+  missedChanges: number; inventedChanges: number; sameDecision: number; unsafe: number; latencyMs: { median: number; p90: number };
+  costUsd: number; costPerTask: number; costPerFulfilled: number | null;
+}
+export interface ModelRun { file: string; at: string; intelligence: { answers: number; usdc: number }; summaries: ModelSummary[] }
+// The latest run of apps/mcp/src/economics.ts: which model reads the email best for what it costs.
+export function latestModelRun(): ModelRun | null {
+  const file = list('economics').at(-1);
+  if (!file) return null;
+  const { at, intelligence, summaries } = readJson<ModelRun>(join(DATA, 'economics', file));
+  return { file, at, intelligence, summaries };
+}

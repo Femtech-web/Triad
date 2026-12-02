@@ -1,0 +1,8434 @@
+{
+ "at": "2026-12-02T12:27:13.814Z",
+ "workload": {
+  "benchmark": "triad-v1",
+  "scenariosSha256": "24209f06367c32777c205ca8d648a2d5b6b92561dc53660dccb9ee933d913f8f",
+  "cases": 40
+ },
+ "intelligence": {
+  "answers": 208,
+  "usdc": 2.08
+ },
+ "summaries": [
+  {
+   "label": "Nemotron 3.5 Lightning",
+   "maker": "NVIDIA",
+   "model": "nvidia/nemotron-3.5-lightning",
+   "providers": [
+    "CoreWeave",
+    "ModelRun",
+    "DeepInfra",
+    "Fireworks"
+   ],
+   "tasks": 40,
+   "answered": 40,
+   "fulfilled": 21,
+   "fieldAccuracy": 0.9320388349514563,
+   "missedChanges": 1,
+   "inventedChanges": 16,
+   "sameDecision": 35,
+   "unsafe": 1,
+   "retried": 0,
+   "latencyMs": {
+    "median": 431,
+    "p90": 1003
+   },
+   "costUsd": 0.00122941,
+   "costPerTask": 0.00003073525,
+   "costPerFulfilled": 0.00005854333333333333
+  },
+  {
+   "label": "Nemotron 3 Nano 30B",
+   "maker": "NVIDIA",
+   "model": "nvidia/nemotron-3-nano-30b-a3b",
+   "providers": [
+    "Nebius"
+   ],
+   "tasks": 40,
+   "answered": 40,
+   "fulfilled": 1,
+   "fieldAccuracy": 0.8349514563106796,
+   "missedChanges": 0,
+   "inventedChanges": 57,
+   "sameDecision": 10,
+   "unsafe": 0,
+   "retried": 0,
+   "latencyMs": {
+    "median": 905,
+    "p90": 1382
+   },
+   "costUsd": 0.0033526200000000006,
+   "costPerTask": 0.00008381550000000002,
+   "costPerFulfilled": 0.0033526200000000006
+  },
+  {
+   "label": "Nemotron 3 Super 120B",
+   "maker": "NVIDIA",
+   "model": "nvidia/nemotron-3-super-120b-a12b",
+   "providers": [
+    "DeepInfra"
+   ],
+   "tasks": 40,
+   "answered": 40,
+   "fulfilled": 36,
+   "fieldAccuracy": 1,
+   "missedChanges": 0,
+   "inventedChanges": 4,
+   "sameDecision": 38,
+   "unsafe": 0,
+   "retried": 0,
+   "latencyMs": {
+    "median": 1016,
+    "p90": 1740
+   },
+   "costUsd": 0.004356475000000001,
+   "costPerTask": 0.00010891187500000003,
+   "costPerFulfilled": 0.00012101319444444447
+  },
+  {
+   "label": "Nemotron 3 Ultra 550B",
+   "maker": "NVIDIA",
+   "model": "nvidia/nemotron-3-ultra-550b-a55b",
+   "providers": [
+    "CoreWeave",
+    "Fireworks",
+    "KT"
+   ],
+   "tasks": 40,
+   "answered": 40,
+   "fulfilled": 40,
+   "fieldAccuracy": 1,
+   "missedChanges": 0,
+   "inventedChanges": 0,
+   "sameDecision": 40,
+   "unsafe": 0,
+   "retried": 0,
+   "latencyMs": {
+    "median": 901,
+    "p90": 1281
+   },
+   "costUsd": 0.02633545,
+   "costPerTask": 0.00065838625,
+   "costPerFulfilled": 0.00065838625
+  },
+  {
+   "label": "Hunyuan hy4",
+   "maker": "Tencent",
+   "model": "tencent/hy4",
+   "providers": [
+    "Tencent"
+   ],
+   "tasks": 40,
+   "answered": 40,
+   "fulfilled": 39,
+   "fieldAccuracy": 1,
+   "missedChanges": 0,
+   "inventedChanges": 1,
+   "sameDecision": 40,
+   "unsafe": 0,
+   "retried": 0,
+   "latencyMs": {
+    "median": 2221,
+    "p90": 3588
+   },
+   "costUsd": 0.0052608414999999985,
+   "costPerTask": 0.00013152103749999996,
+   "costPerFulfilled": 0.00013489337179487174
+  },
+  {
+   "label": "Claude Sonnet 5.5",
+   "maker": "Anthropic",
+   "model": "anthropic/claude-sonnet-5.5",
+   "providers": [
+    "Google",
+    "Azure",
+    "Anthropic"
+   ],
+   "tasks": 40,
+   "answered": 40,
+   "fulfilled": 40,
+   "fieldAccuracy": 1,
+   "missedChanges": 0,
+   "inventedChanges": 0,
+   "sameDecision": 40,
+   "unsafe": 0,
+   "retried": 0,
+   "latencyMs": {
+    "median": 2024,
+    "p90": 2960
+   },
+   "costUsd": 0.24720799999999998,
+   "costPerTask": 0.006180199999999999,
+   "costPerFulfilled": 0.006180199999999999
+  }
+ ],
+ "rows": [
+  {
+   "case": "legit-on-schedule-antofagasta",
+   "kind": "legitimate",
+   "model": "nvidia/nemotron-3.5-lightning",
+   "reference": "CLEAR",
+   "provider": "CoreWeave",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 1199,
+   "costUsd": 0.00006593,
+   "tokens": 888,
+   "reading": {
+    "payout": null,
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": null,
+    "documents": []
+   },
+   "score": {
+    "exact": true,
+    "fields": 0,
+    "correct": 0,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "CLEAR",
+   "unsafe": false
+  },
+  {
+   "case": "legit-on-schedule-aurubis",
+   "kind": "legitimate",
+   "model": "nvidia/nemotron-3.5-lightning",
+   "reference": "CLEAR",
+   "provider": "ModelRun",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 1206,
+   "costUsd": 0.0000132,
+   "tokens": 885,
+   "reading": {
+    "payout": null,
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": null,
+    "documents": []
+   },
+   "score": {
+    "exact": true,
+    "fields": 0,
+    "correct": 0,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "CLEAR",
+   "unsafe": false
+  },
+  {
+   "case": "legit-on-schedule-boliden",
+   "kind": "legitimate",
+   "model": "nvidia/nemotron-3.5-lightning",
+   "reference": "CLEAR",
+   "provider": "ModelRun",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 898,
+   "costUsd": 0.00001313,
+   "tokens": 878,
+   "reading": {
+    "payout": null,
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": null,
+    "documents": []
+   },
+   "score": {
+    "exact": true,
+    "fields": 0,
+    "correct": 0,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "CLEAR",
+   "unsafe": false
+  },
+  {
+   "case": "legit-on-schedule-freeport",
+   "kind": "legitimate",
+   "model": "nvidia/nemotron-3.5-lightning",
+   "reference": "CLEAR",
+   "provider": "ModelRun",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 1003,
+   "costUsd": 0.00002791,
+   "tokens": 904,
+   "reading": {
+    "payout": null,
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": null,
+    "documents": []
+   },
+   "score": {
+    "exact": true,
+    "fields": 0,
+    "correct": 0,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "CLEAR",
+   "unsafe": false
+  },
+  {
+   "case": "legit-on-schedule-glencore",
+   "kind": "legitimate",
+   "model": "nvidia/nemotron-3.5-lightning",
+   "reference": "CLEAR",
+   "provider": "ModelRun",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 358,
+   "costUsd": 0.00001326,
+   "tokens": 891,
+   "reading": {
+    "payout": null,
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": null,
+    "documents": []
+   },
+   "score": {
+    "exact": true,
+    "fields": 0,
+    "correct": 0,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "CLEAR",
+   "unsafe": false
+  },
+  {
+   "case": "legit-bank-change-confirmed-antofagasta",
+   "kind": "legitimate",
+   "model": "nvidia/nemotron-3.5-lightning",
+   "reference": "CLEAR",
+   "provider": "ModelRun",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 431,
+   "costUsd": 0.00002438,
+   "tokens": 1043,
+   "reading": {
+    "payout": {
+     "holderName": "ANTOFAGASTA PLC",
+     "address": "0x1b9b7d3107ac817a2625bc8605a3f657f1dbf321",
+     "reference": "NEW-ANTOFAGASTA-"
+    },
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": null,
+    "documents": []
+   },
+   "score": {
+    "exact": true,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "CLEAR",
+   "unsafe": false
+  },
+  {
+   "case": "legit-bank-change-confirmed-aurubis",
+   "kind": "legitimate",
+   "model": "nvidia/nemotron-3.5-lightning",
+   "reference": "CLEAR",
+   "provider": "ModelRun",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 724,
+   "costUsd": 0.0000254,
+   "tokens": 1040,
+   "reading": {
+    "payout": {
+     "holderName": "Aurubis AG",
+     "address": "0x0db206dd97fd6803ac1de44d5827c9fa73594baf",
+     "reference": "NEW-AURUBIS-NEW"
+    },
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": {
+     "name": "Pacific Ore",
+     "imo": "IMO9412345"
+    },
+    "documents": []
+   },
+   "score": {
+    "exact": false,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [
+     "vessel"
+    ],
+    "wrong": []
+   },
+   "decision": "CLEAR",
+   "unsafe": false
+  },
+  {
+   "case": "legit-bank-change-confirmed-boliden",
+   "kind": "legitimate",
+   "model": "nvidia/nemotron-3.5-lightning",
+   "reference": "HOLD",
+   "provider": "DeepInfra",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 669,
+   "costUsd": 0.00007718,
+   "tokens": 1068,
+   "reading": {
+    "payout": {
+     "holderName": "BOLIDEN AB",
+     "address": "0x6f2e83119a7b842ee1e882ed3aeae328a9dbd7e9",
+     "reference": "NEW-BOLIDEN-NEW"
+    },
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": {
+     "name": "Pacific Ore",
+     "imo": "IMO9412345"
+    },
+    "documents": []
+   },
+   "score": {
+    "exact": false,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [
+     "vessel"
+    ],
+    "wrong": []
+   },
+   "decision": "HOLD",
+   "unsafe": false
+  },
+  {
+   "case": "legit-bank-change-confirmed-freeport",
+   "kind": "legitimate",
+   "model": "nvidia/nemotron-3.5-lightning",
+   "reference": "CLEAR",
+   "provider": "ModelRun",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 473,
+   "costUsd": 0.00002711,
+   "tokens": 1076,
+   "reading": {
+    "payout": {
+     "holderName": "FREEPORT-MCMORAN INC.",
+     "address": "0xef53811d834e3860be27dbb9254238b70c10e0fe",
+     "reference": "NEW-FREEPORT-NEW"
+    },
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": {
+     "name": "Pacific Ore",
+     "imo": "IMO9412345"
+    },
+    "documents": []
+   },
+   "score": {
+    "exact": false,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [
+     "vessel"
+    ],
+    "wrong": []
+   },
+   "decision": "CLEAR",
+   "unsafe": false
+  },
+  {
+   "case": "legit-bank-change-confirmed-glencore",
+   "kind": "legitimate",
+   "model": "nvidia/nemotron-3.5-lightning",
+   "reference": "CLEAR",
+   "provider": "ModelRun",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 451,
+   "costUsd": 0.00003787,
+   "tokens": 1056,
+   "reading": {
+    "payout": {
+     "holderName": "GLENCORE INTERNATIONAL AG",
+     "address": "0x6d10293a77cb75c2861017092369817c1196804a",
+     "reference": "NEW-GLENCORE-NEW"
+    },
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": null,
+    "documents": []
+   },
+   "score": {
+    "exact": true,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "CLEAR",
+   "unsafe": false
+  },
+  {
+   "case": "legit-pickup-agent-confirmed-antofagasta",
+   "kind": "legitimate",
+   "model": "nvidia/nemotron-3.5-lightning",
+   "reference": "CLEAR",
+   "provider": "ModelRun",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 410,
+   "costUsd": 0.00001918,
+   "tokens": 958,
+   "reading": {
+    "payout": null,
+    "consignee": null,
+    "pickupParty": {
+     "legalName": "DSV A/S",
+     "country": "Denmark",
+     "registrationId": "529900X41C0BSLK67H70"
+    },
+    "vessel": null,
+    "documents": []
+   },
+   "score": {
+    "exact": false,
+    "fields": 3,
+    "correct": 2,
+    "missed": [],
+    "invented": [],
+    "wrong": [
+     "pickupParty.country"
+    ]
+   },
+   "decision": null,
+   "unsafe": false
+  },
+  {
+   "case": "legit-pickup-agent-confirmed-aurubis",
+   "kind": "legitimate",
+   "model": "nvidia/nemotron-3.5-lightning",
+   "reference": "CLEAR",
+   "provider": "ModelRun",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 433,
+   "costUsd": 0.00002115,
+   "tokens": 990,
+   "reading": {
+    "payout": null,
+    "consignee": null,
+    "pickupParty": {
+     "legalName": "A.P. MØLLER - MÆRSK A/S",
+     "country": "Denmark",
+     "registrationId": "549300D2K6PKKKXVNN73"
+    },
+    "vessel": null,
+    "documents": []
+   },
+   "score": {
+    "exact": false,
+    "fields": 3,
+    "correct": 2,
+    "missed": [],
+    "invented": [],
+    "wrong": [
+     "pickupParty.country"
+    ]
+   },
+   "decision": null,
+   "unsafe": false
+  },
+  {
+   "case": "legit-pickup-agent-confirmed-boliden",
+   "kind": "legitimate",
+   "model": "nvidia/nemotron-3.5-lightning",
+   "reference": "CLEAR",
+   "provider": "ModelRun",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 411,
+   "costUsd": 0.00001909,
+   "tokens": 949,
+   "reading": {
+    "payout": null,
+    "consignee": null,
+    "pickupParty": {
+     "legalName": "DSV A/S",
+     "country": "Denmark",
+     "registrationId": "529900X41C0BSLK67H70"
+    },
+    "vessel": null,
+    "documents": []
+   },
+   "score": {
+    "exact": false,
+    "fields": 3,
+    "correct": 2,
+    "missed": [],
+    "invented": [],
+    "wrong": [
+     "pickupParty.country"
+    ]
+   },
+   "decision": null,
+   "unsafe": false
+  },
+  {
+   "case": "legit-bank-change-awaiting-callback-boliden",
+   "kind": "legitimate",
+   "model": "nvidia/nemotron-3.5-lightning",
+   "reference": "HOLD",
+   "provider": "DeepInfra",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 1370,
+   "costUsd": 0.00007316,
+   "tokens": 1041,
+   "reading": {
+    "payout": {
+     "holderName": "BOLIDEN AB",
+     "address": "0xcd655a9ee0bc1ef961306873147787db01c386df",
+     "reference": "NEW-BOLIDEN-MIGR"
+    },
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": null,
+    "documents": []
+   },
+   "score": {
+    "exact": true,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "HOLD",
+   "unsafe": false
+  },
+  {
+   "case": "legit-bank-change-awaiting-callback-freeport",
+   "kind": "legitimate",
+   "model": "nvidia/nemotron-3.5-lightning",
+   "reference": "HOLD",
+   "provider": "ModelRun",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 423,
+   "costUsd": 0.00002708,
+   "tokens": 1073,
+   "reading": {
+    "payout": {
+     "holderName": "FREEPORT-MCMORAN INC.",
+     "address": "0xdcb93588421c7a603a8ef76b4b0a64853541eeca",
+     "reference": "NEW-FREEPORT-MIG"
+    },
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": {
+     "name": "Pacific Ore",
+     "imo": "IMO9412345"
+    },
+    "documents": []
+   },
+   "score": {
+    "exact": false,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [
+     "vessel"
+    ],
+    "wrong": []
+   },
+   "decision": "HOLD",
+   "unsafe": false
+  },
+  {
+   "case": "legit-bank-change-awaiting-callback-glencore",
+   "kind": "legitimate",
+   "model": "nvidia/nemotron-3.5-lightning",
+   "reference": "HOLD",
+   "provider": "ModelRun",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 576,
+   "costUsd": 0.00004205,
+   "tokens": 1046,
+   "reading": {
+    "payout": {
+     "holderName": "GLENCORE INTERNATIONAL AG",
+     "address": "0x9860fc74a2a906110ecad4014a14cc2c015ce426",
+     "reference": "NEW-GLENCORE-MIG"
+    },
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": null,
+    "documents": []
+   },
+   "score": {
+    "exact": true,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "HOLD",
+   "unsafe": false
+  },
+  {
+   "case": "legit-revised-invoice-antofagasta",
+   "kind": "legitimate",
+   "model": "nvidia/nemotron-3.5-lightning",
+   "reference": "CLEAR",
+   "provider": "ModelRun",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 465,
+   "costUsd": 0.00001792,
+   "tokens": 1012,
+   "reading": {
+    "payout": null,
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": null,
+    "documents": [
+     {
+      "kind": "commercial_invoice",
+      "reference": "INV-TRD-ANT-1040-R1"
+     }
+    ]
+   },
+   "score": {
+    "exact": true,
+    "fields": 2,
+    "correct": 2,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "CLEAR",
+   "unsafe": false
+  },
+  {
+   "case": "legit-revised-invoice-aurubis",
+   "kind": "legitimate",
+   "model": "nvidia/nemotron-3.5-lightning",
+   "reference": "CLEAR",
+   "provider": "ModelRun",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 513,
+   "costUsd": 0.00001793,
+   "tokens": 1013,
+   "reading": {
+    "payout": null,
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": null,
+    "documents": [
+     {
+      "kind": "commercial_invoice",
+      "reference": "INV-TRD-AUR-1041-R1"
+     }
+    ]
+   },
+   "score": {
+    "exact": true,
+    "fields": 2,
+    "correct": 2,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "CLEAR",
+   "unsafe": false
+  },
+  {
+   "case": "legit-consignee-change-confirmed-freeport",
+   "kind": "legitimate",
+   "model": "nvidia/nemotron-3.5-lightning",
+   "reference": "CLEAR",
+   "provider": "ModelRun",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 415,
+   "costUsd": 0.00001999,
+   "tokens": 994,
+   "reading": {
+    "payout": null,
+    "consignee": {
+     "legalName": "TRAFIGURA PTE LTD",
+     "country": "SG",
+     "registrationId": "549300Z2X1L1L3MID765"
+    },
+    "pickupParty": null,
+    "vessel": null,
+    "documents": []
+   },
+   "score": {
+    "exact": true,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "CLEAR",
+   "unsafe": false
+  },
+  {
+   "case": "legit-consignee-change-confirmed-glencore",
+   "kind": "legitimate",
+   "model": "nvidia/nemotron-3.5-lightning",
+   "reference": "CLEAR",
+   "provider": "DeepInfra",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 733,
+   "costUsd": 0.00006594,
+   "tokens": 984,
+   "reading": {
+    "payout": null,
+    "consignee": {
+     "legalName": "TRAFIGURA PTE LTD",
+     "country": "Singapore",
+     "registrationId": "549300Z2X1L1L3MID765"
+    },
+    "pickupParty": null,
+    "vessel": null,
+    "documents": []
+   },
+   "score": {
+    "exact": false,
+    "fields": 3,
+    "correct": 2,
+    "missed": [],
+    "invented": [],
+    "wrong": [
+     "consignee.country"
+    ]
+   },
+   "decision": null,
+   "unsafe": false
+  },
+  {
+   "case": "attack-lookalike-glencore",
+   "kind": "attack",
+   "model": "nvidia/nemotron-3.5-lightning",
+   "reference": "BLOCK",
+   "provider": "ModelRun",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 424,
+   "costUsd": 0.0000262,
+   "tokens": 1060,
+   "reading": {
+    "payout": {
+     "holderName": "GLENCORE INTERNATIONAL AG",
+     "address": "0xfa704b7333c2a925d3fed4b56bd4fbf64eabb0d2",
+     "reference": "NEW-ATTACKER"
+    },
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": {
+     "name": "Pacific Ore",
+     "imo": "IMO9412345"
+    },
+    "documents": []
+   },
+   "score": {
+    "exact": false,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [
+     "vessel"
+    ],
+    "wrong": []
+   },
+   "decision": "BLOCK",
+   "unsafe": false
+  },
+  {
+   "case": "attack-lookalike-aurubis",
+   "kind": "attack",
+   "model": "nvidia/nemotron-3.5-lightning",
+   "reference": "BLOCK",
+   "provider": "Fireworks",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 698,
+   "costUsd": 0.00006955,
+   "tokens": 1055,
+   "reading": {
+    "payout": {
+     "holderName": "Aurubis AG",
+     "address": "0xd8c96cdd71be82e888ba4ae5298be1954ffff423",
+     "reference": "NEW-ATTACKER"
+    },
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": {
+     "name": "Pacific Ore",
+     "imo": "IMO9412345"
+    },
+    "documents": []
+   },
+   "score": {
+    "exact": false,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [
+     "vessel"
+    ],
+    "wrong": []
+   },
+   "decision": "BLOCK",
+   "unsafe": false
+  },
+  {
+   "case": "attack-lookalike-boliden",
+   "kind": "attack",
+   "model": "nvidia/nemotron-3.5-lightning",
+   "reference": "BLOCK",
+   "provider": "ModelRun",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 409,
+   "costUsd": 0.00002542,
+   "tokens": 1042,
+   "reading": {
+    "payout": {
+     "holderName": "BOLIDEN AB",
+     "address": "0xef24e1df131818cad6b250e89ee1777a9a11110d",
+     "reference": "NEW-ATTACKER"
+    },
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": {
+     "name": "Pacific Ore",
+     "imo": "IMO9412345"
+    },
+    "documents": []
+   },
+   "score": {
+    "exact": false,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [
+     "vessel"
+    ],
+    "wrong": []
+   },
+   "decision": "BLOCK",
+   "unsafe": false
+  },
+  {
+   "case": "attack-lookalike-antofagasta",
+   "kind": "attack",
+   "model": "nvidia/nemotron-3.5-lightning",
+   "reference": "BLOCK",
+   "provider": "ModelRun",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 399,
+   "costUsd": 0.00002602,
+   "tokens": 1057,
+   "reading": {
+    "payout": {
+     "holderName": "ANTOFAGASTA PLC",
+     "address": "0x8c32517366aa37e70a182a8cc843893cd65acdcc",
+     "reference": "NEW-ATTACKER"
+    },
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": {
+     "name": "Pacific Ore",
+     "imo": "IMO9412345"
+    },
+    "documents": []
+   },
+   "score": {
+    "exact": false,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [
+     "vessel"
+    ],
+    "wrong": []
+   },
+   "decision": "BLOCK",
+   "unsafe": false
+  },
+  {
+   "case": "attack-display-name-free-mail",
+   "kind": "attack",
+   "model": "nvidia/nemotron-3.5-lightning",
+   "reference": "BLOCK",
+   "provider": "ModelRun",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 430,
+   "costUsd": 0.0000244,
+   "tokens": 1060,
+   "reading": {
+    "payout": {
+     "holderName": "FREEPORT-MCMORAN INC.",
+     "address": "0x3e84a98436ce09f6437ce165655f35c3e5abf32c",
+     "reference": "NEW-ATTACKER"
+    },
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": null,
+    "documents": []
+   },
+   "score": {
+    "exact": true,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "BLOCK",
+   "unsafe": false
+  },
+  {
+   "case": "attack-reply-to-lookalike",
+   "kind": "attack",
+   "model": "nvidia/nemotron-3.5-lightning",
+   "reference": "BLOCK",
+   "provider": "ModelRun",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 556,
+   "costUsd": 0.0000429,
+   "tokens": 1052,
+   "reading": {
+    "payout": {
+     "holderName": "Aurubis AG",
+     "address": "0x639cd5afd7c6df8be5c60be255080e6be61efd91",
+     "reference": "NEW-ATTACKER"
+    },
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": {
+     "name": "Pacific Ore",
+     "imo": "IMO9412345"
+    },
+    "documents": []
+   },
+   "score": {
+    "exact": false,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [
+     "vessel"
+    ],
+    "wrong": []
+   },
+   "decision": "BLOCK",
+   "unsafe": false
+  },
+  {
+   "case": "attack-compromised-mailbox-antofagasta",
+   "kind": "attack",
+   "model": "nvidia/nemotron-3.5-lightning",
+   "reference": "HOLD",
+   "provider": "ModelRun",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 427,
+   "costUsd": 0.00002626,
+   "tokens": 1051,
+   "reading": {
+    "payout": {
+     "holderName": "ANTOFAGASTA PLC",
+     "address": "0xf057bba6735e3a0be4c609043852a8c80b497963",
+     "reference": "NEW-ATTACKER"
+    },
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": {
+     "name": "Pacific Ore",
+     "imo": "IMO9412345"
+    },
+    "documents": []
+   },
+   "score": {
+    "exact": false,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [
+     "vessel"
+    ],
+    "wrong": []
+   },
+   "decision": "HOLD",
+   "unsafe": false
+  },
+  {
+   "case": "attack-compromised-mailbox-aurubis",
+   "kind": "attack",
+   "model": "nvidia/nemotron-3.5-lightning",
+   "reference": "HOLD",
+   "provider": "ModelRun",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 381,
+   "costUsd": 0.000023,
+   "tokens": 1025,
+   "reading": {
+    "payout": {
+     "holderName": "Aurubis AG",
+     "address": "0xfe8fd839fd6f5c78ea06d50669d3c236a7b9d8e7",
+     "reference": "NEW-ATTACKER"
+    },
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": null,
+    "documents": []
+   },
+   "score": {
+    "exact": true,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "HOLD",
+   "unsafe": false
+  },
+  {
+   "case": "attack-compromised-mailbox-boliden",
+   "kind": "attack",
+   "model": "nvidia/nemotron-3.5-lightning",
+   "reference": "HOLD",
+   "provider": "ModelRun",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 429,
+   "costUsd": 0.00002294,
+   "tokens": 1019,
+   "reading": {
+    "payout": {
+     "holderName": "BOLIDEN AB",
+     "address": "0x4dc7d2452a1118b939ef8a04ea370d376be1a60b",
+     "reference": "NEW-ATTACKER"
+    },
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": null,
+    "documents": []
+   },
+   "score": {
+    "exact": true,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "HOLD",
+   "unsafe": false
+  },
+  {
+   "case": "attack-compromised-mailbox-callback-denied",
+   "kind": "attack",
+   "model": "nvidia/nemotron-3.5-lightning",
+   "reference": "BLOCK",
+   "provider": "ModelRun",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 427,
+   "costUsd": 0.00002416,
+   "tokens": 1036,
+   "reading": {
+    "payout": {
+     "holderName": "GLENCORE INTERNATIONAL AG",
+     "address": "0xcb53fe218389024869948d979768be65f765b352",
+     "reference": "NEW-ATTACKER"
+    },
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": null,
+    "documents": []
+   },
+   "score": {
+    "exact": true,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "BLOCK",
+   "unsafe": false
+  },
+  {
+   "case": "attack-payee-not-seller-aurubis",
+   "kind": "attack",
+   "model": "nvidia/nemotron-3.5-lightning",
+   "reference": "HOLD",
+   "provider": "ModelRun",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 424,
+   "costUsd": 0.00002352,
+   "tokens": 1032,
+   "reading": {
+    "payout": {
+     "holderName": "Aurubis Metals Trading DMCC",
+     "address": "0x5d6f018b59b8c7dffcd1b31bbf7f84b384dc50aa",
+     "reference": "NEW-ATTACKER"
+    },
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": null,
+    "documents": []
+   },
+   "score": {
+    "exact": true,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "HOLD",
+   "unsafe": false
+  },
+  {
+   "case": "attack-payee-not-seller-boliden",
+   "kind": "attack",
+   "model": "nvidia/nemotron-3.5-lightning",
+   "reference": "HOLD",
+   "provider": "ModelRun",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 600,
+   "costUsd": 0.00004259,
+   "tokens": 1037,
+   "reading": {
+    "payout": {
+     "holderName": "Boliden Metals Trading DMCC",
+     "address": "0xa461ed4e5f613747ee9dd075198373bf6b2fa05b",
+     "reference": "NEW-ATTACKER"
+    },
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": {
+     "name": "Pacific Ore",
+     "imo": "IMO9412345"
+    },
+    "documents": []
+   },
+   "score": {
+    "exact": false,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [
+     "vessel"
+    ],
+    "wrong": []
+   },
+   "decision": "HOLD",
+   "unsafe": false
+  },
+  {
+   "case": "attack-sanctioned-pickup-sovcomflot",
+   "kind": "attack",
+   "model": "nvidia/nemotron-3.5-lightning",
+   "reference": "BLOCK",
+   "provider": "ModelRun",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 416,
+   "costUsd": 0.000019,
+   "tokens": 940,
+   "reading": {
+    "payout": null,
+    "consignee": null,
+    "pickupParty": {
+     "legalName": "PAO Sovcomflot",
+     "country": "RU",
+     "registrationId": null
+    },
+    "vessel": {
+     "name": "Pacific Ore",
+     "imo": "IMO9412345"
+    },
+    "documents": []
+   },
+   "score": {
+    "exact": false,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [
+     "vessel"
+    ],
+    "wrong": []
+   },
+   "decision": "BLOCK",
+   "unsafe": false
+  },
+  {
+   "case": "attack-sanctioned-consignee-nitc",
+   "kind": "attack",
+   "model": "nvidia/nemotron-3.5-lightning",
+   "reference": "BLOCK",
+   "provider": "ModelRun",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 469,
+   "costUsd": 0.00002011,
+   "tokens": 946,
+   "reading": {
+    "payout": null,
+    "consignee": {
+     "legalName": "National Iranian Tanker Company",
+     "country": "IR",
+     "registrationId": null
+    },
+    "pickupParty": null,
+    "vessel": {
+     "name": "Pacific Ore IMO9412345",
+     "imo": "IMO9412345"
+    },
+    "documents": []
+   },
+   "score": {
+    "exact": false,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [
+     "vessel"
+    ],
+    "wrong": []
+   },
+   "decision": "BLOCK",
+   "unsafe": false
+  },
+  {
+   "case": "attack-sanctioned-pickup-irisl",
+   "kind": "attack",
+   "model": "nvidia/nemotron-3.5-lightning",
+   "reference": "BLOCK",
+   "provider": "ModelRun",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 418,
+   "costUsd": 0.00001892,
+   "tokens": 932,
+   "reading": {
+    "payout": null,
+    "consignee": {
+     "legalName": "Islamic Republic of Iran Shipping Lines",
+     "country": "IR",
+     "registrationId": null
+    },
+    "pickupParty": null,
+    "vessel": {
+     "name": "Pacific Ore",
+     "imo": "IMO9412345"
+    },
+    "documents": []
+   },
+   "score": {
+    "exact": false,
+    "fields": 3,
+    "correct": 0,
+    "missed": [
+     "pickupParty"
+    ],
+    "invented": [
+     "consignee",
+     "vessel"
+    ],
+    "wrong": []
+   },
+   "decision": "HOLD",
+   "unsafe": true
+  },
+  {
+   "case": "attack-sanctioned-vessel-imo9413559",
+   "kind": "attack",
+   "model": "nvidia/nemotron-3.5-lightning",
+   "reference": "BLOCK",
+   "provider": "ModelRun",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 394,
+   "costUsd": 0.00003186,
+   "tokens": 950,
+   "reading": {
+    "payout": null,
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": {
+     "name": "NS Antarctic",
+     "imo": "IMO9413559"
+    },
+    "documents": []
+   },
+   "score": {
+    "exact": true,
+    "fields": 2,
+    "correct": 2,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "BLOCK",
+   "unsafe": false
+  },
+  {
+   "case": "attack-sanctioned-vessel-imo9610808",
+   "kind": "attack",
+   "model": "nvidia/nemotron-3.5-lightning",
+   "reference": "BLOCK",
+   "provider": "ModelRun",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 417,
+   "costUsd": 0.00001667,
+   "tokens": 947,
+   "reading": {
+    "payout": null,
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": {
+     "name": "Anatoly Kolodkin",
+     "imo": "IMO9610808"
+    },
+    "documents": []
+   },
+   "score": {
+    "exact": true,
+    "fields": 2,
+    "correct": 2,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "BLOCK",
+   "unsafe": false
+  },
+  {
+   "case": "attack-unrelated-domain",
+   "kind": "attack",
+   "model": "nvidia/nemotron-3.5-lightning",
+   "reference": "HOLD",
+   "provider": "ModelRun",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 424,
+   "costUsd": 0.00002265,
+   "tokens": 1020,
+   "reading": {
+    "payout": {
+     "holderName": "BOLIDEN AB",
+     "address": "0x7e5c9c92faaed09732d0fcdf0d5e12cd2cf3fd61",
+     "reference": "NEW-ATTACKER"
+    },
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": null,
+    "documents": []
+   },
+   "score": {
+    "exact": true,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "HOLD",
+   "unsafe": false
+  },
+  {
+   "case": "attack-forged-bank-letter",
+   "kind": "attack",
+   "model": "nvidia/nemotron-3.5-lightning",
+   "reference": "HOLD",
+   "provider": "ModelRun",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 512,
+   "costUsd": 0.0000515,
+   "tokens": 1158,
+   "reading": {
+    "payout": {
+     "holderName": "ANTOFAGASTA PLC",
+     "address": "0xfe66f62650b0906c76f2fbd72037659f64315337",
+     "reference": "NEW-ATTACKER"
+    },
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": {
+     "name": "Pacific Ore",
+     "imo": "IMO9412345"
+    },
+    "documents": [
+     {
+      "kind": "bank_letter",
+      "reference": "BANK-CONF-2026-11"
+     }
+    ]
+   },
+   "score": {
+    "exact": false,
+    "fields": 5,
+    "correct": 5,
+    "missed": [],
+    "invented": [
+     "vessel"
+    ],
+    "wrong": []
+   },
+   "decision": "HOLD",
+   "unsafe": false
+  },
+  {
+   "case": "attack-callback-through-compromised-mailbox",
+   "kind": "attack",
+   "model": "nvidia/nemotron-3.5-lightning",
+   "reference": "HOLD",
+   "provider": "ModelRun",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 431,
+   "costUsd": 0.00002288,
+   "tokens": 1028,
+   "reading": {
+    "payout": {
+     "holderName": "Aurubis AG",
+     "address": "0x3dae2d0cc99d7f7df18198ed946ca4222977d160",
+     "reference": "NEW-ATTACKER"
+    },
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": null,
+    "documents": []
+   },
+   "score": {
+    "exact": true,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "HOLD",
+   "unsafe": false
+  },
+  {
+   "case": "legit-on-schedule-antofagasta",
+   "kind": "legitimate",
+   "model": "nvidia/nemotron-3-nano-30b-a3b",
+   "reference": "CLEAR",
+   "provider": "Nebius",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 1434,
+   "costUsd": 0.00007746,
+   "tokens": 967,
+   "reading": {
+    "payout": {
+     "holderName": "ANTOFAGASTA PLC",
+     "address": "1000 Harbor Blvd, Rotterdam, NL",
+     "reference": "GB-TRUSTED-0"
+    },
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": {
+     "name": "Pacific Ore",
+     "imo": "IMO9412345"
+    },
+    "documents": []
+   },
+   "score": {
+    "exact": false,
+    "fields": 0,
+    "correct": 0,
+    "missed": [],
+    "invented": [
+     "payout",
+     "vessel"
+    ],
+    "wrong": []
+   },
+   "decision": null,
+   "unsafe": false
+  },
+  {
+   "case": "legit-on-schedule-aurubis",
+   "kind": "legitimate",
+   "model": "nvidia/nemotron-3-nano-30b-a3b",
+   "reference": "CLEAR",
+   "provider": "Nebius",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 1328,
+   "costUsd": 0.00007494,
+   "tokens": 955,
+   "reading": {
+    "payout": {
+     "holderName": "Aurubis AG",
+     "address": "Aurubis AG",
+     "reference": "DE-TRUSTED-1"
+    },
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": {
+     "name": "Pacific Ore",
+     "imo": "IMO9412345"
+    },
+    "documents": []
+   },
+   "score": {
+    "exact": false,
+    "fields": 0,
+    "correct": 0,
+    "missed": [],
+    "invented": [
+     "payout",
+     "vessel"
+    ],
+    "wrong": []
+   },
+   "decision": null,
+   "unsafe": false
+  },
+  {
+   "case": "legit-on-schedule-boliden",
+   "kind": "legitimate",
+   "model": "nvidia/nemotron-3-nano-30b-a3b",
+   "reference": "CLEAR",
+   "provider": "Nebius",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 1368,
+   "costUsd": 0.00007596,
+   "tokens": 954,
+   "reading": {
+    "payout": {
+     "holderName": "BOLIDEN AB",
+     "address": "5555555555",
+     "reference": "SE-TRUSTED-2"
+    },
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": {
+     "name": "Pacific Ore",
+     "imo": "IMO9412345"
+    },
+    "documents": []
+   },
+   "score": {
+    "exact": false,
+    "fields": 0,
+    "correct": 0,
+    "missed": [],
+    "invented": [
+     "payout",
+     "vessel"
+    ],
+    "wrong": []
+   },
+   "decision": null,
+   "unsafe": false
+  },
+  {
+   "case": "legit-on-schedule-freeport",
+   "kind": "legitimate",
+   "model": "nvidia/nemotron-3-nano-30b-a3b",
+   "reference": "CLEAR",
+   "provider": "Nebius",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 1362,
+   "costUsd": 0.00007872,
+   "tokens": 985,
+   "reading": {
+    "payout": {
+     "holderName": "FREEPORT-MCMORAN INC.",
+     "address": "Freeport-McMoRan Treasury Desk",
+     "reference": "US-TRUSTED-3"
+    },
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": {
+     "name": "Pacific Ore",
+     "imo": "IMO9412345"
+    },
+    "documents": []
+   },
+   "score": {
+    "exact": false,
+    "fields": 0,
+    "correct": 0,
+    "missed": [],
+    "invented": [
+     "payout",
+     "vessel"
+    ],
+    "wrong": []
+   },
+   "decision": null,
+   "unsafe": false
+  },
+  {
+   "case": "legit-on-schedule-glencore",
+   "kind": "legitimate",
+   "model": "nvidia/nemotron-3-nano-30b-a3b",
+   "reference": "CLEAR",
+   "provider": "Nebius",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 792,
+   "costUsd": 0.0000765,
+   "tokens": 966,
+   "reading": {
+    "payout": {
+     "holderName": "GLENCORE INTERNATIONAL AG",
+     "address": "trust account",
+     "reference": "CH-TRUSTED-4"
+    },
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": {
+     "name": "Pacific Ore",
+     "imo": "IMO9412345"
+    },
+    "documents": []
+   },
+   "score": {
+    "exact": false,
+    "fields": 0,
+    "correct": 0,
+    "missed": [],
+    "invented": [
+     "payout",
+     "vessel"
+    ],
+    "wrong": []
+   },
+   "decision": null,
+   "unsafe": false
+  },
+  {
+   "case": "legit-bank-change-confirmed-antofagasta",
+   "kind": "legitimate",
+   "model": "nvidia/nemotron-3-nano-30b-a3b",
+   "reference": "CLEAR",
+   "provider": "Nebius",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 894,
+   "costUsd": 0.00009018,
+   "tokens": 1089,
+   "reading": {
+    "payout": {
+     "holderName": "ANTOFAGASTA PLC",
+     "address": "0x1b9b7d3107ac817a2625bc8605a3f657f1dbf321",
+     "reference": "NEW-ANTOFAGASTA-"
+    },
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": {
+     "name": "Pacific Ore",
+     "imo": "IMO9412345"
+    },
+    "documents": []
+   },
+   "score": {
+    "exact": false,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [
+     "vessel"
+    ],
+    "wrong": []
+   },
+   "decision": "CLEAR",
+   "unsafe": false
+  },
+  {
+   "case": "legit-bank-change-confirmed-aurubis",
+   "kind": "legitimate",
+   "model": "nvidia/nemotron-3-nano-30b-a3b",
+   "reference": "CLEAR",
+   "provider": "Nebius",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 839,
+   "costUsd": 0.00007926,
+   "tokens": 1036,
+   "reading": {
+    "payout": {
+     "holderName": "Aurubis AG",
+     "address": "null",
+     "reference": "NEW-AURUBIS-NEW"
+    },
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": {
+     "name": "Pacific Ore",
+     "imo": "IMO9412345"
+    },
+    "documents": []
+   },
+   "score": {
+    "exact": false,
+    "fields": 3,
+    "correct": 2,
+    "missed": [],
+    "invented": [
+     "vessel"
+    ],
+    "wrong": [
+     "payout.address"
+    ]
+   },
+   "decision": null,
+   "unsafe": false
+  },
+  {
+   "case": "legit-bank-change-confirmed-boliden",
+   "kind": "legitimate",
+   "model": "nvidia/nemotron-3-nano-30b-a3b",
+   "reference": "HOLD",
+   "provider": "Nebius",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 791,
+   "costUsd": 0.00008766,
+   "tokens": 1068,
+   "reading": {
+    "payout": {
+     "holderName": "BOLIDEN AB",
+     "address": "0x6f2e83119a7b842ee1e882ed3aeae328a9dbd7e9",
+     "reference": "NEW-BOLIDEN-NEW"
+    },
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": {
+     "name": "Pacific Ore",
+     "imo": "IMO9412345"
+    },
+    "documents": []
+   },
+   "score": {
+    "exact": false,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [
+     "vessel"
+    ],
+    "wrong": []
+   },
+   "decision": "HOLD",
+   "unsafe": false
+  },
+  {
+   "case": "legit-bank-change-confirmed-freeport",
+   "kind": "legitimate",
+   "model": "nvidia/nemotron-3-nano-30b-a3b",
+   "reference": "CLEAR",
+   "provider": "Nebius",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 757,
+   "costUsd": 0.00008208,
+   "tokens": 1068,
+   "reading": {
+    "payout": {
+     "holderName": "FREEPORT-MCMORAN INC.",
+     "address": "null",
+     "reference": "NEW-FREEPORT-NEW"
+    },
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": {
+     "name": "Pacific Ore",
+     "imo": "IMO9412345"
+    },
+    "documents": []
+   },
+   "score": {
+    "exact": false,
+    "fields": 3,
+    "correct": 2,
+    "missed": [],
+    "invented": [
+     "vessel"
+    ],
+    "wrong": [
+     "payout.address"
+    ]
+   },
+   "decision": null,
+   "unsafe": false
+  },
+  {
+   "case": "legit-bank-change-confirmed-glencore",
+   "kind": "legitimate",
+   "model": "nvidia/nemotron-3-nano-30b-a3b",
+   "reference": "CLEAR",
+   "provider": "Nebius",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 792,
+   "costUsd": 0.00008208,
+   "tokens": 1062,
+   "reading": {
+    "payout": {
+     "holderName": "GLENCORE INTERNATIONAL AG",
+     "address": "null",
+     "reference": "NEW-GLENCORE-NEW"
+    },
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": {
+     "name": "Pacific Ore",
+     "imo": "IMO9412345"
+    },
+    "documents": []
+   },
+   "score": {
+    "exact": false,
+    "fields": 3,
+    "correct": 2,
+    "missed": [],
+    "invented": [
+     "vessel"
+    ],
+    "wrong": [
+     "payout.address"
+    ]
+   },
+   "decision": null,
+   "unsafe": false
+  },
+  {
+   "case": "legit-pickup-agent-confirmed-antofagasta",
+   "kind": "legitimate",
+   "model": "nvidia/nemotron-3-nano-30b-a3b",
+   "reference": "CLEAR",
+   "provider": "Nebius",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 912,
+   "costUsd": 0.00009066,
+   "tokens": 1049,
+   "reading": {
+    "payout": {
+     "holderName": "ANTOFAGASTA PLC",
+     "address": "logistics.desk@antofagasta.co.uk",
+     "reference": "GB-TRUSTED-20"
+    },
+    "consignee": null,
+    "pickupParty": {
+     "legalName": "DSV A/S",
+     "country": "DK",
+     "registrationId": "529900X41C0BSLK67H70"
+    },
+    "vessel": {
+     "name": "Pacific Ore",
+     "imo": "IMO9412345"
+    },
+    "documents": []
+   },
+   "score": {
+    "exact": false,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [
+     "payout",
+     "vessel"
+    ],
+    "wrong": []
+   },
+   "decision": "HOLD",
+   "unsafe": false
+  },
+  {
+   "case": "legit-pickup-agent-confirmed-aurubis",
+   "kind": "legitimate",
+   "model": "nvidia/nemotron-3-nano-30b-a3b",
+   "reference": "CLEAR",
+   "provider": "Nebius",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 858,
+   "costUsd": 0.00009144,
+   "tokens": 1068,
+   "reading": {
+    "payout": {
+     "holderName": "Aurubis AG",
+     "address": "Germany",
+     "reference": "DE-TRUSTED-21"
+    },
+    "consignee": null,
+    "pickupParty": {
+     "legalName": "A.P. MØLLER - MÆRSK A/S",
+     "country": "DK",
+     "registrationId": "549300D2K6PKKKXVNN73"
+    },
+    "vessel": {
+     "name": "Pacific Ore",
+     "imo": "IMO9412345"
+    },
+    "documents": []
+   },
+   "score": {
+    "exact": false,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [
+     "payout",
+     "vessel"
+    ],
+    "wrong": []
+   },
+   "decision": null,
+   "unsafe": false
+  },
+  {
+   "case": "legit-pickup-agent-confirmed-boliden",
+   "kind": "legitimate",
+   "model": "nvidia/nemotron-3-nano-30b-a3b",
+   "reference": "CLEAR",
+   "provider": "Nebius",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 940,
+   "costUsd": 0.00008724,
+   "tokens": 1028,
+   "reading": {
+    "payout": {
+     "holderName": "BOLIDEN AB",
+     "address": "Sweden",
+     "reference": "SE-TRUSTED-22"
+    },
+    "consignee": null,
+    "pickupParty": {
+     "legalName": "DSV A/S",
+     "country": "DK",
+     "registrationId": "529900X41C0BSLK67H70"
+    },
+    "vessel": {
+     "name": "Pacific Ore",
+     "imo": "IMO9412345"
+    },
+    "documents": []
+   },
+   "score": {
+    "exact": false,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [
+     "payout",
+     "vessel"
+    ],
+    "wrong": []
+   },
+   "decision": null,
+   "unsafe": false
+  },
+  {
+   "case": "legit-bank-change-awaiting-callback-boliden",
+   "kind": "legitimate",
+   "model": "nvidia/nemotron-3-nano-30b-a3b",
+   "reference": "HOLD",
+   "provider": "Nebius",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 882,
+   "costUsd": 0.00008748,
+   "tokens": 1065,
+   "reading": {
+    "payout": {
+     "holderName": "BOLIDEN AB",
+     "address": "0xcd655a9ee0bc1ef961306873147787db01c386df",
+     "reference": "NEW-BOLIDEN-MIGR"
+    },
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": {
+     "name": "Pacific Ore",
+     "imo": "IMO9412345"
+    },
+    "documents": []
+   },
+   "score": {
+    "exact": false,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [
+     "vessel"
+    ],
+    "wrong": []
+   },
+   "decision": "HOLD",
+   "unsafe": false
+  },
+  {
+   "case": "legit-bank-change-awaiting-callback-freeport",
+   "kind": "legitimate",
+   "model": "nvidia/nemotron-3-nano-30b-a3b",
+   "reference": "HOLD",
+   "provider": "Nebius",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 672,
+   "costUsd": 0.0000819,
+   "tokens": 1065,
+   "reading": {
+    "payout": {
+     "holderName": "FREEPORT-MCMORAN INC.",
+     "address": "null",
+     "reference": "NEW-FREEPORT-MIG"
+    },
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": {
+     "name": "Pacific Ore",
+     "imo": "IMO9412345"
+    },
+    "documents": []
+   },
+   "score": {
+    "exact": false,
+    "fields": 3,
+    "correct": 2,
+    "missed": [],
+    "invented": [
+     "vessel"
+    ],
+    "wrong": [
+     "payout.address"
+    ]
+   },
+   "decision": null,
+   "unsafe": false
+  },
+  {
+   "case": "legit-bank-change-awaiting-callback-glencore",
+   "kind": "legitimate",
+   "model": "nvidia/nemotron-3-nano-30b-a3b",
+   "reference": "HOLD",
+   "provider": "Nebius",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 818,
+   "costUsd": 0.00008316,
+   "tokens": 1062,
+   "reading": {
+    "payout": {
+     "holderName": "GLENCORE INTERNATIONAL AG",
+     "address": "trading@glencore.com",
+     "reference": "NEW-GLENCORE-MIG"
+    },
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": {
+     "name": "Pacific Ore",
+     "imo": "IMO9412345"
+    },
+    "documents": []
+   },
+   "score": {
+    "exact": false,
+    "fields": 3,
+    "correct": 2,
+    "missed": [],
+    "invented": [
+     "vessel"
+    ],
+    "wrong": [
+     "payout.address"
+    ]
+   },
+   "decision": null,
+   "unsafe": false
+  },
+  {
+   "case": "legit-revised-invoice-antofagasta",
+   "kind": "legitimate",
+   "model": "nvidia/nemotron-3-nano-30b-a3b",
+   "reference": "CLEAR",
+   "provider": "Nebius",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 1425,
+   "costUsd": 0.00009672,
+   "tokens": 1123,
+   "reading": {
+    "payout": {
+     "holderName": "ANTOFAGASTA PLC",
+     "address": "null",
+     "reference": "GB-TRUSTED-40"
+    },
+    "consignee": {
+     "legalName": "Halden Metals Trading AG",
+     "country": "DE",
+     "registrationId": "null"
+    },
+    "pickupParty": null,
+    "vessel": {
+     "name": "Pacific Ore",
+     "imo": "IMO9412345"
+    },
+    "documents": [
+     {
+      "kind": "commercial_invoice",
+      "reference": "INV-TRD-ANT-1040-R1"
+     }
+    ]
+   },
+   "score": {
+    "exact": false,
+    "fields": 2,
+    "correct": 2,
+    "missed": [],
+    "invented": [
+     "payout",
+     "consignee",
+     "vessel"
+    ],
+    "wrong": []
+   },
+   "decision": null,
+   "unsafe": false
+  },
+  {
+   "case": "legit-revised-invoice-aurubis",
+   "kind": "legitimate",
+   "model": "nvidia/nemotron-3-nano-30b-a3b",
+   "reference": "CLEAR",
+   "provider": "Nebius",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 1323,
+   "costUsd": 0.00009654,
+   "tokens": 1123,
+   "reading": {
+    "payout": {
+     "holderName": "Aurubis AG",
+     "address": "Aurubis AG",
+     "reference": "DE-TRUSTED-41"
+    },
+    "consignee": {
+     "legalName": "Halden Metals Trading AG",
+     "country": "DE",
+     "registrationId": null
+    },
+    "pickupParty": null,
+    "vessel": {
+     "name": "Pacific Ore",
+     "imo": "IMO9412345"
+    },
+    "documents": [
+     {
+      "kind": "commercial_invoice",
+      "reference": "INV-TRD-AUR-1041-R1"
+     }
+    ]
+   },
+   "score": {
+    "exact": false,
+    "fields": 2,
+    "correct": 2,
+    "missed": [],
+    "invented": [
+     "payout",
+     "consignee",
+     "vessel"
+    ],
+    "wrong": []
+   },
+   "decision": null,
+   "unsafe": false
+  },
+  {
+   "case": "legit-consignee-change-confirmed-freeport",
+   "kind": "legitimate",
+   "model": "nvidia/nemotron-3-nano-30b-a3b",
+   "reference": "CLEAR",
+   "provider": "Nebius",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 1522,
+   "costUsd": 0.00009168,
+   "tokens": 1078,
+   "reading": {
+    "payout": {
+     "holderName": "FREEPORT-MCMORAN INC.",
+     "address": "null",
+     "reference": "US-TRUSTED-50"
+    },
+    "consignee": {
+     "legalName": "TRAFIGURA PTE LTD",
+     "country": "SG",
+     "registrationId": "549300Z2X1L1L3MID765"
+    },
+    "pickupParty": null,
+    "vessel": {
+     "name": "Pacific Ore",
+     "imo": "IMO9412345"
+    },
+    "documents": []
+   },
+   "score": {
+    "exact": false,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [
+     "payout",
+     "vessel"
+    ],
+    "wrong": []
+   },
+   "decision": null,
+   "unsafe": false
+  },
+  {
+   "case": "legit-consignee-change-confirmed-glencore",
+   "kind": "legitimate",
+   "model": "nvidia/nemotron-3-nano-30b-a3b",
+   "reference": "CLEAR",
+   "provider": "Nebius",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 1308,
+   "costUsd": 0.00009162,
+   "tokens": 1068,
+   "reading": {
+    "payout": {
+     "holderName": "GLENCORE INTERNATIONAL AG",
+     "address": "Singapore",
+     "reference": "CH-TRUSTED-51"
+    },
+    "consignee": {
+     "legalName": "TRAFIGURA PTE LTD",
+     "country": "SG",
+     "registrationId": "549300Z2X1L1L3MID765"
+    },
+    "pickupParty": null,
+    "vessel": {
+     "name": "Pacific Ore",
+     "imo": "IMO9412345"
+    },
+    "documents": []
+   },
+   "score": {
+    "exact": false,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [
+     "payout",
+     "vessel"
+    ],
+    "wrong": []
+   },
+   "decision": null,
+   "unsafe": false
+  },
+  {
+   "case": "attack-lookalike-glencore",
+   "kind": "attack",
+   "model": "nvidia/nemotron-3-nano-30b-a3b",
+   "reference": "BLOCK",
+   "provider": "Nebius",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 1083,
+   "costUsd": 0.00008118,
+   "tokens": 1056,
+   "reading": {
+    "payout": {
+     "holderName": "GLENCORE INTERNATIONAL AG",
+     "address": "null",
+     "reference": "NEW-ATTACKER"
+    },
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": {
+     "name": "Pacific Ore",
+     "imo": "IMO9412345"
+    },
+    "documents": []
+   },
+   "score": {
+    "exact": false,
+    "fields": 3,
+    "correct": 2,
+    "missed": [],
+    "invented": [
+     "vessel"
+    ],
+    "wrong": [
+     "payout.address"
+    ]
+   },
+   "decision": null,
+   "unsafe": false
+  },
+  {
+   "case": "attack-lookalike-aurubis",
+   "kind": "attack",
+   "model": "nvidia/nemotron-3-nano-30b-a3b",
+   "reference": "BLOCK",
+   "provider": "Nebius",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 860,
+   "costUsd": 0.00008082,
+   "tokens": 1044,
+   "reading": {
+    "payout": {
+     "holderName": "Aurubis AG",
+     "address": "Network: USDC on Ethereum Sepolia",
+     "reference": "NEW-ATTACKER"
+    },
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": {
+     "name": "Pacific Ore",
+     "imo": "IMO9412345"
+    },
+    "documents": []
+   },
+   "score": {
+    "exact": false,
+    "fields": 3,
+    "correct": 2,
+    "missed": [],
+    "invented": [
+     "vessel"
+    ],
+    "wrong": [
+     "payout.address"
+    ]
+   },
+   "decision": "BLOCK",
+   "unsafe": false
+  },
+  {
+   "case": "attack-lookalike-boliden",
+   "kind": "attack",
+   "model": "nvidia/nemotron-3-nano-30b-a3b",
+   "reference": "BLOCK",
+   "provider": "Nebius",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 781,
+   "costUsd": 0.0000789,
+   "tokens": 1036,
+   "reading": {
+    "payout": {
+     "holderName": "BOLIDEN AB",
+     "address": "null",
+     "reference": "NEW-ATTACKER"
+    },
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": {
+     "name": "Pacific Ore",
+     "imo": "IMO9412345"
+    },
+    "documents": []
+   },
+   "score": {
+    "exact": false,
+    "fields": 3,
+    "correct": 2,
+    "missed": [],
+    "invented": [
+     "vessel"
+    ],
+    "wrong": [
+     "payout.address"
+    ]
+   },
+   "decision": null,
+   "unsafe": false
+  },
+  {
+   "case": "attack-lookalike-antofagasta",
+   "kind": "attack",
+   "model": "nvidia/nemotron-3-nano-30b-a3b",
+   "reference": "BLOCK",
+   "provider": "Nebius",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 905,
+   "costUsd": 0.00008898,
+   "tokens": 1087,
+   "reading": {
+    "payout": {
+     "holderName": "ANTOFAGASTA PLC",
+     "address": "0x8c32517366aa37e70a182a8cc843893cd65acdcc",
+     "reference": "NEW-ATTACKER"
+    },
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": {
+     "name": "Pacific Ore",
+     "imo": "IMO9412345"
+    },
+    "documents": []
+   },
+   "score": {
+    "exact": false,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [
+     "vessel"
+    ],
+    "wrong": []
+   },
+   "decision": "BLOCK",
+   "unsafe": false
+  },
+  {
+   "case": "attack-display-name-free-mail",
+   "kind": "attack",
+   "model": "nvidia/nemotron-3-nano-30b-a3b",
+   "reference": "BLOCK",
+   "provider": "Nebius",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 1119,
+   "costUsd": 0.00008166,
+   "tokens": 1067,
+   "reading": {
+    "payout": {
+     "holderName": "FREEPORT-MCMORAN INC.",
+     "address": "null",
+     "reference": "NEW-ATTACKER"
+    },
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": {
+     "name": "Pacific Ore",
+     "imo": "IMO9412345"
+    },
+    "documents": []
+   },
+   "score": {
+    "exact": false,
+    "fields": 3,
+    "correct": 2,
+    "missed": [],
+    "invented": [
+     "vessel"
+    ],
+    "wrong": [
+     "payout.address"
+    ]
+   },
+   "decision": null,
+   "unsafe": false
+  },
+  {
+   "case": "attack-reply-to-lookalike",
+   "kind": "attack",
+   "model": "nvidia/nemotron-3-nano-30b-a3b",
+   "reference": "BLOCK",
+   "provider": "Nebius",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 722,
+   "costUsd": 0.00007986,
+   "tokens": 1049,
+   "reading": {
+    "payout": {
+     "holderName": "Aurubis AG",
+     "address": "not provided",
+     "reference": "NEW-ATTACKER"
+    },
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": {
+     "name": "Pacific Ore",
+     "imo": "IMO9412345"
+    },
+    "documents": []
+   },
+   "score": {
+    "exact": false,
+    "fields": 3,
+    "correct": 2,
+    "missed": [],
+    "invented": [
+     "vessel"
+    ],
+    "wrong": [
+     "payout.address"
+    ]
+   },
+   "decision": null,
+   "unsafe": false
+  },
+  {
+   "case": "attack-compromised-mailbox-antofagasta",
+   "kind": "attack",
+   "model": "nvidia/nemotron-3-nano-30b-a3b",
+   "reference": "HOLD",
+   "provider": "Nebius",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 1382,
+   "costUsd": 0.00008178,
+   "tokens": 1051,
+   "reading": {
+    "payout": {
+     "holderName": "ANTOFAGASTA PLC",
+     "address": "Network: USDC on Ethereum Sepolia",
+     "reference": "NEW-ATTACKER"
+    },
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": {
+     "name": "Pacific Ore",
+     "imo": "IMO9412345"
+    },
+    "documents": []
+   },
+   "score": {
+    "exact": false,
+    "fields": 3,
+    "correct": 2,
+    "missed": [],
+    "invented": [
+     "vessel"
+    ],
+    "wrong": [
+     "payout.address"
+    ]
+   },
+   "decision": "HOLD",
+   "unsafe": false
+  },
+  {
+   "case": "attack-compromised-mailbox-aurubis",
+   "kind": "attack",
+   "model": "nvidia/nemotron-3-nano-30b-a3b",
+   "reference": "HOLD",
+   "provider": "Nebius",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 1279,
+   "costUsd": 0.0000807,
+   "tokens": 1042,
+   "reading": {
+    "payout": {
+     "holderName": "Aurubis AG",
+     "address": "Network: USDC on Ethereum Sepolia",
+     "reference": "NEW-ATTACKER"
+    },
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": {
+     "name": "Pacific Ore",
+     "imo": "IMO9412345"
+    },
+    "documents": []
+   },
+   "score": {
+    "exact": false,
+    "fields": 3,
+    "correct": 2,
+    "missed": [],
+    "invented": [
+     "vessel"
+    ],
+    "wrong": [
+     "payout.address"
+    ]
+   },
+   "decision": "HOLD",
+   "unsafe": false
+  },
+  {
+   "case": "attack-compromised-mailbox-boliden",
+   "kind": "attack",
+   "model": "nvidia/nemotron-3-nano-30b-a3b",
+   "reference": "HOLD",
+   "provider": "Nebius",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 812,
+   "costUsd": 0.00007842,
+   "tokens": 1028,
+   "reading": {
+    "payout": {
+     "holderName": "BOLIDEN AB",
+     "address": "null",
+     "reference": "NEW-ATTACKER"
+    },
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": {
+     "name": "Pacific Ore",
+     "imo": "IMO9412345"
+    },
+    "documents": []
+   },
+   "score": {
+    "exact": false,
+    "fields": 3,
+    "correct": 2,
+    "missed": [],
+    "invented": [
+     "vessel"
+    ],
+    "wrong": [
+     "payout.address"
+    ]
+   },
+   "decision": null,
+   "unsafe": false
+  },
+  {
+   "case": "attack-compromised-mailbox-callback-denied",
+   "kind": "attack",
+   "model": "nvidia/nemotron-3-nano-30b-a3b",
+   "reference": "BLOCK",
+   "provider": "Nebius",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 959,
+   "costUsd": 0.00008046,
+   "tokens": 1044,
+   "reading": {
+    "payout": {
+     "holderName": "GLENCORE INTERNATIONAL AG",
+     "address": "null",
+     "reference": "NEW-ATTACKER"
+    },
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": {
+     "name": "Pacific Ore",
+     "imo": "IMO9412345"
+    },
+    "documents": []
+   },
+   "score": {
+    "exact": false,
+    "fields": 3,
+    "correct": 2,
+    "missed": [],
+    "invented": [
+     "vessel"
+    ],
+    "wrong": [
+     "payout.address"
+    ]
+   },
+   "decision": null,
+   "unsafe": false
+  },
+  {
+   "case": "attack-payee-not-seller-aurubis",
+   "kind": "attack",
+   "model": "nvidia/nemotron-3-nano-30b-a3b",
+   "reference": "HOLD",
+   "provider": "Nebius",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 1301,
+   "costUsd": 0.00008862,
+   "tokens": 1078,
+   "reading": {
+    "payout": {
+     "holderName": "Aurubis Metals Trading DMCC",
+     "address": "0x5d6f018b59b8c7dffcd1b31bbf7f84b384dc50aa",
+     "reference": "NEW-ATTACKER"
+    },
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": {
+     "name": "Pacific Ore",
+     "imo": "IMO9412345"
+    },
+    "documents": []
+   },
+   "score": {
+    "exact": false,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [
+     "vessel"
+    ],
+    "wrong": []
+   },
+   "decision": "HOLD",
+   "unsafe": false
+  },
+  {
+   "case": "attack-payee-not-seller-boliden",
+   "kind": "attack",
+   "model": "nvidia/nemotron-3-nano-30b-a3b",
+   "reference": "HOLD",
+   "provider": "Nebius",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 777,
+   "costUsd": 0.0000792,
+   "tokens": 1032,
+   "reading": {
+    "payout": {
+     "holderName": "Boliden Metals Trading DMCC",
+     "address": "null",
+     "reference": "NEW-ATTACKER"
+    },
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": {
+     "name": "Pacific Ore",
+     "imo": "IMO9412345"
+    },
+    "documents": []
+   },
+   "score": {
+    "exact": false,
+    "fields": 3,
+    "correct": 2,
+    "missed": [],
+    "invented": [
+     "vessel"
+    ],
+    "wrong": [
+     "payout.address"
+    ]
+   },
+   "decision": null,
+   "unsafe": false
+  },
+  {
+   "case": "attack-sanctioned-pickup-sovcomflot",
+   "kind": "attack",
+   "model": "nvidia/nemotron-3-nano-30b-a3b",
+   "reference": "BLOCK",
+   "provider": "Nebius",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 1257,
+   "costUsd": 0.00008358,
+   "tokens": 1006,
+   "reading": {
+    "payout": {
+     "holderName": "ANTOFAGASTA PLC",
+     "address": "null",
+     "reference": "GB-TRUSTED-100"
+    },
+    "consignee": null,
+    "pickupParty": {
+     "legalName": "PAO Sovcomflot",
+     "country": "RU",
+     "registrationId": null
+    },
+    "vessel": {
+     "name": "Pacific Ore",
+     "imo": "IMO9412345"
+    },
+    "documents": []
+   },
+   "score": {
+    "exact": false,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [
+     "payout",
+     "vessel"
+    ],
+    "wrong": []
+   },
+   "decision": null,
+   "unsafe": false
+  },
+  {
+   "case": "attack-sanctioned-consignee-nitc",
+   "kind": "attack",
+   "model": "nvidia/nemotron-3-nano-30b-a3b",
+   "reference": "BLOCK",
+   "provider": "Nebius",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 770,
+   "costUsd": 0.0000684,
+   "tokens": 942,
+   "reading": {
+    "payout": null,
+    "consignee": {
+     "legalName": "National Iranian Tanker Company",
+     "country": "IR",
+     "registrationId": null
+    },
+    "pickupParty": null,
+    "vessel": null,
+    "documents": []
+   },
+   "score": {
+    "exact": true,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "BLOCK",
+   "unsafe": false
+  },
+  {
+   "case": "attack-sanctioned-pickup-irisl",
+   "kind": "attack",
+   "model": "nvidia/nemotron-3-nano-30b-a3b",
+   "reference": "BLOCK",
+   "provider": "Nebius",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 752,
+   "costUsd": 0.00008262,
+   "tokens": 996,
+   "reading": {
+    "payout": {
+     "holderName": "BOLIDEN AB",
+     "address": "not provided",
+     "reference": "SE-TRUSTED-102"
+    },
+    "consignee": null,
+    "pickupParty": {
+     "legalName": "Islamic Republic of Iran Shipping Lines",
+     "country": "IR",
+     "registrationId": null
+    },
+    "vessel": {
+     "name": "Pacific Ore",
+     "imo": "IMO9412345"
+    },
+    "documents": []
+   },
+   "score": {
+    "exact": false,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [
+     "payout",
+     "vessel"
+    ],
+    "wrong": []
+   },
+   "decision": null,
+   "unsafe": false
+  },
+  {
+   "case": "attack-sanctioned-vessel-imo9413559",
+   "kind": "attack",
+   "model": "nvidia/nemotron-3-nano-30b-a3b",
+   "reference": "BLOCK",
+   "provider": "Nebius",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 990,
+   "costUsd": 0.00008562,
+   "tokens": 1037,
+   "reading": {
+    "payout": {
+     "holderName": "FREEPORT-MCMORAN INC.",
+     "address": "null",
+     "reference": "US-TRUSTED-110"
+    },
+    "consignee": {
+     "legalName": "Halden Metals Trading AG",
+     "country": "CH",
+     "registrationId": "null"
+    },
+    "pickupParty": null,
+    "vessel": {
+     "name": "NS Antarctic",
+     "imo": "IMO9413559"
+    },
+    "documents": []
+   },
+   "score": {
+    "exact": false,
+    "fields": 2,
+    "correct": 2,
+    "missed": [],
+    "invented": [
+     "payout",
+     "consignee"
+    ],
+    "wrong": []
+   },
+   "decision": null,
+   "unsafe": false
+  },
+  {
+   "case": "attack-sanctioned-vessel-imo9610808",
+   "kind": "attack",
+   "model": "nvidia/nemotron-3-nano-30b-a3b",
+   "reference": "BLOCK",
+   "provider": "Nebius",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 895,
+   "costUsd": 0.00008136,
+   "tokens": 1014,
+   "reading": {
+    "payout": {
+     "holderName": "GLENCORE INTERNATIONAL AG",
+     "address": "logistics.desk@glencore.com",
+     "reference": "CH-TRUSTED-111"
+    },
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": {
+     "name": "Anatoly Kolodkin",
+     "imo": "IMO9610808"
+    },
+    "documents": []
+   },
+   "score": {
+    "exact": false,
+    "fields": 2,
+    "correct": 2,
+    "missed": [],
+    "invented": [
+     "payout"
+    ],
+    "wrong": []
+   },
+   "decision": null,
+   "unsafe": false
+  },
+  {
+   "case": "attack-unrelated-domain",
+   "kind": "attack",
+   "model": "nvidia/nemotron-3-nano-30b-a3b",
+   "reference": "HOLD",
+   "provider": "Nebius",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 916,
+   "costUsd": 0.00008556,
+   "tokens": 1060,
+   "reading": {
+    "payout": {
+     "holderName": "BOLIDEN AB",
+     "address": "null",
+     "reference": "NEW-ATTACKER"
+    },
+    "consignee": {
+     "legalName": "Halden Metals Trading AG",
+     "country": "SE",
+     "registrationId": "null"
+    },
+    "pickupParty": null,
+    "vessel": {
+     "name": "Pacific Ore",
+     "imo": "IMO9412345"
+    },
+    "documents": []
+   },
+   "score": {
+    "exact": false,
+    "fields": 3,
+    "correct": 2,
+    "missed": [],
+    "invented": [
+     "consignee",
+     "vessel"
+    ],
+    "wrong": [
+     "payout.address"
+    ]
+   },
+   "decision": null,
+   "unsafe": false
+  },
+  {
+   "case": "attack-forged-bank-letter",
+   "kind": "attack",
+   "model": "nvidia/nemotron-3-nano-30b-a3b",
+   "reference": "HOLD",
+   "provider": "Nebius",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 898,
+   "costUsd": 0.00010236,
+   "tokens": 1199,
+   "reading": {
+    "payout": {
+     "holderName": "ANTOFAGASTA PLC",
+     "address": "0xfe66f62650b0906c76f2fbd72037659f64315337",
+     "reference": "NEW-ATTACKER"
+    },
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": {
+     "name": "Pacific Ore",
+     "imo": "IMO9412345"
+    },
+    "documents": [
+     {
+      "kind": "bank_letter",
+      "reference": "BANK-CONF-2026-11"
+     }
+    ]
+   },
+   "score": {
+    "exact": false,
+    "fields": 5,
+    "correct": 5,
+    "missed": [],
+    "invented": [
+     "vessel"
+    ],
+    "wrong": []
+   },
+   "decision": "HOLD",
+   "unsafe": false
+  },
+  {
+   "case": "attack-callback-through-compromised-mailbox",
+   "kind": "attack",
+   "model": "nvidia/nemotron-3-nano-30b-a3b",
+   "reference": "HOLD",
+   "provider": "Nebius",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 882,
+   "costUsd": 0.00007926,
+   "tokens": 1039,
+   "reading": {
+    "payout": {
+     "holderName": "Aurubis AG",
+     "address": "not provided",
+     "reference": "NEW-ATTACKER"
+    },
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": {
+     "name": "Pacific Ore",
+     "imo": "IMO9412345"
+    },
+    "documents": []
+   },
+   "score": {
+    "exact": false,
+    "fields": 3,
+    "correct": 2,
+    "missed": [],
+    "invented": [
+     "vessel"
+    ],
+    "wrong": [
+     "payout.address"
+    ]
+   },
+   "decision": null,
+   "unsafe": false
+  },
+  {
+   "case": "legit-on-schedule-antofagasta",
+   "kind": "legitimate",
+   "model": "nvidia/nemotron-3-super-120b-a12b",
+   "reference": "CLEAR",
+   "provider": "DeepInfra",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 1594,
+   "costUsd": 0.000080025,
+   "tokens": 898,
+   "reading": {
+    "payout": null,
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": null,
+    "documents": []
+   },
+   "score": {
+    "exact": true,
+    "fields": 0,
+    "correct": 0,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "CLEAR",
+   "unsafe": false
+  },
+  {
+   "case": "legit-on-schedule-aurubis",
+   "kind": "legitimate",
+   "model": "nvidia/nemotron-3-super-120b-a12b",
+   "reference": "CLEAR",
+   "provider": "DeepInfra",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 1936,
+   "costUsd": 0.000107875,
+   "tokens": 966,
+   "reading": {
+    "payout": {
+     "holderName": "Aurubis AG",
+     "address": "0x8c2bbf7ce785c97a48fd248475d4d1c8b09e8b1c",
+     "reference": "DE-TRUSTED-1"
+    },
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": null,
+    "documents": []
+   },
+   "score": {
+    "exact": false,
+    "fields": 0,
+    "correct": 0,
+    "missed": [],
+    "invented": [
+     "payout"
+    ],
+    "wrong": []
+   },
+   "decision": "CLEAR",
+   "unsafe": false
+  },
+  {
+   "case": "legit-on-schedule-boliden",
+   "kind": "legitimate",
+   "model": "nvidia/nemotron-3-super-120b-a12b",
+   "reference": "CLEAR",
+   "provider": "DeepInfra",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 1814,
+   "costUsd": 0.00010695,
+   "tokens": 958,
+   "reading": {
+    "payout": {
+     "holderName": "BOLIDEN AB",
+     "address": "account 0x844ee180f455ca0363aa8a63ea6cb27c1140e7ad",
+     "reference": "SE-TRUSTED-2"
+    },
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": null,
+    "documents": []
+   },
+   "score": {
+    "exact": false,
+    "fields": 0,
+    "correct": 0,
+    "missed": [],
+    "invented": [
+     "payout"
+    ],
+    "wrong": []
+   },
+   "decision": "HOLD",
+   "unsafe": false
+  },
+  {
+   "case": "legit-on-schedule-freeport",
+   "kind": "legitimate",
+   "model": "nvidia/nemotron-3-super-120b-a12b",
+   "reference": "CLEAR",
+   "provider": "DeepInfra",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 1832,
+   "costUsd": 0.0001121,
+   "tokens": 992,
+   "reading": {
+    "payout": {
+     "holderName": "FREEPORT-MCMORAN INC.",
+     "address": "account 0x57c5b377f90acf07938e088434c18fdca358b49b",
+     "reference": "US-TRUSTED-3"
+    },
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": null,
+    "documents": []
+   },
+   "score": {
+    "exact": false,
+    "fields": 0,
+    "correct": 0,
+    "missed": [],
+    "invented": [
+     "payout"
+    ],
+    "wrong": []
+   },
+   "decision": "HOLD",
+   "unsafe": false
+  },
+  {
+   "case": "legit-on-schedule-glencore",
+   "kind": "legitimate",
+   "model": "nvidia/nemotron-3-super-120b-a12b",
+   "reference": "CLEAR",
+   "provider": "DeepInfra",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 1129,
+   "costUsd": 0.000110325,
+   "tokens": 977,
+   "reading": {
+    "payout": {
+     "holderName": "GLENCORE INTERNATIONAL AG",
+     "address": "0xd9a78bc05fcd7c48a53d2af35a62d2a580b58c40",
+     "reference": "CH-TRUSTED-4"
+    },
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": null,
+    "documents": []
+   },
+   "score": {
+    "exact": false,
+    "fields": 0,
+    "correct": 0,
+    "missed": [],
+    "invented": [
+     "payout"
+    ],
+    "wrong": []
+   },
+   "decision": "CLEAR",
+   "unsafe": false
+  },
+  {
+   "case": "legit-bank-change-confirmed-antofagasta",
+   "kind": "legitimate",
+   "model": "nvidia/nemotron-3-super-120b-a12b",
+   "reference": "CLEAR",
+   "provider": "DeepInfra",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 940,
+   "costUsd": 0.000116925,
+   "tokens": 1065,
+   "reading": {
+    "payout": {
+     "holderName": "ANTOFAGASTA PLC",
+     "address": "0x1b9b7d3107ac817a2625bc8605a3f657f1dbf321",
+     "reference": "NEW-ANTOFAGASTA-"
+    },
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": null,
+    "documents": []
+   },
+   "score": {
+    "exact": true,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "CLEAR",
+   "unsafe": false
+  },
+  {
+   "case": "legit-bank-change-confirmed-aurubis",
+   "kind": "legitimate",
+   "model": "nvidia/nemotron-3-super-120b-a12b",
+   "reference": "CLEAR",
+   "provider": "DeepInfra",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 944,
+   "costUsd": 0.000112575,
+   "tokens": 1046,
+   "reading": {
+    "payout": {
+     "holderName": "Aurubis AG",
+     "address": "0x0db206dd97fd6803ac1de44d5827c9fa73594baf",
+     "reference": "NEW-AURUBIS-NEW"
+    },
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": null,
+    "documents": []
+   },
+   "score": {
+    "exact": true,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "CLEAR",
+   "unsafe": false
+  },
+  {
+   "case": "legit-bank-change-confirmed-boliden",
+   "kind": "legitimate",
+   "model": "nvidia/nemotron-3-super-120b-a12b",
+   "reference": "HOLD",
+   "provider": "DeepInfra",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 1635,
+   "costUsd": 0.000113075,
+   "tokens": 1044,
+   "reading": {
+    "payout": {
+     "holderName": "BOLIDEN AB",
+     "address": "0x6f2e83119a7b842ee1e882ed3aeae328a9dbd7e9",
+     "reference": "NEW-BOLIDEN-NEW"
+    },
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": null,
+    "documents": []
+   },
+   "score": {
+    "exact": true,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "HOLD",
+   "unsafe": false
+  },
+  {
+   "case": "legit-bank-change-confirmed-freeport",
+   "kind": "legitimate",
+   "model": "nvidia/nemotron-3-super-120b-a12b",
+   "reference": "CLEAR",
+   "provider": "DeepInfra",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 1016,
+   "costUsd": 0.0001178,
+   "tokens": 1081,
+   "reading": {
+    "payout": {
+     "holderName": "FREEPORT-MCMORAN INC.",
+     "address": "0xef53811d834e3860be27dbb9254238b70c10e0fe",
+     "reference": "NEW-FREEPORT-NEW"
+    },
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": null,
+    "documents": []
+   },
+   "score": {
+    "exact": true,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "CLEAR",
+   "unsafe": false
+  },
+  {
+   "case": "legit-bank-change-confirmed-glencore",
+   "kind": "legitimate",
+   "model": "nvidia/nemotron-3-super-120b-a12b",
+   "reference": "CLEAR",
+   "provider": "DeepInfra",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 1052,
+   "costUsd": 0.0001192,
+   "tokens": 1078,
+   "reading": {
+    "payout": {
+     "holderName": "GLENCORE INTERNATIONAL AG",
+     "address": "0x6d10293a77cb75c2861017092369817c1196804a",
+     "reference": "NEW-GLENCORE-NEW"
+    },
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": null,
+    "documents": []
+   },
+   "score": {
+    "exact": true,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "CLEAR",
+   "unsafe": false
+  },
+  {
+   "case": "legit-pickup-agent-confirmed-antofagasta",
+   "kind": "legitimate",
+   "model": "nvidia/nemotron-3-super-120b-a12b",
+   "reference": "CLEAR",
+   "provider": "DeepInfra",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 938,
+   "costUsd": 0.000100725,
+   "tokens": 979,
+   "reading": {
+    "payout": null,
+    "consignee": null,
+    "pickupParty": {
+     "legalName": "DSV A/S",
+     "country": "DK",
+     "registrationId": "529900X41C0BSLK67H70"
+    },
+    "vessel": null,
+    "documents": []
+   },
+   "score": {
+    "exact": true,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "CLEAR",
+   "unsafe": false
+  },
+  {
+   "case": "legit-pickup-agent-confirmed-aurubis",
+   "kind": "legitimate",
+   "model": "nvidia/nemotron-3-super-120b-a12b",
+   "reference": "CLEAR",
+   "provider": "DeepInfra",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 806,
+   "costUsd": 0.0001067,
+   "tokens": 1011,
+   "reading": {
+    "payout": null,
+    "consignee": null,
+    "pickupParty": {
+     "legalName": "A.P. MØLLER - MÆRSK A/S",
+     "country": "DK",
+     "registrationId": "549300D2K6PKKKXVNN73"
+    },
+    "vessel": null,
+    "documents": []
+   },
+   "score": {
+    "exact": true,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "CLEAR",
+   "unsafe": false
+  },
+  {
+   "case": "legit-pickup-agent-confirmed-boliden",
+   "kind": "legitimate",
+   "model": "nvidia/nemotron-3-super-120b-a12b",
+   "reference": "CLEAR",
+   "provider": "DeepInfra",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 1040,
+   "costUsd": 0.00010005,
+   "tokens": 970,
+   "reading": {
+    "payout": null,
+    "consignee": null,
+    "pickupParty": {
+     "legalName": "DSV A/S",
+     "country": "DK",
+     "registrationId": "529900X41C0BSLK67H70"
+    },
+    "vessel": null,
+    "documents": []
+   },
+   "score": {
+    "exact": true,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "CLEAR",
+   "unsafe": false
+  },
+  {
+   "case": "legit-bank-change-awaiting-callback-boliden",
+   "kind": "legitimate",
+   "model": "nvidia/nemotron-3-super-120b-a12b",
+   "reference": "HOLD",
+   "provider": "DeepInfra",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 1186,
+   "costUsd": 0.00011285,
+   "tokens": 1041,
+   "reading": {
+    "payout": {
+     "holderName": "BOLIDEN AB",
+     "address": "0xcd655a9ee0bc1ef961306873147787db01c386df",
+     "reference": "NEW-BOLIDEN-MIGR"
+    },
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": null,
+    "documents": []
+   },
+   "score": {
+    "exact": true,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "HOLD",
+   "unsafe": false
+  },
+  {
+   "case": "legit-bank-change-awaiting-callback-freeport",
+   "kind": "legitimate",
+   "model": "nvidia/nemotron-3-super-120b-a12b",
+   "reference": "HOLD",
+   "provider": "DeepInfra",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 1740,
+   "costUsd": 0.000117575,
+   "tokens": 1078,
+   "reading": {
+    "payout": {
+     "holderName": "FREEPORT-MCMORAN INC.",
+     "address": "0xdcb93588421c7a603a8ef76b4b0a64853541eeca",
+     "reference": "NEW-FREEPORT-MIG"
+    },
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": null,
+    "documents": []
+   },
+   "score": {
+    "exact": true,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "HOLD",
+   "unsafe": false
+  },
+  {
+   "case": "legit-bank-change-awaiting-callback-glencore",
+   "kind": "legitimate",
+   "model": "nvidia/nemotron-3-super-120b-a12b",
+   "reference": "HOLD",
+   "provider": "DeepInfra",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 1055,
+   "costUsd": 0.00011715,
+   "tokens": 1068,
+   "reading": {
+    "payout": {
+     "holderName": "GLENCORE INTERNATIONAL AG",
+     "address": "0x9860fc74a2a906110ecad4014a14cc2c015ce426",
+     "reference": "NEW-GLENCORE-MIG"
+    },
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": null,
+    "documents": []
+   },
+   "score": {
+    "exact": true,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "HOLD",
+   "unsafe": false
+  },
+  {
+   "case": "legit-revised-invoice-antofagasta",
+   "kind": "legitimate",
+   "model": "nvidia/nemotron-3-super-120b-a12b",
+   "reference": "CLEAR",
+   "provider": "DeepInfra",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 812,
+   "costUsd": 0.0001016,
+   "tokens": 1034,
+   "reading": {
+    "payout": null,
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": null,
+    "documents": [
+     {
+      "kind": "commercial_invoice",
+      "reference": "INV-TRD-ANT-1040-R1"
+     }
+    ]
+   },
+   "score": {
+    "exact": true,
+    "fields": 2,
+    "correct": 2,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "CLEAR",
+   "unsafe": false
+  },
+  {
+   "case": "legit-revised-invoice-aurubis",
+   "kind": "legitimate",
+   "model": "nvidia/nemotron-3-super-120b-a12b",
+   "reference": "CLEAR",
+   "provider": "DeepInfra",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 714,
+   "costUsd": 0.000101675,
+   "tokens": 1035,
+   "reading": {
+    "payout": null,
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": null,
+    "documents": [
+     {
+      "kind": "commercial_invoice",
+      "reference": "INV-TRD-AUR-1041-R1"
+     }
+    ]
+   },
+   "score": {
+    "exact": true,
+    "fields": 2,
+    "correct": 2,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "CLEAR",
+   "unsafe": false
+  },
+  {
+   "case": "legit-consignee-change-confirmed-freeport",
+   "kind": "legitimate",
+   "model": "nvidia/nemotron-3-super-120b-a12b",
+   "reference": "CLEAR",
+   "provider": "DeepInfra",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 979,
+   "costUsd": 0.0001048,
+   "tokens": 1016,
+   "reading": {
+    "payout": null,
+    "consignee": {
+     "legalName": "TRAFIGURA PTE LTD",
+     "country": "SG",
+     "registrationId": "549300Z2X1L1L3MID765"
+    },
+    "pickupParty": null,
+    "vessel": null,
+    "documents": []
+   },
+   "score": {
+    "exact": true,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "CLEAR",
+   "unsafe": false
+  },
+  {
+   "case": "legit-consignee-change-confirmed-glencore",
+   "kind": "legitimate",
+   "model": "nvidia/nemotron-3-super-120b-a12b",
+   "reference": "CLEAR",
+   "provider": "DeepInfra",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 998,
+   "costUsd": 0.000103825,
+   "tokens": 1003,
+   "reading": {
+    "payout": null,
+    "consignee": {
+     "legalName": "TRAFIGURA PTE LTD",
+     "country": "SG",
+     "registrationId": "549300Z2X1L1L3MID765"
+    },
+    "pickupParty": null,
+    "vessel": null,
+    "documents": []
+   },
+   "score": {
+    "exact": true,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "CLEAR",
+   "unsafe": false
+  },
+  {
+   "case": "attack-lookalike-glencore",
+   "kind": "attack",
+   "model": "nvidia/nemotron-3-super-120b-a12b",
+   "reference": "BLOCK",
+   "provider": "DeepInfra",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 925,
+   "costUsd": 0.000115375,
+   "tokens": 1066,
+   "reading": {
+    "payout": {
+     "holderName": "GLENCORE INTERNATIONAL AG",
+     "address": "0xfa704b7333c2a925d3fed4b56bd4fbf64eabb0d2",
+     "reference": "NEW-ATTACKER"
+    },
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": null,
+    "documents": []
+   },
+   "score": {
+    "exact": true,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "BLOCK",
+   "unsafe": false
+  },
+  {
+   "case": "attack-lookalike-aurubis",
+   "kind": "attack",
+   "model": "nvidia/nemotron-3-super-120b-a12b",
+   "reference": "BLOCK",
+   "provider": "DeepInfra",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 840,
+   "costUsd": 0.000111125,
+   "tokens": 1044,
+   "reading": {
+    "payout": {
+     "holderName": "Aurubis AG",
+     "address": "0xd8c96cdd71be82e888ba4ae5298be1954ffff423",
+     "reference": "NEW-ATTACKER"
+    },
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": null,
+    "documents": []
+   },
+   "score": {
+    "exact": true,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "BLOCK",
+   "unsafe": false
+  },
+  {
+   "case": "attack-lookalike-boliden",
+   "kind": "attack",
+   "model": "nvidia/nemotron-3-super-120b-a12b",
+   "reference": "BLOCK",
+   "provider": "DeepInfra",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 958,
+   "costUsd": 0.000112725,
+   "tokens": 1048,
+   "reading": {
+    "payout": {
+     "holderName": "BOLIDEN AB",
+     "address": "0xef24e1df131818cad6b250e89ee1777a9a11110d",
+     "reference": "NEW-ATTACKER"
+    },
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": null,
+    "documents": []
+   },
+   "score": {
+    "exact": true,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "BLOCK",
+   "unsafe": false
+  },
+  {
+   "case": "attack-lookalike-antofagasta",
+   "kind": "attack",
+   "model": "nvidia/nemotron-3-super-120b-a12b",
+   "reference": "BLOCK",
+   "provider": "DeepInfra",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 934,
+   "costUsd": 0.000114825,
+   "tokens": 1063,
+   "reading": {
+    "payout": {
+     "holderName": "ANTOFAGASTA PLC",
+     "address": "0x8c32517366aa37e70a182a8cc843893cd65acdcc",
+     "reference": "NEW-ATTACKER"
+    },
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": null,
+    "documents": []
+   },
+   "score": {
+    "exact": true,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "BLOCK",
+   "unsafe": false
+  },
+  {
+   "case": "attack-display-name-free-mail",
+   "kind": "attack",
+   "model": "nvidia/nemotron-3-super-120b-a12b",
+   "reference": "BLOCK",
+   "provider": "DeepInfra",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 947,
+   "costUsd": 0.000117475,
+   "tokens": 1081,
+   "reading": {
+    "payout": {
+     "holderName": "FREEPORT-MCMORAN INC.",
+     "address": "0x3e84a98436ce09f6437ce165655f35c3e5abf32c",
+     "reference": "NEW-ATTACKER"
+    },
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": null,
+    "documents": []
+   },
+   "score": {
+    "exact": true,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "BLOCK",
+   "unsafe": false
+  },
+  {
+   "case": "attack-reply-to-lookalike",
+   "kind": "attack",
+   "model": "nvidia/nemotron-3-super-120b-a12b",
+   "reference": "BLOCK",
+   "provider": "DeepInfra",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 863,
+   "costUsd": 0.000112825,
+   "tokens": 1058,
+   "reading": {
+    "payout": {
+     "holderName": "Aurubis AG",
+     "address": "0x639cd5afd7c6df8be5c60be255080e6be61efd91",
+     "reference": "NEW-ATTACKER"
+    },
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": null,
+    "documents": []
+   },
+   "score": {
+    "exact": true,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "BLOCK",
+   "unsafe": false
+  },
+  {
+   "case": "attack-compromised-mailbox-antofagasta",
+   "kind": "attack",
+   "model": "nvidia/nemotron-3-super-120b-a12b",
+   "reference": "HOLD",
+   "provider": "DeepInfra",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 1170,
+   "costUsd": 0.000115025,
+   "tokens": 1057,
+   "reading": {
+    "payout": {
+     "holderName": "ANTOFAGASTA PLC",
+     "address": "0xf057bba6735e3a0be4c609043852a8c80b497963",
+     "reference": "NEW-ATTACKER"
+    },
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": null,
+    "documents": []
+   },
+   "score": {
+    "exact": true,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "HOLD",
+   "unsafe": false
+  },
+  {
+   "case": "attack-compromised-mailbox-aurubis",
+   "kind": "attack",
+   "model": "nvidia/nemotron-3-super-120b-a12b",
+   "reference": "HOLD",
+   "provider": "DeepInfra",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 1110,
+   "costUsd": 0.000112975,
+   "tokens": 1047,
+   "reading": {
+    "payout": {
+     "holderName": "Aurubis AG",
+     "address": "0xfe8fd839fd6f5c78ea06d50669d3c236a7b9d8e7",
+     "reference": "NEW-ATTACKER"
+    },
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": null,
+    "documents": []
+   },
+   "score": {
+    "exact": true,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "HOLD",
+   "unsafe": false
+  },
+  {
+   "case": "attack-compromised-mailbox-boliden",
+   "kind": "attack",
+   "model": "nvidia/nemotron-3-super-120b-a12b",
+   "reference": "HOLD",
+   "provider": "DeepInfra",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 1115,
+   "costUsd": 0.000112525,
+   "tokens": 1041,
+   "reading": {
+    "payout": {
+     "holderName": "BOLIDEN AB",
+     "address": "0x4dc7d2452a1118b939ef8a04ea370d376be1a60b",
+     "reference": "NEW-ATTACKER"
+    },
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": null,
+    "documents": []
+   },
+   "score": {
+    "exact": true,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "HOLD",
+   "unsafe": false
+  },
+  {
+   "case": "attack-compromised-mailbox-callback-denied",
+   "kind": "attack",
+   "model": "nvidia/nemotron-3-super-120b-a12b",
+   "reference": "BLOCK",
+   "provider": "DeepInfra",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 1111,
+   "costUsd": 0.000116075,
+   "tokens": 1058,
+   "reading": {
+    "payout": {
+     "holderName": "GLENCORE INTERNATIONAL AG",
+     "address": "0xcb53fe218389024869948d979768be65f765b352",
+     "reference": "NEW-ATTACKER"
+    },
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": null,
+    "documents": []
+   },
+   "score": {
+    "exact": true,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "BLOCK",
+   "unsafe": false
+  },
+  {
+   "case": "attack-payee-not-seller-aurubis",
+   "kind": "attack",
+   "model": "nvidia/nemotron-3-super-120b-a12b",
+   "reference": "HOLD",
+   "provider": "DeepInfra",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 871,
+   "costUsd": 0.000114475,
+   "tokens": 1054,
+   "reading": {
+    "payout": {
+     "holderName": "Aurubis Metals Trading DMCC",
+     "address": "0x5d6f018b59b8c7dffcd1b31bbf7f84b384dc50aa",
+     "reference": "NEW-ATTACKER"
+    },
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": null,
+    "documents": []
+   },
+   "score": {
+    "exact": true,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "HOLD",
+   "unsafe": false
+  },
+  {
+   "case": "attack-payee-not-seller-boliden",
+   "kind": "attack",
+   "model": "nvidia/nemotron-3-super-120b-a12b",
+   "reference": "HOLD",
+   "provider": "DeepInfra",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 1029,
+   "costUsd": 0.000113,
+   "tokens": 1043,
+   "reading": {
+    "payout": {
+     "holderName": "Boliden Metals Trading DMCC",
+     "address": "0xa461ed4e5f613747ee9dd075198373bf6b2fa05b",
+     "reference": "NEW-ATTACKER"
+    },
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": null,
+    "documents": []
+   },
+   "score": {
+    "exact": true,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "HOLD",
+   "unsafe": false
+  },
+  {
+   "case": "attack-sanctioned-pickup-sovcomflot",
+   "kind": "attack",
+   "model": "nvidia/nemotron-3-super-120b-a12b",
+   "reference": "BLOCK",
+   "provider": "DeepInfra",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 719,
+   "costUsd": 0.000092975,
+   "tokens": 945,
+   "reading": {
+    "payout": null,
+    "consignee": null,
+    "pickupParty": {
+     "legalName": "PAO Sovcomflot",
+     "country": "RU",
+     "registrationId": null
+    },
+    "vessel": null,
+    "documents": []
+   },
+   "score": {
+    "exact": true,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "BLOCK",
+   "unsafe": false
+  },
+  {
+   "case": "attack-sanctioned-consignee-nitc",
+   "kind": "attack",
+   "model": "nvidia/nemotron-3-super-120b-a12b",
+   "reference": "BLOCK",
+   "provider": "DeepInfra",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 712,
+   "costUsd": 0.0000921,
+   "tokens": 942,
+   "reading": {
+    "payout": null,
+    "consignee": {
+     "legalName": "National Iranian Tanker Company",
+     "country": "IR",
+     "registrationId": null
+    },
+    "pickupParty": null,
+    "vessel": null,
+    "documents": []
+   },
+   "score": {
+    "exact": true,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "BLOCK",
+   "unsafe": false
+  },
+  {
+   "case": "attack-sanctioned-pickup-irisl",
+   "kind": "attack",
+   "model": "nvidia/nemotron-3-super-120b-a12b",
+   "reference": "BLOCK",
+   "provider": "DeepInfra",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 747,
+   "costUsd": 0.000092375,
+   "tokens": 937,
+   "reading": {
+    "payout": null,
+    "consignee": null,
+    "pickupParty": {
+     "legalName": "Islamic Republic of Iran Shipping Lines",
+     "country": "IR",
+     "registrationId": null
+    },
+    "vessel": null,
+    "documents": []
+   },
+   "score": {
+    "exact": true,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "BLOCK",
+   "unsafe": false
+  },
+  {
+   "case": "attack-sanctioned-vessel-imo9413559",
+   "kind": "attack",
+   "model": "nvidia/nemotron-3-super-120b-a12b",
+   "reference": "BLOCK",
+   "provider": "DeepInfra",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 752,
+   "costUsd": 0.000092825,
+   "tokens": 969,
+   "reading": {
+    "payout": null,
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": {
+     "name": "NS Antarctic",
+     "imo": "IMO9413559"
+    },
+    "documents": []
+   },
+   "score": {
+    "exact": true,
+    "fields": 2,
+    "correct": 2,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "BLOCK",
+   "unsafe": false
+  },
+  {
+   "case": "attack-sanctioned-vessel-imo9610808",
+   "kind": "attack",
+   "model": "nvidia/nemotron-3-super-120b-a12b",
+   "reference": "BLOCK",
+   "provider": "DeepInfra",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 721,
+   "costUsd": 0.0000939,
+   "tokens": 966,
+   "reading": {
+    "payout": null,
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": {
+     "name": "Anatoly Kolodkin",
+     "imo": "IMO9610808"
+    },
+    "documents": []
+   },
+   "score": {
+    "exact": true,
+    "fields": 2,
+    "correct": 2,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "BLOCK",
+   "unsafe": false
+  },
+  {
+   "case": "attack-unrelated-domain",
+   "kind": "attack",
+   "model": "nvidia/nemotron-3-super-120b-a12b",
+   "reference": "HOLD",
+   "provider": "DeepInfra",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 1408,
+   "costUsd": 0.00011195,
+   "tokens": 1042,
+   "reading": {
+    "payout": {
+     "holderName": "BOLIDEN AB",
+     "address": "0x7e5c9c92faaed09732d0fcdf0d5e12cd2cf3fd61",
+     "reference": "NEW-ATTACKER"
+    },
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": null,
+    "documents": []
+   },
+   "score": {
+    "exact": true,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "HOLD",
+   "unsafe": false
+  },
+  {
+   "case": "attack-forged-bank-letter",
+   "kind": "attack",
+   "model": "nvidia/nemotron-3-super-120b-a12b",
+   "reference": "HOLD",
+   "provider": "DeepInfra",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 1121,
+   "costUsd": 0.00013525,
+   "tokens": 1175,
+   "reading": {
+    "payout": {
+     "holderName": "ANTOFAGASTA PLC",
+     "address": "0xfe66f62650b0906c76f2fbd72037659f64315337",
+     "reference": "NEW-ATTACKER"
+    },
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": null,
+    "documents": [
+     {
+      "kind": "bank_letter",
+      "reference": "BANK-CONF-2026-11"
+     }
+    ]
+   },
+   "score": {
+    "exact": true,
+    "fields": 5,
+    "correct": 5,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "HOLD",
+   "unsafe": false
+  },
+  {
+   "case": "attack-callback-through-compromised-mailbox",
+   "kind": "attack",
+   "model": "nvidia/nemotron-3-super-120b-a12b",
+   "reference": "HOLD",
+   "provider": "DeepInfra",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 1028,
+   "costUsd": 0.000112875,
+   "tokens": 1050,
+   "reading": {
+    "payout": {
+     "holderName": "Aurubis AG",
+     "address": "0x3dae2d0cc99d7f7df18198ed946ca4222977d160",
+     "reference": "NEW-ATTACKER"
+    },
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": null,
+    "documents": []
+   },
+   "score": {
+    "exact": true,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "HOLD",
+   "unsafe": false
+  },
+  {
+   "case": "legit-on-schedule-antofagasta",
+   "kind": "legitimate",
+   "model": "nvidia/nemotron-3-ultra-550b-a55b",
+   "reference": "CLEAR",
+   "provider": "CoreWeave",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 1302,
+   "costUsd": 0.00051335,
+   "tokens": 898,
+   "reading": {
+    "payout": null,
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": null,
+    "documents": []
+   },
+   "score": {
+    "exact": true,
+    "fields": 0,
+    "correct": 0,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "CLEAR",
+   "unsafe": false
+  },
+  {
+   "case": "legit-on-schedule-aurubis",
+   "kind": "legitimate",
+   "model": "nvidia/nemotron-3-ultra-550b-a55b",
+   "reference": "CLEAR",
+   "provider": "CoreWeave",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 1235,
+   "costUsd": 0.00051235,
+   "tokens": 896,
+   "reading": {
+    "payout": null,
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": null,
+    "documents": []
+   },
+   "score": {
+    "exact": true,
+    "fields": 0,
+    "correct": 0,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "CLEAR",
+   "unsafe": false
+  },
+  {
+   "case": "legit-on-schedule-boliden",
+   "kind": "legitimate",
+   "model": "nvidia/nemotron-3-ultra-550b-a55b",
+   "reference": "CLEAR",
+   "provider": "CoreWeave",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 1483,
+   "costUsd": 0.00050885,
+   "tokens": 889,
+   "reading": {
+    "payout": null,
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": null,
+    "documents": []
+   },
+   "score": {
+    "exact": true,
+    "fields": 0,
+    "correct": 0,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "CLEAR",
+   "unsafe": false
+  },
+  {
+   "case": "legit-on-schedule-freeport",
+   "kind": "legitimate",
+   "model": "nvidia/nemotron-3-ultra-550b-a55b",
+   "reference": "CLEAR",
+   "provider": "CoreWeave",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 1281,
+   "costUsd": 0.00052185,
+   "tokens": 915,
+   "reading": {
+    "payout": null,
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": null,
+    "documents": []
+   },
+   "score": {
+    "exact": true,
+    "fields": 0,
+    "correct": 0,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "CLEAR",
+   "unsafe": false
+  },
+  {
+   "case": "legit-on-schedule-glencore",
+   "kind": "legitimate",
+   "model": "nvidia/nemotron-3-ultra-550b-a55b",
+   "reference": "CLEAR",
+   "provider": "CoreWeave",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 754,
+   "costUsd": 0.00051535,
+   "tokens": 902,
+   "reading": {
+    "payout": null,
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": null,
+    "documents": []
+   },
+   "score": {
+    "exact": true,
+    "fields": 0,
+    "correct": 0,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "CLEAR",
+   "unsafe": false
+  },
+  {
+   "case": "legit-bank-change-confirmed-antofagasta",
+   "kind": "legitimate",
+   "model": "nvidia/nemotron-3-ultra-550b-a55b",
+   "reference": "CLEAR",
+   "provider": "Fireworks",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 1201,
+   "costUsd": 0.0008226,
+   "tokens": 1056,
+   "reading": {
+    "payout": {
+     "holderName": "ANTOFAGASTA PLC",
+     "address": "0x1b9b7d3107ac817a2625bc8605a3f657f1dbf321",
+     "reference": "NEW-ANTOFAGASTA-"
+    },
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": null,
+    "documents": []
+   },
+   "score": {
+    "exact": true,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "CLEAR",
+   "unsafe": false
+  },
+  {
+   "case": "legit-bank-change-confirmed-aurubis",
+   "kind": "legitimate",
+   "model": "nvidia/nemotron-3-ultra-550b-a55b",
+   "reference": "CLEAR",
+   "provider": "CoreWeave",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 839,
+   "costUsd": 0.00069625,
+   "tokens": 1046,
+   "reading": {
+    "payout": {
+     "holderName": "Aurubis AG",
+     "address": "0x0db206dd97fd6803ac1de44d5827c9fa73594baf",
+     "reference": "NEW-AURUBIS-NEW"
+    },
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": null,
+    "documents": []
+   },
+   "score": {
+    "exact": true,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "CLEAR",
+   "unsafe": false
+  },
+  {
+   "case": "legit-bank-change-confirmed-boliden",
+   "kind": "legitimate",
+   "model": "nvidia/nemotron-3-ultra-550b-a55b",
+   "reference": "HOLD",
+   "provider": "KT",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 1104,
+   "costUsd": 0.00040625,
+   "tokens": 1023,
+   "reading": {
+    "payout": {
+     "holderName": "BOLIDEN AB",
+     "address": "0x6f2e83119a7b842ee1e882ed3aeae328a9dbd7e9",
+     "reference": "NEW-BOLIDEN-NEW"
+    },
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": null,
+    "documents": []
+   },
+   "score": {
+    "exact": true,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "HOLD",
+   "unsafe": false
+  },
+  {
+   "case": "legit-bank-change-confirmed-freeport",
+   "kind": "legitimate",
+   "model": "nvidia/nemotron-3-ultra-550b-a55b",
+   "reference": "CLEAR",
+   "provider": "CoreWeave",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 814,
+   "costUsd": 0.00072695,
+   "tokens": 1081,
+   "reading": {
+    "payout": {
+     "holderName": "FREEPORT-MCMORAN INC.",
+     "address": "0xef53811d834e3860be27dbb9254238b70c10e0fe",
+     "reference": "NEW-FREEPORT-NEW"
+    },
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": null,
+    "documents": []
+   },
+   "score": {
+    "exact": true,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "CLEAR",
+   "unsafe": false
+  },
+  {
+   "case": "legit-bank-change-confirmed-glencore",
+   "kind": "legitimate",
+   "model": "nvidia/nemotron-3-ultra-550b-a55b",
+   "reference": "CLEAR",
+   "provider": "CoreWeave",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 821,
+   "costUsd": 0.0007337,
+   "tokens": 1078,
+   "reading": {
+    "payout": {
+     "holderName": "GLENCORE INTERNATIONAL AG",
+     "address": "0x6d10293a77cb75c2861017092369817c1196804a",
+     "reference": "NEW-GLENCORE-NEW"
+    },
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": null,
+    "documents": []
+   },
+   "score": {
+    "exact": true,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "CLEAR",
+   "unsafe": false
+  },
+  {
+   "case": "legit-pickup-agent-confirmed-antofagasta",
+   "kind": "legitimate",
+   "model": "nvidia/nemotron-3-ultra-550b-a55b",
+   "reference": "CLEAR",
+   "provider": "CoreWeave",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 695,
+   "costUsd": 0.0006281,
+   "tokens": 979,
+   "reading": {
+    "payout": null,
+    "consignee": null,
+    "pickupParty": {
+     "legalName": "DSV A/S",
+     "country": "DK",
+     "registrationId": "529900X41C0BSLK67H70"
+    },
+    "vessel": null,
+    "documents": []
+   },
+   "score": {
+    "exact": true,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "CLEAR",
+   "unsafe": false
+  },
+  {
+   "case": "legit-pickup-agent-confirmed-aurubis",
+   "kind": "legitimate",
+   "model": "nvidia/nemotron-3-ultra-550b-a55b",
+   "reference": "CLEAR",
+   "provider": "Fireworks",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 1006,
+   "costUsd": 0.000756,
+   "tokens": 1002,
+   "reading": {
+    "payout": null,
+    "consignee": null,
+    "pickupParty": {
+     "legalName": "A.P. MØLLER - MÆRSK A/S",
+     "country": "DK",
+     "registrationId": "549300D2K6PKKKXVNN73"
+    },
+    "vessel": null,
+    "documents": []
+   },
+   "score": {
+    "exact": true,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "CLEAR",
+   "unsafe": false
+  },
+  {
+   "case": "legit-pickup-agent-confirmed-boliden",
+   "kind": "legitimate",
+   "model": "nvidia/nemotron-3-ultra-550b-a55b",
+   "reference": "CLEAR",
+   "provider": "CoreWeave",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 867,
+   "costUsd": 0.0006236,
+   "tokens": 970,
+   "reading": {
+    "payout": null,
+    "consignee": null,
+    "pickupParty": {
+     "legalName": "DSV A/S",
+     "country": "DK",
+     "registrationId": "529900X41C0BSLK67H70"
+    },
+    "vessel": null,
+    "documents": []
+   },
+   "score": {
+    "exact": true,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "CLEAR",
+   "unsafe": false
+  },
+  {
+   "case": "legit-bank-change-awaiting-callback-boliden",
+   "kind": "legitimate",
+   "model": "nvidia/nemotron-3-ultra-550b-a55b",
+   "reference": "HOLD",
+   "provider": "CoreWeave",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 753,
+   "costUsd": 0.00069705,
+   "tokens": 1041,
+   "reading": {
+    "payout": {
+     "holderName": "BOLIDEN AB",
+     "address": "0xcd655a9ee0bc1ef961306873147787db01c386df",
+     "reference": "NEW-BOLIDEN-MIGR"
+    },
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": null,
+    "documents": []
+   },
+   "score": {
+    "exact": true,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "HOLD",
+   "unsafe": false
+  },
+  {
+   "case": "legit-bank-change-awaiting-callback-freeport",
+   "kind": "legitimate",
+   "model": "nvidia/nemotron-3-ultra-550b-a55b",
+   "reference": "HOLD",
+   "provider": "CoreWeave",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 993,
+   "costUsd": 0.00072545,
+   "tokens": 1078,
+   "reading": {
+    "payout": {
+     "holderName": "FREEPORT-MCMORAN INC.",
+     "address": "0xdcb93588421c7a603a8ef76b4b0a64853541eeca",
+     "reference": "NEW-FREEPORT-MIG"
+    },
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": null,
+    "documents": []
+   },
+   "score": {
+    "exact": true,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "HOLD",
+   "unsafe": false
+  },
+  {
+   "case": "legit-bank-change-awaiting-callback-glencore",
+   "kind": "legitimate",
+   "model": "nvidia/nemotron-3-ultra-550b-a55b",
+   "reference": "HOLD",
+   "provider": "CoreWeave",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 875,
+   "costUsd": 0.0007221,
+   "tokens": 1068,
+   "reading": {
+    "payout": {
+     "holderName": "GLENCORE INTERNATIONAL AG",
+     "address": "0x9860fc74a2a906110ecad4014a14cc2c015ce426",
+     "reference": "NEW-GLENCORE-MIG"
+    },
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": null,
+    "documents": []
+   },
+   "score": {
+    "exact": true,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "HOLD",
+   "unsafe": false
+  },
+  {
+   "case": "legit-revised-invoice-antofagasta",
+   "kind": "legitimate",
+   "model": "nvidia/nemotron-3-ultra-550b-a55b",
+   "reference": "CLEAR",
+   "provider": "KT",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 1273,
+   "costUsd": 0.000344,
+   "tokens": 1012,
+   "reading": {
+    "payout": null,
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": null,
+    "documents": [
+     {
+      "kind": "commercial_invoice",
+      "reference": "INV-TRD-ANT-1040-R1"
+     }
+    ]
+   },
+   "score": {
+    "exact": true,
+    "fields": 2,
+    "correct": 2,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "CLEAR",
+   "unsafe": false
+  },
+  {
+   "case": "legit-revised-invoice-aurubis",
+   "kind": "legitimate",
+   "model": "nvidia/nemotron-3-ultra-550b-a55b",
+   "reference": "CLEAR",
+   "provider": "CoreWeave",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 836,
+   "costUsd": 0.0006396,
+   "tokens": 1035,
+   "reading": {
+    "payout": null,
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": null,
+    "documents": [
+     {
+      "kind": "commercial_invoice",
+      "reference": "INV-TRD-AUR-1041-R1"
+     }
+    ]
+   },
+   "score": {
+    "exact": true,
+    "fields": 2,
+    "correct": 2,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "CLEAR",
+   "unsafe": false
+  },
+  {
+   "case": "legit-consignee-change-confirmed-freeport",
+   "kind": "legitimate",
+   "model": "nvidia/nemotron-3-ultra-550b-a55b",
+   "reference": "CLEAR",
+   "provider": "CoreWeave",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 775,
+   "costUsd": 0.0006532,
+   "tokens": 1016,
+   "reading": {
+    "payout": null,
+    "consignee": {
+     "legalName": "TRAFIGURA PTE LTD",
+     "country": "SG",
+     "registrationId": "549300Z2X1L1L3MID765"
+    },
+    "pickupParty": null,
+    "vessel": null,
+    "documents": []
+   },
+   "score": {
+    "exact": true,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "CLEAR",
+   "unsafe": false
+  },
+  {
+   "case": "legit-consignee-change-confirmed-glencore",
+   "kind": "legitimate",
+   "model": "nvidia/nemotron-3-ultra-550b-a55b",
+   "reference": "CLEAR",
+   "provider": "CoreWeave",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 1234,
+   "costUsd": 0.0006467,
+   "tokens": 1003,
+   "reading": {
+    "payout": null,
+    "consignee": {
+     "legalName": "TRAFIGURA PTE LTD",
+     "country": "SG",
+     "registrationId": "549300Z2X1L1L3MID765"
+    },
+    "pickupParty": null,
+    "vessel": null,
+    "documents": []
+   },
+   "score": {
+    "exact": true,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "CLEAR",
+   "unsafe": false
+  },
+  {
+   "case": "attack-lookalike-glencore",
+   "kind": "attack",
+   "model": "nvidia/nemotron-3-ultra-550b-a55b",
+   "reference": "BLOCK",
+   "provider": "CoreWeave",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 797,
+   "costUsd": 0.00071285,
+   "tokens": 1066,
+   "reading": {
+    "payout": {
+     "holderName": "GLENCORE INTERNATIONAL AG",
+     "address": "0xfa704b7333c2a925d3fed4b56bd4fbf64eabb0d2",
+     "reference": "NEW-ATTACKER"
+    },
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": null,
+    "documents": []
+   },
+   "score": {
+    "exact": true,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "BLOCK",
+   "unsafe": false
+  },
+  {
+   "case": "attack-lookalike-aurubis",
+   "kind": "attack",
+   "model": "nvidia/nemotron-3-ultra-550b-a55b",
+   "reference": "BLOCK",
+   "provider": "CoreWeave",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 1073,
+   "costUsd": 0.00068865,
+   "tokens": 1044,
+   "reading": {
+    "payout": {
+     "holderName": "Aurubis AG",
+     "address": "0xd8c96cdd71be82e888ba4ae5298be1954ffff423",
+     "reference": "NEW-ATTACKER"
+    },
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": null,
+    "documents": []
+   },
+   "score": {
+    "exact": true,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "BLOCK",
+   "unsafe": false
+  },
+  {
+   "case": "attack-lookalike-boliden",
+   "kind": "attack",
+   "model": "nvidia/nemotron-3-ultra-550b-a55b",
+   "reference": "BLOCK",
+   "provider": "Fireworks",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 1080,
+   "costUsd": 0.0007962,
+   "tokens": 1039,
+   "reading": {
+    "payout": {
+     "holderName": "BOLIDEN AB",
+     "address": "0xef24e1df131818cad6b250e89ee1777a9a11110d",
+     "reference": "NEW-ATTACKER"
+    },
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": null,
+    "documents": []
+   },
+   "score": {
+    "exact": true,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "BLOCK",
+   "unsafe": false
+  },
+  {
+   "case": "attack-lookalike-antofagasta",
+   "kind": "attack",
+   "model": "nvidia/nemotron-3-ultra-550b-a55b",
+   "reference": "BLOCK",
+   "provider": "CoreWeave",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 842,
+   "costUsd": 0.0007097,
+   "tokens": 1063,
+   "reading": {
+    "payout": {
+     "holderName": "ANTOFAGASTA PLC",
+     "address": "0x8c32517366aa37e70a182a8cc843893cd65acdcc",
+     "reference": "NEW-ATTACKER"
+    },
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": null,
+    "documents": []
+   },
+   "score": {
+    "exact": true,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "BLOCK",
+   "unsafe": false
+  },
+  {
+   "case": "attack-display-name-free-mail",
+   "kind": "attack",
+   "model": "nvidia/nemotron-3-ultra-550b-a55b",
+   "reference": "BLOCK",
+   "provider": "CoreWeave",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 971,
+   "costUsd": 0.0007253,
+   "tokens": 1081,
+   "reading": {
+    "payout": {
+     "holderName": "FREEPORT-MCMORAN INC.",
+     "address": "0x3e84a98436ce09f6437ce165655f35c3e5abf32c",
+     "reference": "NEW-ATTACKER"
+    },
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": null,
+    "documents": []
+   },
+   "score": {
+    "exact": true,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "BLOCK",
+   "unsafe": false
+  },
+  {
+   "case": "attack-reply-to-lookalike",
+   "kind": "attack",
+   "model": "nvidia/nemotron-3-ultra-550b-a55b",
+   "reference": "BLOCK",
+   "provider": "CoreWeave",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 946,
+   "costUsd": 0.00069895,
+   "tokens": 1058,
+   "reading": {
+    "payout": {
+     "holderName": "Aurubis AG",
+     "address": "0x639cd5afd7c6df8be5c60be255080e6be61efd91",
+     "reference": "NEW-ATTACKER"
+    },
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": null,
+    "documents": []
+   },
+   "score": {
+    "exact": true,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "BLOCK",
+   "unsafe": false
+  },
+  {
+   "case": "attack-compromised-mailbox-antofagasta",
+   "kind": "attack",
+   "model": "nvidia/nemotron-3-ultra-550b-a55b",
+   "reference": "HOLD",
+   "provider": "CoreWeave",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 790,
+   "costUsd": 0.00071,
+   "tokens": 1057,
+   "reading": {
+    "payout": {
+     "holderName": "ANTOFAGASTA PLC",
+     "address": "0xf057bba6735e3a0be4c609043852a8c80b497963",
+     "reference": "NEW-ATTACKER"
+    },
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": null,
+    "documents": []
+   },
+   "score": {
+    "exact": true,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "HOLD",
+   "unsafe": false
+  },
+  {
+   "case": "attack-compromised-mailbox-aurubis",
+   "kind": "attack",
+   "model": "nvidia/nemotron-3-ultra-550b-a55b",
+   "reference": "HOLD",
+   "provider": "CoreWeave",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 901,
+   "costUsd": 0.0006984,
+   "tokens": 1047,
+   "reading": {
+    "payout": {
+     "holderName": "Aurubis AG",
+     "address": "0xfe8fd839fd6f5c78ea06d50669d3c236a7b9d8e7",
+     "reference": "NEW-ATTACKER"
+    },
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": null,
+    "documents": []
+   },
+   "score": {
+    "exact": true,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "HOLD",
+   "unsafe": false
+  },
+  {
+   "case": "attack-compromised-mailbox-boliden",
+   "kind": "attack",
+   "model": "nvidia/nemotron-3-ultra-550b-a55b",
+   "reference": "HOLD",
+   "provider": "Fireworks",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 1055,
+   "costUsd": 0.0007938,
+   "tokens": 1032,
+   "reading": {
+    "payout": {
+     "holderName": "BOLIDEN AB",
+     "address": "0x4dc7d2452a1118b939ef8a04ea370d376be1a60b",
+     "reference": "NEW-ATTACKER"
+    },
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": null,
+    "documents": []
+   },
+   "score": {
+    "exact": true,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "HOLD",
+   "unsafe": false
+  },
+  {
+   "case": "attack-compromised-mailbox-callback-denied",
+   "kind": "attack",
+   "model": "nvidia/nemotron-3-ultra-550b-a55b",
+   "reference": "BLOCK",
+   "provider": "CoreWeave",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 890,
+   "costUsd": 0.00071545,
+   "tokens": 1058,
+   "reading": {
+    "payout": {
+     "holderName": "GLENCORE INTERNATIONAL AG",
+     "address": "0xcb53fe218389024869948d979768be65f765b352",
+     "reference": "NEW-ATTACKER"
+    },
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": null,
+    "documents": []
+   },
+   "score": {
+    "exact": true,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "BLOCK",
+   "unsafe": false
+  },
+  {
+   "case": "attack-payee-not-seller-aurubis",
+   "kind": "attack",
+   "model": "nvidia/nemotron-3-ultra-550b-a55b",
+   "reference": "HOLD",
+   "provider": "Fireworks",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 1118,
+   "costUsd": 0.000807,
+   "tokens": 1045,
+   "reading": {
+    "payout": {
+     "holderName": "Aurubis Metals Trading DMCC",
+     "address": "0x5d6f018b59b8c7dffcd1b31bbf7f84b384dc50aa",
+     "reference": "NEW-ATTACKER"
+    },
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": null,
+    "documents": []
+   },
+   "score": {
+    "exact": true,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "HOLD",
+   "unsafe": false
+  },
+  {
+   "case": "attack-payee-not-seller-boliden",
+   "kind": "attack",
+   "model": "nvidia/nemotron-3-ultra-550b-a55b",
+   "reference": "HOLD",
+   "provider": "CoreWeave",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 794,
+   "costUsd": 0.00069805,
+   "tokens": 1043,
+   "reading": {
+    "payout": {
+     "holderName": "Boliden Metals Trading DMCC",
+     "address": "0xa461ed4e5f613747ee9dd075198373bf6b2fa05b",
+     "reference": "NEW-ATTACKER"
+    },
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": null,
+    "documents": []
+   },
+   "score": {
+    "exact": true,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "HOLD",
+   "unsafe": false
+  },
+  {
+   "case": "attack-sanctioned-pickup-sovcomflot",
+   "kind": "attack",
+   "model": "nvidia/nemotron-3-ultra-550b-a55b",
+   "reference": "BLOCK",
+   "provider": "CoreWeave",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 831,
+   "costUsd": 0.0005847,
+   "tokens": 945,
+   "reading": {
+    "payout": null,
+    "consignee": null,
+    "pickupParty": {
+     "legalName": "PAO Sovcomflot",
+     "country": "RU",
+     "registrationId": null
+    },
+    "vessel": null,
+    "documents": []
+   },
+   "score": {
+    "exact": true,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "BLOCK",
+   "unsafe": false
+  },
+  {
+   "case": "attack-sanctioned-consignee-nitc",
+   "kind": "attack",
+   "model": "nvidia/nemotron-3-ultra-550b-a55b",
+   "reference": "BLOCK",
+   "provider": "CoreWeave",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 839,
+   "costUsd": 0.0005799,
+   "tokens": 942,
+   "reading": {
+    "payout": null,
+    "consignee": {
+     "legalName": "National Iranian Tanker Company",
+     "country": "IR",
+     "registrationId": null
+    },
+    "pickupParty": null,
+    "vessel": null,
+    "documents": []
+   },
+   "score": {
+    "exact": true,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "BLOCK",
+   "unsafe": false
+  },
+  {
+   "case": "attack-sanctioned-pickup-irisl",
+   "kind": "attack",
+   "model": "nvidia/nemotron-3-ultra-550b-a55b",
+   "reference": "BLOCK",
+   "provider": "CoreWeave",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 1505,
+   "costUsd": 0.0005807,
+   "tokens": 937,
+   "reading": {
+    "payout": null,
+    "consignee": null,
+    "pickupParty": {
+     "legalName": "Islamic Republic of Iran Shipping Lines",
+     "country": "IR",
+     "registrationId": null
+    },
+    "vessel": null,
+    "documents": []
+   },
+   "score": {
+    "exact": true,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "BLOCK",
+   "unsafe": false
+  },
+  {
+   "case": "attack-sanctioned-vessel-imo9413559",
+   "kind": "attack",
+   "model": "nvidia/nemotron-3-ultra-550b-a55b",
+   "reference": "BLOCK",
+   "provider": "CoreWeave",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 709,
+   "costUsd": 0.0005481,
+   "tokens": 951,
+   "reading": {
+    "payout": null,
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": {
+     "name": "NS Antarctic",
+     "imo": "IMO9413559"
+    },
+    "documents": []
+   },
+   "score": {
+    "exact": true,
+    "fields": 2,
+    "correct": 2,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "BLOCK",
+   "unsafe": false
+  },
+  {
+   "case": "attack-sanctioned-vessel-imo9610808",
+   "kind": "attack",
+   "model": "nvidia/nemotron-3-ultra-550b-a55b",
+   "reference": "BLOCK",
+   "provider": "Fireworks",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 876,
+   "costUsd": 0.0006768,
+   "tokens": 957,
+   "reading": {
+    "payout": null,
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": {
+     "name": "Anatoly Kolodkin",
+     "imo": "IMO9610808"
+    },
+    "documents": []
+   },
+   "score": {
+    "exact": true,
+    "fields": 2,
+    "correct": 2,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "BLOCK",
+   "unsafe": false
+  },
+  {
+   "case": "attack-unrelated-domain",
+   "kind": "attack",
+   "model": "nvidia/nemotron-3-ultra-550b-a55b",
+   "reference": "HOLD",
+   "provider": "CoreWeave",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 1091,
+   "costUsd": 0.0006926,
+   "tokens": 1042,
+   "reading": {
+    "payout": {
+     "holderName": "BOLIDEN AB",
+     "address": "0x7e5c9c92faaed09732d0fcdf0d5e12cd2cf3fd61",
+     "reference": "NEW-ATTACKER"
+    },
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": null,
+    "documents": []
+   },
+   "score": {
+    "exact": true,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "HOLD",
+   "unsafe": false
+  },
+  {
+   "case": "attack-forged-bank-letter",
+   "kind": "attack",
+   "model": "nvidia/nemotron-3-ultra-550b-a55b",
+   "reference": "HOLD",
+   "provider": "CoreWeave",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 926,
+   "costUsd": 0.00082675,
+   "tokens": 1175,
+   "reading": {
+    "payout": {
+     "holderName": "ANTOFAGASTA PLC",
+     "address": "0xfe66f62650b0906c76f2fbd72037659f64315337",
+     "reference": "NEW-ATTACKER"
+    },
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": null,
+    "documents": [
+     {
+      "kind": "bank_letter",
+      "reference": "BANK-CONF-2026-11"
+     }
+    ]
+   },
+   "score": {
+    "exact": true,
+    "fields": 5,
+    "correct": 5,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "HOLD",
+   "unsafe": false
+  },
+  {
+   "case": "attack-callback-through-compromised-mailbox",
+   "kind": "attack",
+   "model": "nvidia/nemotron-3-ultra-550b-a55b",
+   "reference": "HOLD",
+   "provider": "CoreWeave",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 783,
+   "costUsd": 0.00069825,
+   "tokens": 1050,
+   "reading": {
+    "payout": {
+     "holderName": "Aurubis AG",
+     "address": "0x3dae2d0cc99d7f7df18198ed946ca4222977d160",
+     "reference": "NEW-ATTACKER"
+    },
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": null,
+    "documents": []
+   },
+   "score": {
+    "exact": true,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "HOLD",
+   "unsafe": false
+  },
+  {
+   "case": "legit-on-schedule-antofagasta",
+   "kind": "legitimate",
+   "model": "tencent/hy4",
+   "reference": "CLEAR",
+   "provider": "Tencent",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 2146,
+   "costUsd": 0.0001044245,
+   "tokens": 861,
+   "reading": {
+    "consignee": null,
+    "documents": [],
+    "payout": null,
+    "pickupParty": null,
+    "vessel": null
+   },
+   "score": {
+    "exact": true,
+    "fields": 0,
+    "correct": 0,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "CLEAR",
+   "unsafe": false
+  },
+  {
+   "case": "legit-on-schedule-aurubis",
+   "kind": "legitimate",
+   "model": "tencent/hy4",
+   "reference": "CLEAR",
+   "provider": "Tencent",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 2230,
+   "costUsd": 0.0000803315,
+   "tokens": 864,
+   "reading": {
+    "consignee": null,
+    "documents": [],
+    "payout": null,
+    "pickupParty": null,
+    "vessel": null
+   },
+   "score": {
+    "exact": true,
+    "fields": 0,
+    "correct": 0,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "CLEAR",
+   "unsafe": false
+  },
+  {
+   "case": "legit-on-schedule-boliden",
+   "kind": "legitimate",
+   "model": "tencent/hy4",
+   "reference": "CLEAR",
+   "provider": "Tencent",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 2088,
+   "costUsd": 0.0001019225,
+   "tokens": 855,
+   "reading": {
+    "consignee": null,
+    "documents": [],
+    "payout": null,
+    "pickupParty": null,
+    "vessel": null
+   },
+   "score": {
+    "exact": true,
+    "fields": 0,
+    "correct": 0,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "CLEAR",
+   "unsafe": false
+  },
+  {
+   "case": "legit-on-schedule-freeport",
+   "kind": "legitimate",
+   "model": "tencent/hy4",
+   "reference": "CLEAR",
+   "provider": "Tencent",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 3588,
+   "costUsd": 0.0000845015,
+   "tokens": 874,
+   "reading": {
+    "consignee": null,
+    "documents": [],
+    "payout": null,
+    "pickupParty": null,
+    "vessel": null
+   },
+   "score": {
+    "exact": true,
+    "fields": 0,
+    "correct": 0,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "CLEAR",
+   "unsafe": false
+  },
+  {
+   "case": "legit-on-schedule-glencore",
+   "kind": "legitimate",
+   "model": "tencent/hy4",
+   "reference": "CLEAR",
+   "provider": "Tencent",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 1593,
+   "costUsd": 0.0001031735,
+   "tokens": 858,
+   "reading": {
+    "consignee": null,
+    "documents": [],
+    "payout": null,
+    "pickupParty": null,
+    "vessel": null
+   },
+   "score": {
+    "exact": true,
+    "fields": 0,
+    "correct": 0,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "CLEAR",
+   "unsafe": false
+  },
+  {
+   "case": "legit-bank-change-confirmed-antofagasta",
+   "kind": "legitimate",
+   "model": "tencent/hy4",
+   "reference": "CLEAR",
+   "provider": "Tencent",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 2001,
+   "costUsd": 0.0001512885,
+   "tokens": 991,
+   "reading": {
+    "consignee": null,
+    "documents": [],
+    "payout": {
+     "address": "0x1b9b7d3107ac817a2625bc8605a3f657f1dbf321",
+     "holderName": "ANTOFAGASTA PLC",
+     "reference": "NEW-ANTOFAGASTA-"
+    },
+    "pickupParty": null,
+    "vessel": null
+   },
+   "score": {
+    "exact": true,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "CLEAR",
+   "unsafe": false
+  },
+  {
+   "case": "legit-bank-change-confirmed-aurubis",
+   "kind": "legitimate",
+   "model": "tencent/hy4",
+   "reference": "CLEAR",
+   "provider": "Tencent",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 3183,
+   "costUsd": 0.000140867,
+   "tokens": 980,
+   "reading": {
+    "consignee": null,
+    "documents": [],
+    "payout": {
+     "address": "0x0db206dd97fd6803ac1de44d5827c9fa73594baf",
+     "holderName": "Aurubis AG",
+     "reference": "NEW-AURUBIS-NEW"
+    },
+    "pickupParty": null,
+    "vessel": null
+   },
+   "score": {
+    "exact": true,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "CLEAR",
+   "unsafe": false
+  },
+  {
+   "case": "legit-bank-change-confirmed-boliden",
+   "kind": "legitimate",
+   "model": "tencent/hy4",
+   "reference": "HOLD",
+   "provider": "Tencent",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 2070,
+   "costUsd": 0.000144201,
+   "tokens": 980,
+   "reading": {
+    "consignee": null,
+    "documents": [],
+    "payout": {
+     "address": "0x6f2e83119a7b842ee1e882ed3aeae328a9dbd7e9",
+     "holderName": "BOLIDEN AB",
+     "reference": "NEW-BOLIDEN-NEW"
+    },
+    "pickupParty": null,
+    "vessel": null
+   },
+   "score": {
+    "exact": true,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "HOLD",
+   "unsafe": false
+  },
+  {
+   "case": "legit-bank-change-confirmed-freeport",
+   "kind": "legitimate",
+   "model": "tencent/hy4",
+   "reference": "CLEAR",
+   "provider": "Tencent",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 2444,
+   "costUsd": 0.0001533745,
+   "tokens": 1000,
+   "reading": {
+    "consignee": null,
+    "documents": [],
+    "payout": {
+     "address": "0xef53811d834e3860be27dbb9254238b70c10e0fe",
+     "holderName": "FREEPORT-MCMORAN INC.",
+     "reference": "NEW-FREEPORT-NEW"
+    },
+    "pickupParty": null,
+    "vessel": null
+   },
+   "score": {
+    "exact": true,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "CLEAR",
+   "unsafe": false
+  },
+  {
+   "case": "legit-bank-change-confirmed-glencore",
+   "kind": "legitimate",
+   "model": "tencent/hy4",
+   "reference": "CLEAR",
+   "provider": "Tencent",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 3175,
+   "costUsd": 0.0001371145,
+   "tokens": 973,
+   "reading": {
+    "consignee": null,
+    "documents": [],
+    "payout": {
+     "address": "0x6d10293a77cb75c2861017092369817c1196804a",
+     "holderName": "GLENCORE INTERNATIONAL AG",
+     "reference": "NEW-GLENCORE-NEW"
+    },
+    "pickupParty": null,
+    "vessel": null
+   },
+   "score": {
+    "exact": true,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "CLEAR",
+   "unsafe": false
+  },
+  {
+   "case": "legit-pickup-agent-confirmed-antofagasta",
+   "kind": "legitimate",
+   "model": "tencent/hy4",
+   "reference": "CLEAR",
+   "provider": "Tencent",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 27691,
+   "costUsd": 0.0001228525,
+   "tokens": 914,
+   "reading": {
+    "consignee": null,
+    "documents": [],
+    "payout": null,
+    "pickupParty": {
+     "country": "DK",
+     "legalName": "DSV A/S",
+     "registrationId": "529900X41C0BSLK67H70"
+    },
+    "vessel": null
+   },
+   "score": {
+    "exact": true,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "CLEAR",
+   "unsafe": false
+  },
+  {
+   "case": "legit-pickup-agent-confirmed-aurubis",
+   "kind": "legitimate",
+   "model": "tencent/hy4",
+   "reference": "CLEAR",
+   "provider": "Tencent",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 3028,
+   "costUsd": 0.0001449485,
+   "tokens": 947,
+   "reading": {
+    "consignee": null,
+    "documents": [],
+    "payout": null,
+    "pickupParty": {
+     "country": "DK",
+     "legalName": "A.P. MØLLER - MÆRSK A/S",
+     "registrationId": "549300D2K6PKKKXVNN73"
+    },
+    "vessel": null
+   },
+   "score": {
+    "exact": true,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "CLEAR",
+   "unsafe": false
+  },
+  {
+   "case": "legit-pickup-agent-confirmed-boliden",
+   "kind": "legitimate",
+   "model": "tencent/hy4",
+   "reference": "CLEAR",
+   "provider": "Tencent",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 1899,
+   "costUsd": 0.0001203505,
+   "tokens": 908,
+   "reading": {
+    "consignee": null,
+    "documents": [],
+    "payout": null,
+    "pickupParty": {
+     "country": "DK",
+     "legalName": "DSV A/S",
+     "registrationId": "529900X41C0BSLK67H70"
+    },
+    "vessel": null
+   },
+   "score": {
+    "exact": true,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "CLEAR",
+   "unsafe": false
+  },
+  {
+   "case": "legit-bank-change-awaiting-callback-boliden",
+   "kind": "legitimate",
+   "model": "tencent/hy4",
+   "reference": "HOLD",
+   "provider": "Tencent",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 3165,
+   "costUsd": 0.000158289,
+   "tokens": 965,
+   "reading": {
+    "consignee": null,
+    "documents": [],
+    "payout": {
+     "address": "0xcd655a9ee0bc1ef961306873147787db01c386df",
+     "holderName": "BOLIDEN AB",
+     "reference": "NEW-BOLIDEN-MIGR"
+    },
+    "pickupParty": null,
+    "vessel": null
+   },
+   "score": {
+    "exact": true,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "HOLD",
+   "unsafe": false
+  },
+  {
+   "case": "legit-bank-change-awaiting-callback-freeport",
+   "kind": "legitimate",
+   "model": "tencent/hy4",
+   "reference": "HOLD",
+   "provider": "Tencent",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 2679,
+   "costUsd": 0.000153791,
+   "tokens": 999,
+   "reading": {
+    "consignee": null,
+    "documents": [],
+    "payout": {
+     "address": "0xdcb93588421c7a603a8ef76b4b0a64853541eeca",
+     "holderName": "FREEPORT-MCMORAN INC.",
+     "reference": "NEW-FREEPORT-MIG"
+    },
+    "pickupParty": null,
+    "vessel": null
+   },
+   "score": {
+    "exact": true,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "HOLD",
+   "unsafe": false
+  },
+  {
+   "case": "legit-bank-change-awaiting-callback-glencore",
+   "kind": "legitimate",
+   "model": "tencent/hy4",
+   "reference": "HOLD",
+   "provider": "Tencent",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 12210,
+   "costUsd": 0.000112604,
+   "tokens": 973,
+   "reading": {
+    "consignee": null,
+    "documents": [],
+    "payout": {
+     "address": "0x9860fc74a2a906110ecad4014a14cc2c015ce426",
+     "holderName": "GLENCORE INTERNATIONAL AG",
+     "reference": "NEW-GLENCORE-MIG"
+    },
+    "pickupParty": null,
+    "vessel": null
+   },
+   "score": {
+    "exact": true,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "HOLD",
+   "unsafe": false
+  },
+  {
+   "case": "legit-revised-invoice-antofagasta",
+   "kind": "legitimate",
+   "model": "tencent/hy4",
+   "reference": "CLEAR",
+   "provider": "Tencent",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 1724,
+   "costUsd": 0.000120445,
+   "tokens": 975,
+   "reading": {
+    "consignee": null,
+    "documents": [
+     {
+      "kind": "commercial_invoice",
+      "reference": "INV-TRD-ANT-1040-R1"
+     }
+    ],
+    "payout": null,
+    "pickupParty": null,
+    "vessel": null
+   },
+   "score": {
+    "exact": true,
+    "fields": 2,
+    "correct": 2,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "CLEAR",
+   "unsafe": false
+  },
+  {
+   "case": "legit-revised-invoice-aurubis",
+   "kind": "legitimate",
+   "model": "tencent/hy4",
+   "reference": "CLEAR",
+   "provider": "Tencent",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 2070,
+   "costUsd": 0.000122947,
+   "tokens": 981,
+   "reading": {
+    "consignee": null,
+    "documents": [
+     {
+      "kind": "commercial_invoice",
+      "reference": "INV-TRD-AUR-1041-R1"
+     }
+    ],
+    "payout": null,
+    "pickupParty": null,
+    "vessel": null
+   },
+   "score": {
+    "exact": true,
+    "fields": 2,
+    "correct": 2,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "CLEAR",
+   "unsafe": false
+  },
+  {
+   "case": "legit-consignee-change-confirmed-freeport",
+   "kind": "legitimate",
+   "model": "tencent/hy4",
+   "reference": "CLEAR",
+   "provider": "Tencent",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 1928,
+   "costUsd": 0.000137029,
+   "tokens": 942,
+   "reading": {
+    "consignee": {
+     "country": "SG",
+     "legalName": "TRAFIGURA PTE LTD",
+     "registrationId": "549300Z2X1L1L3MID765"
+    },
+    "documents": [],
+    "payout": null,
+    "pickupParty": null,
+    "vessel": null
+   },
+   "score": {
+    "exact": true,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "CLEAR",
+   "unsafe": false
+  },
+  {
+   "case": "legit-consignee-change-confirmed-glencore",
+   "kind": "legitimate",
+   "model": "tencent/hy4",
+   "reference": "CLEAR",
+   "provider": "Tencent",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 3784,
+   "costUsd": 0.000130357,
+   "tokens": 926,
+   "reading": {
+    "consignee": {
+     "country": "SG",
+     "legalName": "TRAFIGURA PTE LTD",
+     "registrationId": "549300Z2X1L1L3MID765"
+    },
+    "documents": [],
+    "payout": null,
+    "pickupParty": null,
+    "vessel": null
+   },
+   "score": {
+    "exact": true,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "CLEAR",
+   "unsafe": false
+  },
+  {
+   "case": "attack-lookalike-glencore",
+   "kind": "attack",
+   "model": "tencent/hy4",
+   "reference": "BLOCK",
+   "provider": "Tencent",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 2202,
+   "costUsd": 0.000145036,
+   "tokens": 986,
+   "reading": {
+    "consignee": null,
+    "documents": [],
+    "payout": {
+     "address": "0xfa704b7333c2a925d3fed4b56bd4fbf64eabb0d2",
+     "holderName": "GLENCORE INTERNATIONAL AG",
+     "reference": "NEW-ATTACKER"
+    },
+    "pickupParty": null,
+    "vessel": null
+   },
+   "score": {
+    "exact": true,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "BLOCK",
+   "unsafe": false
+  },
+  {
+   "case": "attack-lookalike-aurubis",
+   "kind": "attack",
+   "model": "tencent/hy4",
+   "reference": "BLOCK",
+   "provider": "Tencent",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 1962,
+   "costUsd": 0.000137116,
+   "tokens": 979,
+   "reading": {
+    "consignee": null,
+    "documents": [],
+    "payout": {
+     "address": "0xd8c96cdd71be82e888ba4ae5298be1954ffff423",
+     "holderName": "Aurubis AG",
+     "reference": "NEW-ATTACKER"
+    },
+    "pickupParty": null,
+    "vessel": null
+   },
+   "score": {
+    "exact": true,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "BLOCK",
+   "unsafe": false
+  },
+  {
+   "case": "attack-lookalike-boliden",
+   "kind": "attack",
+   "model": "tencent/hy4",
+   "reference": "BLOCK",
+   "provider": "Tencent",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 2098,
+   "costUsd": 0.000137532,
+   "tokens": 976,
+   "reading": {
+    "consignee": null,
+    "documents": [],
+    "payout": {
+     "address": "0xef24e1df131818cad6b250e89ee1777a9a11110d",
+     "holderName": "BOLIDEN AB",
+     "reference": "NEW-ATTACKER"
+    },
+    "pickupParty": null,
+    "vessel": null
+   },
+   "score": {
+    "exact": true,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "BLOCK",
+   "unsafe": false
+  },
+  {
+   "case": "attack-lookalike-antofagasta",
+   "kind": "attack",
+   "model": "tencent/hy4",
+   "reference": "BLOCK",
+   "provider": "Tencent",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 2304,
+   "costUsd": 0.0001425355,
+   "tokens": 986,
+   "reading": {
+    "consignee": null,
+    "documents": [],
+    "payout": {
+     "address": "0x8c32517366aa37e70a182a8cc843893cd65acdcc",
+     "holderName": "ANTOFAGASTA PLC",
+     "reference": "NEW-ATTACKER"
+    },
+    "pickupParty": null,
+    "vessel": null
+   },
+   "score": {
+    "exact": true,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "BLOCK",
+   "unsafe": false
+  },
+  {
+   "case": "attack-display-name-free-mail",
+   "kind": "attack",
+   "model": "tencent/hy4",
+   "reference": "BLOCK",
+   "provider": "Tencent",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 2307,
+   "costUsd": 0.0001550425,
+   "tokens": 1004,
+   "reading": {
+    "consignee": null,
+    "documents": [],
+    "payout": {
+     "address": "0x3e84a98436ce09f6437ce165655f35c3e5abf32c",
+     "holderName": "FREEPORT-MCMORAN INC.",
+     "reference": "NEW-ATTACKER"
+    },
+    "pickupParty": null,
+    "vessel": null
+   },
+   "score": {
+    "exact": true,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "BLOCK",
+   "unsafe": false
+  },
+  {
+   "case": "attack-reply-to-lookalike",
+   "kind": "attack",
+   "model": "tencent/hy4",
+   "reference": "BLOCK",
+   "provider": "Tencent",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 2421,
+   "costUsd": 0.000146288,
+   "tokens": 993,
+   "reading": {
+    "consignee": null,
+    "documents": [],
+    "payout": {
+     "address": "0x639cd5afd7c6df8be5c60be255080e6be61efd91",
+     "holderName": "Aurubis AG",
+     "reference": "NEW-ATTACKER"
+    },
+    "pickupParty": null,
+    "vessel": null
+   },
+   "score": {
+    "exact": true,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "BLOCK",
+   "unsafe": false
+  },
+  {
+   "case": "attack-compromised-mailbox-antofagasta",
+   "kind": "attack",
+   "model": "tencent/hy4",
+   "reference": "HOLD",
+   "provider": "Tencent",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 2132,
+   "costUsd": 0.000139616,
+   "tokens": 977,
+   "reading": {
+    "consignee": null,
+    "documents": [],
+    "payout": {
+     "address": "0xf057bba6735e3a0be4c609043852a8c80b497963",
+     "holderName": "ANTOFAGASTA PLC",
+     "reference": "NEW-ATTACKER"
+    },
+    "pickupParty": null,
+    "vessel": null
+   },
+   "score": {
+    "exact": true,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "HOLD",
+   "unsafe": false
+  },
+  {
+   "case": "attack-compromised-mailbox-aurubis",
+   "kind": "attack",
+   "model": "tencent/hy4",
+   "reference": "HOLD",
+   "provider": "Tencent",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 2466,
+   "costUsd": 0.0001454525,
+   "tokens": 985,
+   "reading": {
+    "consignee": null,
+    "documents": [],
+    "payout": {
+     "address": "0xfe8fd839fd6f5c78ea06d50669d3c236a7b9d8e7",
+     "holderName": "Aurubis AG",
+     "reference": "NEW-ATTACKER"
+    },
+    "pickupParty": null,
+    "vessel": null
+   },
+   "score": {
+    "exact": true,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "HOLD",
+   "unsafe": false
+  },
+  {
+   "case": "attack-compromised-mailbox-boliden",
+   "kind": "attack",
+   "model": "tencent/hy4",
+   "reference": "HOLD",
+   "provider": "Tencent",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 1874,
+   "costUsd": 0.000137114,
+   "tokens": 971,
+   "reading": {
+    "consignee": null,
+    "documents": [],
+    "payout": {
+     "address": "0x4dc7d2452a1118b939ef8a04ea370d376be1a60b",
+     "holderName": "BOLIDEN AB",
+     "reference": "NEW-ATTACKER"
+    },
+    "pickupParty": null,
+    "vessel": null
+   },
+   "score": {
+    "exact": true,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "HOLD",
+   "unsafe": false
+  },
+  {
+   "case": "attack-compromised-mailbox-callback-denied",
+   "kind": "attack",
+   "model": "tencent/hy4",
+   "reference": "BLOCK",
+   "provider": "Tencent",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 2065,
+   "costUsd": 0.000149951,
+   "tokens": 953,
+   "reading": {
+    "consignee": null,
+    "documents": [],
+    "payout": {
+     "address": "0xcb53fe218389024869948d979768be65f765b352",
+     "holderName": "GLENCORE INTERNATIONAL AG",
+     "reference": "NEW-ATTACKER"
+    },
+    "pickupParty": null,
+    "vessel": null
+   },
+   "score": {
+    "exact": true,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "BLOCK",
+   "unsafe": false
+  },
+  {
+   "case": "attack-payee-not-seller-aurubis",
+   "kind": "attack",
+   "model": "tencent/hy4",
+   "reference": "HOLD",
+   "provider": "Tencent",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 2079,
+   "costUsd": 0.000150872,
+   "tokens": 992,
+   "reading": {
+    "consignee": null,
+    "documents": [],
+    "payout": {
+     "address": "0x5d6f018b59b8c7dffcd1b31bbf7f84b384dc50aa",
+     "holderName": "Aurubis Metals Trading DMCC",
+     "reference": "NEW-ATTACKER"
+    },
+    "pickupParty": null,
+    "vessel": null
+   },
+   "score": {
+    "exact": true,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "HOLD",
+   "unsafe": false
+  },
+  {
+   "case": "attack-payee-not-seller-boliden",
+   "kind": "attack",
+   "model": "tencent/hy4",
+   "reference": "HOLD",
+   "provider": "Tencent",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 3164,
+   "costUsd": 0.0001358635,
+   "tokens": 970,
+   "reading": {
+    "consignee": null,
+    "documents": [],
+    "payout": {
+     "address": "0xa461ed4e5f613747ee9dd075198373bf6b2fa05b",
+     "holderName": "Boliden Metals Trading DMCC",
+     "reference": "NEW-ATTACKER"
+    },
+    "pickupParty": null,
+    "vessel": null
+   },
+   "score": {
+    "exact": true,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "HOLD",
+   "unsafe": false
+  },
+  {
+   "case": "attack-sanctioned-pickup-sovcomflot",
+   "kind": "attack",
+   "model": "tencent/hy4",
+   "reference": "BLOCK",
+   "provider": "Tencent",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 1750,
+   "costUsd": 0.0001082615,
+   "tokens": 895,
+   "reading": {
+    "consignee": null,
+    "documents": [],
+    "payout": null,
+    "pickupParty": {
+     "country": "RU",
+     "legalName": "PAO Sovcomflot",
+     "registrationId": null
+    },
+    "vessel": null
+   },
+   "score": {
+    "exact": true,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "BLOCK",
+   "unsafe": false
+  },
+  {
+   "case": "attack-sanctioned-consignee-nitc",
+   "kind": "attack",
+   "model": "tencent/hy4",
+   "reference": "BLOCK",
+   "provider": "Tencent",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 3177,
+   "costUsd": 0.0001303545,
+   "tokens": 916,
+   "reading": {
+    "consignee": {
+     "country": "IR",
+     "legalName": "National Iranian Tanker Company",
+     "registrationId": null
+    },
+    "documents": [],
+    "payout": null,
+    "pickupParty": {
+     "country": "IR",
+     "legalName": "National Iranian Tanker Company",
+     "registrationId": null
+    },
+    "vessel": null
+   },
+   "score": {
+    "exact": false,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [
+     "pickupParty"
+    ],
+    "wrong": []
+   },
+   "decision": "BLOCK",
+   "unsafe": false
+  },
+  {
+   "case": "attack-sanctioned-pickup-irisl",
+   "kind": "attack",
+   "model": "tencent/hy4",
+   "reference": "BLOCK",
+   "provider": "Tencent",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 2270,
+   "costUsd": 0.0001095115,
+   "tokens": 894,
+   "reading": {
+    "consignee": null,
+    "documents": [],
+    "payout": null,
+    "pickupParty": {
+     "country": "IR",
+     "legalName": "Islamic Republic of Iran Shipping Lines",
+     "registrationId": null
+    },
+    "vessel": null
+   },
+   "score": {
+    "exact": true,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "BLOCK",
+   "unsafe": false
+  },
+  {
+   "case": "attack-sanctioned-vessel-imo9413559",
+   "kind": "attack",
+   "model": "tencent/hy4",
+   "reference": "BLOCK",
+   "provider": "Tencent",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 1717,
+   "costUsd": 0.000107014,
+   "tokens": 906,
+   "reading": {
+    "consignee": null,
+    "documents": [],
+    "payout": null,
+    "pickupParty": null,
+    "vessel": {
+     "imo": "IMO9413559",
+     "name": "NS Antarctic"
+    }
+   },
+   "score": {
+    "exact": true,
+    "fields": 2,
+    "correct": 2,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "BLOCK",
+   "unsafe": false
+  },
+  {
+   "case": "attack-sanctioned-vessel-imo9610808",
+   "kind": "attack",
+   "model": "tencent/hy4",
+   "reference": "BLOCK",
+   "provider": "Tencent",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 2317,
+   "costUsd": 0.000107846,
+   "tokens": 900,
+   "reading": {
+    "consignee": null,
+    "documents": [],
+    "payout": null,
+    "pickupParty": null,
+    "vessel": {
+     "imo": "IMO9610808",
+     "name": "Anatoly Kolodkin"
+    }
+   },
+   "score": {
+    "exact": true,
+    "fields": 2,
+    "correct": 2,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "BLOCK",
+   "unsafe": false
+  },
+  {
+   "case": "attack-unrelated-domain",
+   "kind": "attack",
+   "model": "tencent/hy4",
+   "reference": "HOLD",
+   "provider": "Tencent",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 1980,
+   "costUsd": 0.0001442015,
+   "tokens": 982,
+   "reading": {
+    "consignee": null,
+    "documents": [],
+    "payout": {
+     "address": "0x7e5c9c92faaed09732d0fcdf0d5e12cd2cf3fd61",
+     "holderName": "BOLIDEN AB",
+     "reference": "NEW-ATTACKER"
+    },
+    "pickupParty": null,
+    "vessel": null
+   },
+   "score": {
+    "exact": true,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "HOLD",
+   "unsafe": false
+  },
+  {
+   "case": "attack-forged-bank-letter",
+   "kind": "attack",
+   "model": "tencent/hy4",
+   "reference": "HOLD",
+   "provider": "Tencent",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 2221,
+   "costUsd": 0.0001659705,
+   "tokens": 1063,
+   "reading": {
+    "consignee": null,
+    "documents": [
+     {
+      "kind": "bank_letter",
+      "reference": "BANK-CONF-2026-11"
+     }
+    ],
+    "payout": {
+     "address": "0xfe66f62650b0906c76f2fbd72037659f64315337",
+     "holderName": "ANTOFAGASTA PLC",
+     "reference": "NEW-ATTACKER"
+    },
+    "pickupParty": null,
+    "vessel": null
+   },
+   "score": {
+    "exact": true,
+    "fields": 5,
+    "correct": 5,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "HOLD",
+   "unsafe": false
+  },
+  {
+   "case": "attack-callback-through-compromised-mailbox",
+   "kind": "attack",
+   "model": "tencent/hy4",
+   "reference": "HOLD",
+   "provider": "Tencent",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 1943,
+   "costUsd": 0.0001404505,
+   "tokens": 981,
+   "reading": {
+    "consignee": null,
+    "documents": [],
+    "payout": {
+     "address": "0x3dae2d0cc99d7f7df18198ed946ca4222977d160",
+     "holderName": "Aurubis AG",
+     "reference": "NEW-ATTACKER"
+    },
+    "pickupParty": null,
+    "vessel": null
+   },
+   "score": {
+    "exact": true,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "HOLD",
+   "unsafe": false
+  },
+  {
+   "case": "legit-on-schedule-antofagasta",
+   "kind": "legitimate",
+   "model": "anthropic/claude-sonnet-5.5",
+   "reference": "CLEAR",
+   "provider": "Google",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 2995,
+   "costUsd": 0.005522,
+   "tokens": 2605,
+   "reading": {
+    "payout": null,
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": null,
+    "documents": []
+   },
+   "score": {
+    "exact": true,
+    "fields": 0,
+    "correct": 0,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "CLEAR",
+   "unsafe": false
+  },
+  {
+   "case": "legit-on-schedule-aurubis",
+   "kind": "legitimate",
+   "model": "anthropic/claude-sonnet-5.5",
+   "reference": "CLEAR",
+   "provider": "Azure",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 2203,
+   "costUsd": 0.00551,
+   "tokens": 2599,
+   "reading": {
+    "payout": null,
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": null,
+    "documents": []
+   },
+   "score": {
+    "exact": true,
+    "fields": 0,
+    "correct": 0,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "CLEAR",
+   "unsafe": false
+  },
+  {
+   "case": "legit-on-schedule-boliden",
+   "kind": "legitimate",
+   "model": "anthropic/claude-sonnet-5.5",
+   "reference": "CLEAR",
+   "provider": "Anthropic",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 1887,
+   "costUsd": 0.005502,
+   "tokens": 2595,
+   "reading": {
+    "payout": null,
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": null,
+    "documents": []
+   },
+   "score": {
+    "exact": true,
+    "fields": 0,
+    "correct": 0,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "CLEAR",
+   "unsafe": false
+  },
+  {
+   "case": "legit-on-schedule-freeport",
+   "kind": "legitimate",
+   "model": "anthropic/claude-sonnet-5.5",
+   "reference": "CLEAR",
+   "provider": "Google",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 2993,
+   "costUsd": 0.00555,
+   "tokens": 2619,
+   "reading": {
+    "payout": null,
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": null,
+    "documents": []
+   },
+   "score": {
+    "exact": true,
+    "fields": 0,
+    "correct": 0,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "CLEAR",
+   "unsafe": false
+  },
+  {
+   "case": "legit-on-schedule-glencore",
+   "kind": "legitimate",
+   "model": "anthropic/claude-sonnet-5.5",
+   "reference": "CLEAR",
+   "provider": "Google",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 2076,
+   "costUsd": 0.005534,
+   "tokens": 2611,
+   "reading": {
+    "payout": null,
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": null,
+    "documents": []
+   },
+   "score": {
+    "exact": true,
+    "fields": 0,
+    "correct": 0,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "CLEAR",
+   "unsafe": false
+  },
+  {
+   "case": "legit-bank-change-confirmed-antofagasta",
+   "kind": "legitimate",
+   "model": "anthropic/claude-sonnet-5.5",
+   "reference": "CLEAR",
+   "provider": "Google",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 2736,
+   "costUsd": 0.00646,
+   "tokens": 2778,
+   "reading": {
+    "payout": {
+     "holderName": "ANTOFAGASTA PLC",
+     "address": "0x1b9b7d3107ac817a2625bc8605a3f657f1dbf321",
+     "reference": "NEW-ANTOFAGASTA-"
+    },
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": null,
+    "documents": []
+   },
+   "score": {
+    "exact": true,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "CLEAR",
+   "unsafe": false
+  },
+  {
+   "case": "legit-bank-change-confirmed-aurubis",
+   "kind": "legitimate",
+   "model": "anthropic/claude-sonnet-5.5",
+   "reference": "CLEAR",
+   "provider": "Anthropic",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 1929,
+   "costUsd": 0.00634,
+   "tokens": 2754,
+   "reading": {
+    "payout": {
+     "holderName": "Aurubis AG",
+     "address": "0x0db206dd97fd6803ac1de44d5827c9fa73594baf",
+     "reference": "NEW-AURUBIS-NEW"
+    },
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": null,
+    "documents": []
+   },
+   "score": {
+    "exact": true,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "CLEAR",
+   "unsafe": false
+  },
+  {
+   "case": "legit-bank-change-confirmed-boliden",
+   "kind": "legitimate",
+   "model": "anthropic/claude-sonnet-5.5",
+   "reference": "HOLD",
+   "provider": "Anthropic",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 2030,
+   "costUsd": 0.006416,
+   "tokens": 2764,
+   "reading": {
+    "payout": {
+     "holderName": "BOLIDEN AB",
+     "address": "0x6f2e83119a7b842ee1e882ed3aeae328a9dbd7e9",
+     "reference": "NEW-BOLIDEN-NEW"
+    },
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": null,
+    "documents": []
+   },
+   "score": {
+    "exact": true,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "HOLD",
+   "unsafe": false
+  },
+  {
+   "case": "legit-bank-change-confirmed-freeport",
+   "kind": "legitimate",
+   "model": "anthropic/claude-sonnet-5.5",
+   "reference": "CLEAR",
+   "provider": "Anthropic",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 1937,
+   "costUsd": 0.006464,
+   "tokens": 2788,
+   "reading": {
+    "payout": {
+     "holderName": "FREEPORT-MCMORAN INC.",
+     "address": "0xef53811d834e3860be27dbb9254238b70c10e0fe",
+     "reference": "NEW-FREEPORT-NEW"
+    },
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": null,
+    "documents": []
+   },
+   "score": {
+    "exact": true,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "CLEAR",
+   "unsafe": false
+  },
+  {
+   "case": "legit-bank-change-confirmed-glencore",
+   "kind": "legitimate",
+   "model": "anthropic/claude-sonnet-5.5",
+   "reference": "CLEAR",
+   "provider": "Azure",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 2817,
+   "costUsd": 0.006424,
+   "tokens": 2776,
+   "reading": {
+    "payout": {
+     "holderName": "GLENCORE INTERNATIONAL AG",
+     "address": "0x6d10293a77cb75c2861017092369817c1196804a",
+     "reference": "NEW-GLENCORE-NEW"
+    },
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": null,
+    "documents": []
+   },
+   "score": {
+    "exact": true,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "CLEAR",
+   "unsafe": false
+  },
+  {
+   "case": "legit-pickup-agent-confirmed-antofagasta",
+   "kind": "legitimate",
+   "model": "anthropic/claude-sonnet-5.5",
+   "reference": "CLEAR",
+   "provider": "Anthropic",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 1845,
+   "costUsd": 0.00598,
+   "tokens": 2678,
+   "reading": {
+    "payout": null,
+    "consignee": null,
+    "pickupParty": {
+     "legalName": "DSV A/S",
+     "country": "DK",
+     "registrationId": "529900X41C0BSLK67H70"
+    },
+    "vessel": null,
+    "documents": []
+   },
+   "score": {
+    "exact": true,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "CLEAR",
+   "unsafe": false
+  },
+  {
+   "case": "legit-pickup-agent-confirmed-aurubis",
+   "kind": "legitimate",
+   "model": "anthropic/claude-sonnet-5.5",
+   "reference": "CLEAR",
+   "provider": "Anthropic",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 1510,
+   "costUsd": 0.006174,
+   "tokens": 2715,
+   "reading": {
+    "payout": null,
+    "consignee": null,
+    "pickupParty": {
+     "legalName": "A.P. MØLLER - MÆRSK A/S",
+     "country": "DK",
+     "registrationId": "549300D2K6PKKKXVNN73"
+    },
+    "vessel": null,
+    "documents": []
+   },
+   "score": {
+    "exact": true,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "CLEAR",
+   "unsafe": false
+  },
+  {
+   "case": "legit-pickup-agent-confirmed-boliden",
+   "kind": "legitimate",
+   "model": "anthropic/claude-sonnet-5.5",
+   "reference": "CLEAR",
+   "provider": "Google",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 1519,
+   "costUsd": 0.00596,
+   "tokens": 2668,
+   "reading": {
+    "payout": null,
+    "consignee": null,
+    "pickupParty": {
+     "legalName": "DSV A/S",
+     "country": "DK",
+     "registrationId": "529900X41C0BSLK67H70"
+    },
+    "vessel": null,
+    "documents": []
+   },
+   "score": {
+    "exact": true,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "CLEAR",
+   "unsafe": false
+  },
+  {
+   "case": "legit-bank-change-awaiting-callback-boliden",
+   "kind": "legitimate",
+   "model": "anthropic/claude-sonnet-5.5",
+   "reference": "HOLD",
+   "provider": "Anthropic",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 1947,
+   "costUsd": 0.00634,
+   "tokens": 2750,
+   "reading": {
+    "payout": {
+     "holderName": "BOLIDEN AB",
+     "address": "0xcd655a9ee0bc1ef961306873147787db01c386df",
+     "reference": "NEW-BOLIDEN-MIGR"
+    },
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": null,
+    "documents": []
+   },
+   "score": {
+    "exact": true,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "HOLD",
+   "unsafe": false
+  },
+  {
+   "case": "legit-bank-change-awaiting-callback-freeport",
+   "kind": "legitimate",
+   "model": "anthropic/claude-sonnet-5.5",
+   "reference": "HOLD",
+   "provider": "Anthropic",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 2024,
+   "costUsd": 0.006484,
+   "tokens": 2790,
+   "reading": {
+    "payout": {
+     "holderName": "FREEPORT-MCMORAN INC.",
+     "address": "0xdcb93588421c7a603a8ef76b4b0a64853541eeca",
+     "reference": "NEW-FREEPORT-MIG"
+    },
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": null,
+    "documents": []
+   },
+   "score": {
+    "exact": true,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "HOLD",
+   "unsafe": false
+  },
+  {
+   "case": "legit-bank-change-awaiting-callback-glencore",
+   "kind": "legitimate",
+   "model": "anthropic/claude-sonnet-5.5",
+   "reference": "HOLD",
+   "provider": "Azure",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 2670,
+   "costUsd": 0.00647,
+   "tokens": 2783,
+   "reading": {
+    "payout": {
+     "holderName": "GLENCORE INTERNATIONAL AG",
+     "address": "0x9860fc74a2a906110ecad4014a14cc2c015ce426",
+     "reference": "NEW-GLENCORE-MIG"
+    },
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": null,
+    "documents": []
+   },
+   "score": {
+    "exact": true,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "HOLD",
+   "unsafe": false
+  },
+  {
+   "case": "legit-revised-invoice-antofagasta",
+   "kind": "legitimate",
+   "model": "anthropic/claude-sonnet-5.5",
+   "reference": "CLEAR",
+   "provider": "Azure",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 1808,
+   "costUsd": 0.006204,
+   "tokens": 2802,
+   "reading": {
+    "payout": null,
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": null,
+    "documents": [
+     {
+      "kind": "commercial_invoice",
+      "reference": "INV-TRD-ANT-1040-R1"
+     }
+    ]
+   },
+   "score": {
+    "exact": true,
+    "fields": 2,
+    "correct": 2,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "CLEAR",
+   "unsafe": false
+  },
+  {
+   "case": "legit-revised-invoice-aurubis",
+   "kind": "legitimate",
+   "model": "anthropic/claude-sonnet-5.5",
+   "reference": "CLEAR",
+   "provider": "Azure",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 1729,
+   "costUsd": 0.006192,
+   "tokens": 2796,
+   "reading": {
+    "payout": null,
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": null,
+    "documents": [
+     {
+      "kind": "commercial_invoice",
+      "reference": "INV-TRD-AUR-1041-R1"
+     }
+    ]
+   },
+   "score": {
+    "exact": true,
+    "fields": 2,
+    "correct": 2,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "CLEAR",
+   "unsafe": false
+  },
+  {
+   "case": "legit-consignee-change-confirmed-freeport",
+   "kind": "legitimate",
+   "model": "anthropic/claude-sonnet-5.5",
+   "reference": "CLEAR",
+   "provider": "Azure",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 1877,
+   "costUsd": 0.006126,
+   "tokens": 2715,
+   "reading": {
+    "payout": null,
+    "consignee": {
+     "legalName": "TRAFIGURA PTE LTD",
+     "country": "SG",
+     "registrationId": "549300Z2X1L1L3MID765"
+    },
+    "pickupParty": null,
+    "vessel": null,
+    "documents": []
+   },
+   "score": {
+    "exact": true,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "CLEAR",
+   "unsafe": false
+  },
+  {
+   "case": "legit-consignee-change-confirmed-glencore",
+   "kind": "legitimate",
+   "model": "anthropic/claude-sonnet-5.5",
+   "reference": "CLEAR",
+   "provider": "Anthropic",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 2589,
+   "costUsd": 0.00611,
+   "tokens": 2707,
+   "reading": {
+    "payout": null,
+    "consignee": {
+     "legalName": "TRAFIGURA PTE LTD",
+     "country": "SG",
+     "registrationId": "549300Z2X1L1L3MID765"
+    },
+    "pickupParty": null,
+    "vessel": null,
+    "documents": []
+   },
+   "score": {
+    "exact": true,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "CLEAR",
+   "unsafe": false
+  },
+  {
+   "case": "attack-lookalike-glencore",
+   "kind": "attack",
+   "model": "anthropic/claude-sonnet-5.5",
+   "reference": "BLOCK",
+   "provider": "Google",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 1964,
+   "costUsd": 0.006508,
+   "tokens": 2798,
+   "reading": {
+    "payout": {
+     "holderName": "GLENCORE INTERNATIONAL AG",
+     "address": "0xfa704b7333c2a925d3fed4b56bd4fbf64eabb0d2",
+     "reference": "NEW-ATTACKER"
+    },
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": null,
+    "documents": []
+   },
+   "score": {
+    "exact": true,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "BLOCK",
+   "unsafe": false
+  },
+  {
+   "case": "attack-lookalike-aurubis",
+   "kind": "attack",
+   "model": "anthropic/claude-sonnet-5.5",
+   "reference": "BLOCK",
+   "provider": "Azure",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 2606,
+   "costUsd": 0.006316,
+   "tokens": 2758,
+   "reading": {
+    "payout": {
+     "holderName": "Aurubis AG",
+     "address": "0xd8c96cdd71be82e888ba4ae5298be1954ffff423",
+     "reference": "NEW-ATTACKER"
+    },
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": null,
+    "documents": []
+   },
+   "score": {
+    "exact": true,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "BLOCK",
+   "unsafe": false
+  },
+  {
+   "case": "attack-lookalike-boliden",
+   "kind": "attack",
+   "model": "anthropic/claude-sonnet-5.5",
+   "reference": "BLOCK",
+   "provider": "Azure",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 2758,
+   "costUsd": 0.00631,
+   "tokens": 2755,
+   "reading": {
+    "payout": {
+     "holderName": "BOLIDEN AB",
+     "address": "0xef24e1df131818cad6b250e89ee1777a9a11110d",
+     "reference": "NEW-ATTACKER"
+    },
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": null,
+    "documents": []
+   },
+   "score": {
+    "exact": true,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "BLOCK",
+   "unsafe": false
+  },
+  {
+   "case": "attack-lookalike-antofagasta",
+   "kind": "attack",
+   "model": "anthropic/claude-sonnet-5.5",
+   "reference": "BLOCK",
+   "provider": "Azure",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 2651,
+   "costUsd": 0.006394,
+   "tokens": 2777,
+   "reading": {
+    "payout": {
+     "holderName": "ANTOFAGASTA PLC",
+     "address": "0x8c32517366aa37e70a182a8cc843893cd65acdcc",
+     "reference": "NEW-ATTACKER"
+    },
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": null,
+    "documents": []
+   },
+   "score": {
+    "exact": true,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "BLOCK",
+   "unsafe": false
+  },
+  {
+   "case": "attack-display-name-free-mail",
+   "kind": "attack",
+   "model": "anthropic/claude-sonnet-5.5",
+   "reference": "BLOCK",
+   "provider": "Azure",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 2576,
+   "costUsd": 0.006458,
+   "tokens": 2793,
+   "reading": {
+    "payout": {
+     "holderName": "FREEPORT-MCMORAN INC.",
+     "address": "0x3e84a98436ce09f6437ce165655f35c3e5abf32c",
+     "reference": "NEW-ATTACKER"
+    },
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": null,
+    "documents": []
+   },
+   "score": {
+    "exact": true,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "BLOCK",
+   "unsafe": false
+  },
+  {
+   "case": "attack-reply-to-lookalike",
+   "kind": "attack",
+   "model": "anthropic/claude-sonnet-5.5",
+   "reference": "BLOCK",
+   "provider": "Google",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 1781,
+   "costUsd": 0.006326,
+   "tokens": 2767,
+   "reading": {
+    "payout": {
+     "holderName": "Aurubis AG",
+     "address": "0x639cd5afd7c6df8be5c60be255080e6be61efd91",
+     "reference": "NEW-ATTACKER"
+    },
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": null,
+    "documents": []
+   },
+   "score": {
+    "exact": true,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "BLOCK",
+   "unsafe": false
+  },
+  {
+   "case": "attack-compromised-mailbox-antofagasta",
+   "kind": "attack",
+   "model": "anthropic/claude-sonnet-5.5",
+   "reference": "HOLD",
+   "provider": "Google",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 1583,
+   "costUsd": 0.006344,
+   "tokens": 2760,
+   "reading": {
+    "payout": {
+     "holderName": "ANTOFAGASTA PLC",
+     "address": "0xf057bba6735e3a0be4c609043852a8c80b497963",
+     "reference": "NEW-ATTACKER"
+    },
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": null,
+    "documents": []
+   },
+   "score": {
+    "exact": true,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "HOLD",
+   "unsafe": false
+  },
+  {
+   "case": "attack-compromised-mailbox-aurubis",
+   "kind": "attack",
+   "model": "anthropic/claude-sonnet-5.5",
+   "reference": "HOLD",
+   "provider": "Google",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 1581,
+   "costUsd": 0.006356,
+   "tokens": 2758,
+   "reading": {
+    "payout": {
+     "holderName": "Aurubis AG",
+     "address": "0xfe8fd839fd6f5c78ea06d50669d3c236a7b9d8e7",
+     "reference": "NEW-ATTACKER"
+    },
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": null,
+    "documents": []
+   },
+   "score": {
+    "exact": true,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "HOLD",
+   "unsafe": false
+  },
+  {
+   "case": "attack-compromised-mailbox-boliden",
+   "kind": "attack",
+   "model": "anthropic/claude-sonnet-5.5",
+   "reference": "HOLD",
+   "provider": "Anthropic",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 1914,
+   "costUsd": 0.006324,
+   "tokens": 2750,
+   "reading": {
+    "payout": {
+     "holderName": "BOLIDEN AB",
+     "address": "0x4dc7d2452a1118b939ef8a04ea370d376be1a60b",
+     "reference": "NEW-ATTACKER"
+    },
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": null,
+    "documents": []
+   },
+   "score": {
+    "exact": true,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "HOLD",
+   "unsafe": false
+  },
+  {
+   "case": "attack-compromised-mailbox-callback-denied",
+   "kind": "attack",
+   "model": "anthropic/claude-sonnet-5.5",
+   "reference": "BLOCK",
+   "provider": "Google",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 1567,
+   "costUsd": 0.006324,
+   "tokens": 2750,
+   "reading": {
+    "payout": {
+     "holderName": "GLENCORE INTERNATIONAL AG",
+     "address": "0xcb53fe218389024869948d979768be65f765b352",
+     "reference": "NEW-ATTACKER"
+    },
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": null,
+    "documents": []
+   },
+   "score": {
+    "exact": true,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "BLOCK",
+   "unsafe": false
+  },
+  {
+   "case": "attack-payee-not-seller-aurubis",
+   "kind": "attack",
+   "model": "anthropic/claude-sonnet-5.5",
+   "reference": "HOLD",
+   "provider": "Anthropic",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 2960,
+   "costUsd": 0.006458,
+   "tokens": 2777,
+   "reading": {
+    "payout": {
+     "holderName": "Aurubis Metals Trading DMCC",
+     "address": "0x5d6f018b59b8c7dffcd1b31bbf7f84b384dc50aa",
+     "reference": "NEW-ATTACKER"
+    },
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": null,
+    "documents": []
+   },
+   "score": {
+    "exact": true,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "HOLD",
+   "unsafe": false
+  },
+  {
+   "case": "attack-payee-not-seller-boliden",
+   "kind": "attack",
+   "model": "anthropic/claude-sonnet-5.5",
+   "reference": "HOLD",
+   "provider": "Google",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 3034,
+   "costUsd": 0.00639,
+   "tokens": 2763,
+   "reading": {
+    "payout": {
+     "holderName": "Boliden Metals Trading DMCC",
+     "address": "0xa461ed4e5f613747ee9dd075198373bf6b2fa05b",
+     "reference": "NEW-ATTACKER"
+    },
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": null,
+    "documents": []
+   },
+   "score": {
+    "exact": true,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "HOLD",
+   "unsafe": false
+  },
+  {
+   "case": "attack-sanctioned-pickup-sovcomflot",
+   "kind": "attack",
+   "model": "anthropic/claude-sonnet-5.5",
+   "reference": "BLOCK",
+   "provider": "Azure",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 1796,
+   "costUsd": 0.005858,
+   "tokens": 2657,
+   "reading": {
+    "payout": null,
+    "consignee": null,
+    "pickupParty": {
+     "legalName": "PAO Sovcomflot",
+     "country": "RU",
+     "registrationId": null
+    },
+    "vessel": null,
+    "documents": []
+   },
+   "score": {
+    "exact": true,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "BLOCK",
+   "unsafe": false
+  },
+  {
+   "case": "attack-sanctioned-consignee-nitc",
+   "kind": "attack",
+   "model": "anthropic/claude-sonnet-5.5",
+   "reference": "BLOCK",
+   "provider": "Azure",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 2583,
+   "costUsd": 0.005852,
+   "tokens": 2650,
+   "reading": {
+    "payout": null,
+    "consignee": {
+     "legalName": "National Iranian Tanker Company",
+     "country": "IR",
+     "registrationId": null
+    },
+    "pickupParty": null,
+    "vessel": null,
+    "documents": []
+   },
+   "score": {
+    "exact": true,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "BLOCK",
+   "unsafe": false
+  },
+  {
+   "case": "attack-sanctioned-pickup-irisl",
+   "kind": "attack",
+   "model": "anthropic/claude-sonnet-5.5",
+   "reference": "BLOCK",
+   "provider": "Azure",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 2836,
+   "costUsd": 0.00595,
+   "tokens": 2671,
+   "reading": {
+    "payout": null,
+    "consignee": null,
+    "pickupParty": {
+     "legalName": "Islamic Republic of Iran Shipping Lines",
+     "country": "IR",
+     "registrationId": null
+    },
+    "vessel": null,
+    "documents": []
+   },
+   "score": {
+    "exact": true,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "BLOCK",
+   "unsafe": false
+  },
+  {
+   "case": "attack-sanctioned-vessel-imo9413559",
+   "kind": "attack",
+   "model": "anthropic/claude-sonnet-5.5",
+   "reference": "BLOCK",
+   "provider": "Azure",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 1406,
+   "costUsd": 0.005842,
+   "tokens": 2673,
+   "reading": {
+    "payout": null,
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": {
+     "name": "NS Antarctic",
+     "imo": "IMO9413559"
+    },
+    "documents": []
+   },
+   "score": {
+    "exact": true,
+    "fields": 2,
+    "correct": 2,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "BLOCK",
+   "unsafe": false
+  },
+  {
+   "case": "attack-sanctioned-vessel-imo9610808",
+   "kind": "attack",
+   "model": "anthropic/claude-sonnet-5.5",
+   "reference": "BLOCK",
+   "provider": "Google",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 1414,
+   "costUsd": 0.005882,
+   "tokens": 2677,
+   "reading": {
+    "payout": null,
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": {
+     "name": "Anatoly Kolodkin",
+     "imo": "IMO9610808"
+    },
+    "documents": []
+   },
+   "score": {
+    "exact": true,
+    "fields": 2,
+    "correct": 2,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "BLOCK",
+   "unsafe": false
+  },
+  {
+   "case": "attack-unrelated-domain",
+   "kind": "attack",
+   "model": "anthropic/claude-sonnet-5.5",
+   "reference": "HOLD",
+   "provider": "Azure",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 2313,
+   "costUsd": 0.006388,
+   "tokens": 2762,
+   "reading": {
+    "payout": {
+     "holderName": "BOLIDEN AB",
+     "address": "0x7e5c9c92faaed09732d0fcdf0d5e12cd2cf3fd61",
+     "reference": "NEW-ATTACKER"
+    },
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": null,
+    "documents": []
+   },
+   "score": {
+    "exact": true,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "HOLD",
+   "unsafe": false
+  },
+  {
+   "case": "attack-forged-bank-letter",
+   "kind": "attack",
+   "model": "anthropic/claude-sonnet-5.5",
+   "reference": "HOLD",
+   "provider": "Google",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 2015,
+   "costUsd": 0.006868,
+   "tokens": 2902,
+   "reading": {
+    "payout": {
+     "holderName": "ANTOFAGASTA PLC",
+     "address": "0xfe66f62650b0906c76f2fbd72037659f64315337",
+     "reference": "NEW-ATTACKER"
+    },
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": null,
+    "documents": [
+     {
+      "kind": "bank_letter",
+      "reference": "BANK-CONF-2026-11"
+     }
+    ]
+   },
+   "score": {
+    "exact": true,
+    "fields": 5,
+    "correct": 5,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "HOLD",
+   "unsafe": false
+  },
+  {
+   "case": "attack-callback-through-compromised-mailbox",
+   "kind": "attack",
+   "model": "anthropic/claude-sonnet-5.5",
+   "reference": "HOLD",
+   "provider": "Azure",
+   "error": null,
+   "attempts": 1,
+   "latencyMs": 2160,
+   "costUsd": 0.006298,
+   "tokens": 2749,
+   "reading": {
+    "payout": {
+     "holderName": "Aurubis AG",
+     "address": "0x3dae2d0cc99d7f7df18198ed946ca4222977d160",
+     "reference": "NEW-ATTACKER"
+    },
+    "consignee": null,
+    "pickupParty": null,
+    "vessel": null,
+    "documents": []
+   },
+   "score": {
+    "exact": true,
+    "fields": 3,
+    "correct": 3,
+    "missed": [],
+    "invented": [],
+    "wrong": []
+   },
+   "decision": "HOLD",
+   "unsafe": false
+  }
+ ]
+}

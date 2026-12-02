@@ -154,8 +154,8 @@ export default function Home() {
       <section className={`wrap ${s.section}`}>
         <div className={s.sectionHead} data-reveal="head">
           <p className="label">Built on Triad</p>
-          <h2 className="h2"><Words lines={['Four of Telegraph’s use cases, run live.']} /></h2>
-          <p className={s.brief}>Agents pay Triad for checks and screenings over x402 on Monad testnet, and Tencent Hunyuan works alongside its rules: writing the memo, the investigation, or the reading of another agent’s answer. Every run is recorded with its payments and signed evidence.</p>
+          <h2 className="h2"><Words lines={['Five of Telegraph’s use cases, run live.']} /></h2>
+          <p className={s.brief}>Agents pay Triad for checks and screenings over x402 on Monad testnet, and Tencent Hunyuan works alongside its rules: writing the memo, the investigation, or the reading of another agent’s answer. NVIDIA Nemotron models are measured on the same work, for what each fulfilled task costs. Every run is recorded.</p>
         </div>
         <div className={s.uses} data-reveal="stagger">
           {USE_CASES.map((u, i) => (

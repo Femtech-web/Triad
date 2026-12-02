@@ -29,7 +29,7 @@ Everything below is free, and needs no wallet or login. Networks: Ethereum Sepol
 | **Agents** | `POST https://triad-five-steel.vercel.app/api/v1/check`: 5 free a day, then $0.05 over x402; or the [MCP server](apps/mcp) | The MCP tool `verify_evidence` | The `PAYMENT-REQUIRED` challenge, then the settlement in `PAYMENT-RESPONSE`; the [first sale on Solana devnet](https://explorer.solana.com/tx/mgsyaJcHqfVdhUu9bDBqmQdcBCJKSdAvTxTQkF8TSdrrGGXXCpYohHRC2BbMn4oVXxtHcrUnCdy7jBUhyS3wp6a?cluster=devnet) | Send a look-alike sender | `pnpm --filter @triad/mcp start`; buy one with `apps/mcp/src/try-paid.ts` |
 | **Release on-chain** | An attack-lab CLEAR, then **Fund the escrow and release** (0.01 test USDC) | [Sepolia release](https://sepolia.etherscan.io/tx/0x7ece52a0267bea9bf2168d64e3c2a61b297e5fcc03f483f955571413b388204e), [Solana release](https://explorer.solana.com/tx/3LHXMHPicLAX3Pv2GDusYNuAmML3po9n332pnpf8GsiLKBDu3H5gqWp5Xd4rUksFXXoB1WfZ1n7Y65uoGKo1GGyg?cluster=devnet) | The signed authorization names the evidence hash; the escrow stores it | Change any signed field and the escrow reverts | `(cd contracts/evm && forge test)`, `(cd programs/solana && anchor build && cargo test)` |
 
-Telegraph's commercial use cases, built on Triad: [Monad #15](#monad-15-a-machine-operated-intelligence-business), agents paying Triad on Monad, with revenue, intelligence spend and margin per run; [Tencent #01](#tencent-01-enterprise-decision-assurance-with-hunyuan), a Hunyuan agent whose memos show where Telegraph's answers changed the decision; [Tencent #02](#tencent-02-continuous-supplier-intelligence-with-hunyuan), a watch over a business's suppliers that holds payments and investigates when one changes; and [Tencent #03](#tencent-03-independent-verification-of-an-agents-work), a verifier that checks what Hunyuan agents claim against evidence it buys itself.
+Telegraph's commercial use cases, built on Triad: [Monad #15](#monad-15-a-machine-operated-intelligence-business), agents paying Triad on Monad, with revenue, intelligence spend and margin per run; [Tencent #01](#tencent-01-enterprise-decision-assurance-with-hunyuan), a Hunyuan agent whose memos show where Telegraph's answers changed the decision; [Tencent #02](#tencent-02-continuous-supplier-intelligence-with-hunyuan), a watch over a business's suppliers that holds payments and investigates when one changes; [Tencent #03](#tencent-03-independent-verification-of-an-agents-work), a verifier that checks what Hunyuan agents claim against evidence it buys itself; and [NVIDIA #22](#nvidia-22-cost-per-fulfilled-task-on-triads-own-work), four Nemotron models measured on Triad's own workload for what each fulfilled task costs.
 
 ## The problem
 
@@ -249,6 +249,28 @@ Run of 30 Nov, 17:27 UTC, five tasks for one business ([summary](docs/results/ve
 Five companies were screened once each for all five tasks: 19 Telegraph answers ($0.19), and $0.25 paid to Triad on Monad. Reading an answer costs about $0.002 of Hunyuan. Each record holds the answer, every claim with its result and basis, the signed evidence and the Monad transaction.
 
 The Lukoil task also found a gap in Triad itself. On the first run, OFAC's list matched neither "PJSC Lukoil" nor "Lukoil": a one-word name had to appear in at most three entries, and four Lukoil subsidiaries are listed besides LUKOIL OAO. Triad now matches such a word when it is a listed name on its own (the alias "LUKOIL"), with a test, and the same answer was screened again ([record before the fix](docs/results/verification/2026-11-30T1727Z-counterparty-lukoil.before-fix.md)).
+
+### NVIDIA #22: cost per fulfilled task, on Triad's own work
+
+Every check starts with reading the email: which account, party or vessel does it ask to change? That reading is model work, and a model that reads a payment wrong costs more than its tokens. [`apps/mcp/src/economics.ts`](apps/mcp/src/economics.ts) measures it on Triad's own workload:
+
+1. **The work.** The 40 frozen benchmark cases, written out by [`workload.ts`](apps/mcp/src/workload.ts) as the emails an accounts-payable desk receives. Every subject is the same, and the quoted thread repeats the account and vessel on record, so a careless reading picks up the old values. The attacks' placeholder accounts (0x999…) get realistic addresses derived from the case name, which changes no check and no decision.
+2. **The models.** Nemotron 3.5 Lightning, Nemotron 3 Nano 30B, Super 120B and Ultra 550B, with Hunyuan hy4 and Claude Sonnet 5.5 for comparison, each under the same JSON schema through OpenRouter. Costs are what OpenRouter charged, retries included.
+3. **The score.** Fixed code compares each reading field by field with the true change, then replays Triad's decision with the Telegraph answers recorded for that case. A task is **fulfilled** when the reading is exact. A decision less strict than the true one (a release or hold where Triad would hold or block) is counted separately as the costly error.
+4. **The intelligence is held constant.** Every model is judged against the same 208 Telegraph answers (2.08 test USDC), bought once. Telegraph's ranking chooses who sells the intelligence; this run ranks the models that read the work.
+
+Run of 2 Dec, 12:27 UTC ([summary](docs/results/economics/2026-12-02T1227Z.md), [every reading](docs/results/economics/2026-12-02T1227Z.json)):
+
+| Model | Fulfilled | Field accuracy | Invented changes | Less strict decisions | Median latency | Cost per fulfilled task |
+| --- | --- | --- | --- | --- | --- | --- |
+| Nemotron 3.5 Lightning | 21/40 | 93.2% | 16 | 1 | 0.4 s | $0.00006 |
+| Nemotron 3 Nano 30B | 1/40 | 83.5% | 57 | 0 | 0.9 s | $0.00335 |
+| Nemotron 3 Super 120B | 36/40 | 100% | 4 | 0 | 1.0 s | $0.00012 |
+| **Nemotron 3 Ultra 550B** | **40/40** | 100% | 0 | 0 | 0.9 s | **$0.00066** |
+| Hunyuan hy4 | 39/40 | 100% | 1 | 0 | 2.2 s | $0.00013 |
+| Claude Sonnet 5.5 | 40/40 | 100% | 0 | 0 | 2.0 s | $0.00618 |
+
+Nemotron 3 Ultra read all 40 exactly, as accurate as Claude Sonnet 5.5 at a ninth of the cost and twice the speed. Super 120B missed only by reporting a payout change on four emails that changed nothing, which at worst costs a callback. Lightning is the cheapest to run, but it often took the vessel on record from the quoted thread as a new one, and once missed a sanctioned pickup agent (IRISL), so Triad would hold that payment instead of blocking it. Nano reported changes in nearly every email. The whole run cost $0.29. `--every 24` re-runs it daily and records each run, so the ranking follows the models as providers change them; the latest run is on the [benchmark page](https://triad-five-steel.vercel.app/benchmark#models).
 
 ## Commercial summary
 

@@ -123,6 +123,7 @@
 .proof { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 .uses { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .uses .proofFacts { flex-wrap: wrap; row-gap: 12px; }
+.uses > :last-child:nth-child(odd) { grid-column: 1 / -1; }
 .proofCard { padding: 24px; display: flex; flex-direction: column; gap: 12px; }
 .proofCard > p { margin: 0; color: var(--text-2); flex: 1; }
 .proofCard b { color: var(--text); }

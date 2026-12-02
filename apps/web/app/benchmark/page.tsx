@@ -3,8 +3,8 @@ import Link from 'next/link';
 import { Verdict } from '@/components/verdict';
 import { consoleCases } from '@/lib/cases';
 import type { ConsoleCase } from '@/lib/cases';
-import { benchmarkManifest, benchmarkReport, lookalikeResults, roiReport } from '@/lib/data';
-import type { BenchmarkResult, BenchmarkSummary } from '@/lib/data';
+import { benchmarkManifest, benchmarkReport, latestModelRun, lookalikeResults, roiReport } from '@/lib/data';
+import type { BenchmarkResult, BenchmarkSummary, ModelRun } from '@/lib/data';
 import { CATEGORY_LABEL, money, short } from '@/lib/format';
 import s from './benchmark.module.css';
 
@@ -48,6 +48,50 @@ function Card({ summary, name, what, lead }: { summary: BenchmarkSummary | undef
   );
 }
 
+const RECORDS = 'https://github.com/Femtech-web/Triad/blob/main/docs/results/economics';
+const perTask = (n: number | null) => (n === null ? '–' : `$${n.toFixed(5)}`);
+
+function Models({ run }: { run: ModelRun }) {
+  const top = Math.max(...run.summaries.map((m) => m.fulfilled));
+  const atTop = run.summaries.filter((m) => m.fulfilled === top).sort((a, b) => a.costPerFulfilled! - b.costPerFulfilled!);
+  const best = atTop[0]!;
+  const dearest = atTop.at(-1)!;
+  const cheapest = [...run.summaries].filter((m) => m.costPerFulfilled !== null).sort((a, b) => a.costPerFulfilled! - b.costPerFulfilled!)[0]!;
+  const record = run.file.replace(/\.json$/, '');
+  return (
+    <section id="models" className={`wrap ${s.findings}`}>
+      <div className={s.sectionHead}>
+        <h2 className="h2">Which model should read the email?</h2>
+        <p className={s.sectionLede}>Before Triad checks anything, something has to read the email and say what it asks to change. Six models read the same {best.tasks} cases, written out as the emails an accounts-payable desk receives, with the account and vessel on record repeated in the quoted thread. Fixed code scored each reading field by field and replayed Triad’s decision with the Telegraph answers recorded for that case. A task is fulfilled only when the reading is exact. NVIDIA #22.</p>
+      </div>
+      <div className={s.stats}>
+        <div className={`card ${s.stat} ${s.statLead}`}><span className={s.statLabel}>Best value at the top score</span><span className={s.statValue}>{perTask(best.costPerFulfilled)}</span><span className={s.statNote}>per fulfilled task, {best.label}: {best.fulfilled} of {best.tasks} read exactly.{dearest !== best && ` ${dearest.label} also read ${top} exactly, at ${Math.round(dearest.costPerFulfilled! / best.costPerFulfilled!)}× the cost.`}</span></div>
+        <div className={`card ${s.stat}`}><span className={s.statLabel}>Cheapest per fulfilled task</span><span className={s.statValue}>{perTask(cheapest.costPerFulfilled)}</span><span className={s.statNote}>{cheapest.label}, but only {cheapest.fulfilled} of {cheapest.tasks} exact{cheapest.unsafe > 0 && `, with ${cheapest.unsafe} decision less strict than the true one`}</span></div>
+        <div className={`card ${s.stat}`}><span className={s.statLabel}>Intelligence held constant</span><span className={s.statValue}>{run.intelligence.answers} <small>answers</small></span><span className={s.statNote}>{run.intelligence.usdc.toFixed(2)} test USDC of Telegraph intelligence, bought once; every model is judged against it</span></div>
+      </div>
+      <div className={`card ${s.scroll}`}>
+        <table className={s.models}>
+          <thead><tr><th>Model</th><th>Fulfilled</th><th>Field accuracy</th><th>Invented changes</th><th>Less strict decisions</th><th>Median latency</th><th>Cost per fulfilled task</th></tr></thead>
+          <tbody>
+            {run.summaries.map((m) => (
+              <tr key={m.model} className={m === best ? s.bestRow : undefined}>
+                <td><span className={s.caseTitle}>{m.label}</span><span className={s.caseSeller}>{m.maker} · served by {m.providers.join(', ')}</span></td>
+                <td className={m.fulfilled === top ? s.good : undefined}>{m.fulfilled}/{m.tasks}</td>
+                <td>{(m.fieldAccuracy * 100).toFixed(1)}%</td>
+                <td>{m.inventedChanges}</td>
+                <td className={m.unsafe ? s.bad : undefined}>{m.unsafe}</td>
+                <td>{(m.latencyMs.median / 1000).toFixed(1)} s</td>
+                <td className="mono">{perTask(m.costPerFulfilled)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p className={s.graded}>Run {run.at.slice(0, 16).replace('T', ' ')} UTC through OpenRouter, costs as charged. An invented change is one the email never asks for; a less strict decision is where Triad would release or hold a payment it holds or blocks on the true change. Every reading, score and decision is in the <a href={`${RECORDS}/${record}.md`} target="_blank" rel="noreferrer">run record</a>.</p>
+    </section>
+  );
+}
+
 function Rows({ list, results }: { list: ConsoleCase[]; results: Map<string, BenchmarkResult> }) {
   return list.map((c) => (
     <tr key={c.name}>
@@ -72,6 +116,7 @@ export default function BenchmarkPage() {
   const results = new Map((report?.results ?? []).map((r) => [`${r.contestant}:${r.scenario}`, r]));
   const roi = roiReport();
   const lookalikes = lookalikeResults();
+  const models = latestModelRun();
   const head = <thead><tr><th>Case</th><th>Expected</th><th>Triad</th><th>Baseline</th><th>Frontier</th><th /></tr></thead>;
   return (
     <>
@@ -144,6 +189,8 @@ export default function BenchmarkPage() {
           </div>
         </section>
       )}
+
+      {models && <Models run={models} />}
 
       {(['attack', 'legitimate'] as const).map((group) => (
         <section key={group} className={`wrap ${s.cases}`}>

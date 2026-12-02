@@ -37,4 +37,11 @@ export const USE_CASES: UseCase[] = [
     record: { label: 'Five verified tasks', href: `${REPO}/blob/main/docs/results/verification/2026-11-30T1727Z.md` },
     agent: { label: 'verifier.ts', href: `${REPO}/blob/main/apps/mcp/src/verifier.ts` }, docs: '/docs/use-cases#tencent-03',
   },
+  {
+    id: 'NVIDIA #22', title: 'Cost per fulfilled task, on Triad’s own work',
+    text: 'Four NVIDIA Nemotron models, Hunyuan and Claude read the same 40 emails for what each asks to change. Fixed code scores every reading and replays Triad’s decision with the Telegraph answers recorded for that case. Nemotron 3 Ultra read all 40 exactly at a ninth of Claude’s cost. It re-runs on a schedule.',
+    facts: [['Nemotron 3 Ultra', '40/40 · $0.00066'], ['Hunyuan hy4', '39/40 · $0.00013'], ['Claude Sonnet 5.5', '40/40 · $0.00618']],
+    record: { label: 'Model run, 2 Dec', href: `${REPO}/blob/main/docs/results/economics/2026-12-02T1227Z.md` },
+    agent: { label: 'economics.ts', href: `${REPO}/blob/main/apps/mcp/src/economics.ts` }, docs: '/docs/use-cases#nvidia-22',
+  },
 ];
