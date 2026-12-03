@@ -10,11 +10,10 @@ import '@triad/intel/dns';
 import { createHash } from 'node:crypto';
 import { lstat, mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import { join, relative, resolve } from 'node:path';
-import { getBase58Encoder } from '@solana/kit';
+import { createKeyPairSignerFromBytes, getBase58Encoder } from '@solana/kit';
 import { createPublicClient, http, parseAbi, parseEventLogs } from 'viem';
 import type { Hex } from 'viem';
-import { privateKeyToAccount } from 'viem/accounts';
-import { createEscrowClient, createEscrowTelegraphClient, escrowPolicy, TELEGRAPH_TESTNET } from '@triad/intel';
+import { createX402SolanaTelegraphClient, TELEGRAPH_TESTNET } from '@triad/intel';
 import type { Delivery } from '@triad/intel';
 import { releaseRails, shipmentEscrowAbi } from '@triad/settle';
 
@@ -152,16 +151,14 @@ function judge(e: Entry, read: ChainRead): { verdict: Verdict; reason: string } 
 }
 
 async function loadOperator() {
-  const path = join(ROOT, '.secrets/evm-operator.json');
-  if (((await lstat(path)).mode & 0o077) !== 0) throw new Error('evm-operator.json must be readable only by its owner.');
-  return privateKeyToAccount((JSON.parse(await readFile(path, 'utf8')) as { private_key: Hex }).private_key);
+  const path = join(ROOT, '.secrets/solana-operator.json');
+  if (((await lstat(path)).mode & 0o077) !== 0) throw new Error('solana-operator.json must be readable only by its owner.');
+  return createKeyPairSignerFromBytes(new Uint8Array(JSON.parse(await readFile(path, 'utf8')) as number[]));
 }
-const operator = await loadOperator();
 const calls = 60;
-const telegraph = createEscrowTelegraphClient(createEscrowClient({
-  policy: escrowPolicy(TELEGRAPH_TESTNET), maxTotalUusdc: BigInt(calls) * TELEGRAPH_TESTNET.maxCallUusdc,
-  signer: { address: operator.address, signMessage: (message: string) => operator.signMessage({ message }) },
-}));
+const telegraph = createX402SolanaTelegraphClient({
+  signer: await loadOperator(), rpcUrl: releaseRails('testnet').solana.rpc, maxTotalUusdc: BigInt(calls) * TELEGRAPH_TESTNET.maxCallUusdc,
+});
 const field = (d: Delivery, k: string) => {
   const status = d.body.field_status?.[k];
   const v = d.body.result?.[k];
@@ -192,7 +189,7 @@ async function pool<T, R>(items: T[], n: number, f: (t: T) => Promise<R>): Promi
 interface Checked { entry: Entry; read: ChainRead; telegraph: Lookup; telegraphAgrees: boolean | null; verdict: Verdict; reason: string; explorer: string }
 interface Quote { intent: string; params: Record<string, string>; value: number | null; miner: string | null; receipt: string | null; amountUusdc: string }
 interface PartnerAnswer { team: string; miner: string; intent: string; params: Record<string, string>; fields: Record<string, unknown>; receipt: string | null; amountUusdc: string; reason?: string }
-interface Run { ranAt: string; checked: Checked[]; quotes: { ethGas: Quote; baseGas: Quote; eth: Quote; sol: Quote }; partners?: { askedAt: string; answers: PartnerAnswer[] } }
+interface Run { ranAt: string; rail?: string; checked: Checked[]; quotes: { ethGas: Quote; baseGas: Quote; eth: Quote; sol: Quote }; partners?: { askedAt: string; answers: PartnerAnswer[] } }
 
 // Other teams' Miners, bought by routing ID through Telegraph: Truvian's on-chain lookups as a second source on the Sepolia
 // releases, Argus's Strike order-book prices for the route costs, and MONEY OWED's SLA check on Vercel, where Triad's paid
@@ -297,7 +294,7 @@ Gas is what Triad's Sepolia releases used, and lamports what its Solana devnet t
 | --- | --- | --- | --- | --- |
 ${routes.map((r) => `| ${r.kind === 'sale' ? 'Agent pays Triad (x402)' : 'Escrow release'} | ${r.gasUsed ?? 'none'} | ${money(r.ethereumUsd)} | ${money(r.baseUsd)} | ${money(r.solanaUsd)} |`).join('\n')}
 
-Telegraph intelligence bought for this run: ${usd(spent)} (paid from Triad's Sepolia escrow balance).
+Telegraph intelligence bought for this run: ${usd(spent)} (${run.rail === 'solana-x402' ? 'paid per answer over x402 on Solana devnet' : 'paid from Triad\'s Sepolia escrow balance'}).
 ${partnerSection(run, routes)}`;
 }
 
@@ -337,7 +334,7 @@ if (process.argv[2] === '--partners') {
     quote('GAS_PRICE_GENERAL', { chain: 'ethereum' }, 'gas_price_gwei'), quote('GAS_PRICE_GENERAL', { chain: 'base' }, 'gas_price_gwei'),
     quote('CRYPTO_PRICE_USD', { symbol: 'ETH' }, 'price_usd'), quote('CRYPTO_PRICE_USD', { symbol: 'SOL' }, 'price_usd'),
   ]);
-  const run: Run = { ranAt: new Date().toISOString(), checked, quotes: { ethGas, baseGas, eth, sol } };
+  const run: Run = { ranAt: new Date().toISOString(), rail: telegraph.rail, checked, quotes: { ethGas, baseGas, eth, sol } };
   const { summary, routes, count, spent } = summarize(run);
   const out = resolve(RESULTS, DRY ? '../../.cache/settlement-dry' : 'settlement');
   const stamp = run.ranAt.slice(0, 16).replace(/:/g, '');

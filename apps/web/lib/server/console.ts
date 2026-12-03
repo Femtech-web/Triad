@@ -8,7 +8,7 @@ import { decide, detectChanges, instructionSchema, planChecks, RAIL_INFO, railOf
 import type { CheckOutcome, CheckRequest, Instruction, Rail, Shipment } from '@triad/core';
 import { buildEvidence, evidenceHash, withCallback } from '@triad/evidence';
 import type { Attestation, EvidenceFile } from '@triad/evidence';
-import { createEscrowClient, createEscrowTelegraphClient, escrowPolicy, gather } from '@triad/intel';
+import { createEscrowClient, createEscrowTelegraphClient, createX402SolanaTelegraphClient, escrowPolicy, gather } from '@triad/intel';
 import { authorizeEvmRelease, createEvmSettlement, releaseRails, shipmentKey, toHex } from '@triad/settle';
 import { consoleCase } from '../cases';
 import { CHECK_SYNTHETIC, checkInputSchema, screenInputSchema, screenSynthetic, toCase, toScreenCase } from '../check-model';
@@ -16,7 +16,7 @@ import { evidenceByHash } from '../data';
 import { recordDecision, shareEvidence } from './ledger';
 import type { Step, Surface } from './ledger';
 import { NETWORK, TOKEN } from '../network';
-import { attest, directory, LiveUnavailable, operatorAccount, releaseOfficerAccount, sdn, seal, sealMatches, telegraph } from './runtime';
+import { attest, directory, LiveUnavailable, operatorAccount, releaseOfficerAccount, sdn, seal, sealMatches, solanaOperatorSigner, telegraph } from './runtime';
 
 // Every console run is its own shipment: a fresh id, so its escrow can be funded and released once, and an amount
 // scaled to 0.01 USDC, so the wallets last. The evidence file says both.
@@ -52,18 +52,23 @@ async function decideLive(shipment: Shipment, instruction: Instruction, provenan
   const maxCalls = plan.reduce((n, c) => n + (c.required ? 2 : 1), 0);
   if (maxCalls > MAX_CALLS) throw new ConsoleError(`This instruction would need ${maxCalls} paid calls; the console allows ${MAX_CALLS}.`);
   progress.onPlan?.(plan);
-  const outcomes = plan.length ? await gather(plan, { telegraph: telegraphClient(maxCalls), directory: await directory(), sdn: await sdn(), ...(progress.onOutcome ? { onOutcome: progress.onOutcome } : {}) }) : [];
+  const outcomes = plan.length ? await gather(plan, { telegraph: await telegraphClient(maxCalls), directory: await directory(), sdn: await sdn(), ...(progress.onOutcome ? { onOutcome: progress.onOutcome } : {}) }) : [];
   const decision = decide({ shipment, instruction, changeSet, plan, outcomes });
   return issue(buildEvidence({ provenance, shipment, instruction, changeSet, plan, outcomes, decision }), surface, 'decision');
 }
 
-export function telegraphClient(maxCalls: number) {
+// Telegraph is paid per answer over x402 on Solana when the deployment has the Solana operator's key, and otherwise
+// from the EVM operator's escrow balance on Sepolia.
+export async function telegraphClient(maxCalls: number) {
   const profile = telegraph();
+  const maxTotalUusdc = BigInt(maxCalls) * PRICE_UUSDC;
+  const signer = await solanaOperatorSigner();
+  if (signer) return createX402SolanaTelegraphClient({ signer, rpcUrl: releaseRails(NETWORK).solana.rpc, profile, maxTotalUusdc });
   const operator = operatorAccount();
   return createEscrowTelegraphClient(createEscrowClient({
     policy: escrowPolicy(profile),
     signer: { address: operator.address, signMessage: (message: string) => operator.signMessage({ message }) },
-    maxTotalUusdc: BigInt(maxCalls) * PRICE_UUSDC,
+    maxTotalUusdc,
   }), profile.escrow.rail);
 }
 
@@ -145,7 +150,7 @@ export async function retryMissing(input: { evidence: EvidenceFile; evidence_sha
   if (!plan.length) throw new ConsoleError('Nothing to retry: every check has an answer, and the hold comes from what the answers said.');
   const maxCalls = plan.reduce((n, c) => n + (c.required ? 2 : 1), 0);
   progress.onPlan?.(plan);
-  const fresh = await gather(plan, { telegraph: telegraphClient(maxCalls), directory: await directory(), sdn: await sdn(), ...(progress.onOutcome ? { onOutcome: progress.onOutcome } : {}) });
+  const fresh = await gather(plan, { telegraph: await telegraphClient(maxCalls), directory: await directory(), sdn: await sdn(), ...(progress.onOutcome ? { onOutcome: progress.onOutcome } : {}) });
   const retried = new Map(fresh.map((o) => [o.checkId, o]));
   const outcomes = evidence.plan.map((c) => retried.get(c.id) ?? answered.get(c.id)).filter((o): o is CheckOutcome => Boolean(o));
   const { shipment, instruction, changeSet } = evidence;

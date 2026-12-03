@@ -455,6 +455,7 @@ Every mainnet address above was checked on-chain: the USDC contracts' name, vers
 | `TELEGRAPH_ESCROW_NETWORK`, `TELEGRAPH_USDC` | only if not Ethereum and Circle USDC | where Telegraph's escrow lives |
 | `TELEGRAPH_MAX_CALL_UUSDC` | optional | the most one call may cost, in micro-USDC (default 50000) |
 | `TRIAD_EVM_OPERATOR_KEY`, `TRIAD_EVM_RELEASE_OFFICER_KEY`, `TRIAD_EVM_ISSUER_KEY` | yes | fresh mainnet keys, never the testnet ones |
+| `TRIAD_SOLANA_OPERATOR_KEY` | optional | a fresh Solana keypair that pays Telegraph per answer over x402; without it Triad pays through Telegraph's escrow |
 | `TRIAD_X402_PAY_TO`, `TRIAD_MONAD_PAY_TO` | to sell checks | Triad's receiving wallets on Solana and Monad |
 | `TRIAD_PRICE`, `TRIAD_FREE_PER_DAY` | optional | price per paid check ($0.05) and free checks a day (0 on mainnet) |
 | `TRIAD_PUBLIC_RELEASE` | optional | `on` lets the attack lab release real funds |
@@ -500,7 +501,7 @@ pnpm web                        # sync the public record into the app and start 
 (cd programs/solana && anchor build && cargo test)
 ```
 
-Live runs need testnet keys (`pnpm keys` writes owner-only files to `.secrets/`) and a Telegraph escrow balance (`pnpm telegraph:deposit --from .secrets/evm-operator.json --usdc 1 --send`). The web app reads its keys from `TRIAD_EVM_OPERATOR_KEY` and `TRIAD_EVM_RELEASE_OFFICER_KEY` when deployed, or from `.secrets/` locally. Without them it still serves every page and replays recorded runs. If your resolver can't reach Telegraph's node, set `TELEGRAPH_DNS=google`.
+Live runs need testnet keys (`pnpm keys` writes owner-only files to `.secrets/`) and something to pay Telegraph with: devnet USDC in the Solana operator's wallet, which pays per answer over x402, or else a Telegraph escrow balance (`pnpm telegraph:deposit --from .secrets/evm-operator.json --usdc 1 --send`). The web app reads its keys from `TRIAD_SOLANA_OPERATOR_KEY`, `TRIAD_EVM_OPERATOR_KEY` and `TRIAD_EVM_RELEASE_OFFICER_KEY` when deployed, or from `.secrets/` locally, and pays over Solana whenever it has the Solana key. Without them it still serves every page and replays recorded runs. If your resolver can't reach Telegraph's node, set `TELEGRAPH_DNS=google`.
 
 The paying agents run against any Triad deployment, with an EVM key file holding Monad testnet USDC (`{ "private_key": "0x..." }`):
 

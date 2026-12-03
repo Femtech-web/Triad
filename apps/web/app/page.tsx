@@ -193,7 +193,7 @@ export default function Home() {
             <div className={s.chainTop}><span className="chip">Ethereum Sepolia</span><span className="mono muted">escrow · Foundry</span></div>
             <h3 className="h3">Pays, settles and signs</h3>
             <ul className={s.chainList}>
-              <li><span className="label">Pays</span><span>Telegraph through its escrow rail, one EIP-191 authorization per call.</span></li>
+              <li><span className="label">Pays</span><span>Telegraph through its escrow rail, one EIP-191 authorization per call, on a deployment without a Solana key.</span></li>
               <li><span className="label">Settles</span><span>The trade sits in <span className="mono">ShipmentEscrow</span>; an EIP-712 authorization releases it.{evm && <> <a className="mono" href={evm.explorer} target="_blank" rel="noreferrer">{short(evm.transaction, 6, 4)}</a></>}</span></li>
               <li><span className="label">Signs</span><span>Every evidence file’s hash, with Triad’s issuer key, so anyone can check where a file came from. <Link href="/evidence">Verify one →</Link></span></li>
             </ul>

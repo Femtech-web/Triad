@@ -574,7 +574,8 @@ pnpm web                        # sync the public record into the app and start 
 (cd programs/solana && anchor build && cargo test)`}</Code>
       <h2 id="keys">Keys and settings</h2>
       <KV rows={[
-        [<code key="1">TRIAD_EVM_OPERATOR_KEY</code>, 'Pays Telegraph and funds escrows on Sepolia.'],
+        [<code key="9">TRIAD_SOLANA_OPERATOR_KEY</code>, 'Pays Telegraph per answer over x402 on Solana: a Solana CLI keypair, the JSON array of 64 bytes.'],
+        [<code key="1">TRIAD_EVM_OPERATOR_KEY</code>, 'Funds escrows on Sepolia, and pays Telegraph from its escrow balance when there is no Solana key.'],
         [<code key="2">TRIAD_EVM_RELEASE_OFFICER_KEY</code>, 'Signs release authorizations.'],
         [<code key="3">TRIAD_EVM_ISSUER_KEY</code>, 'Signs evidence hashes.'],
         [<code key="4">TRIAD_SEAL_SECRET</code>, 'Seals issued results so a callback can’t be forged.'],

@@ -33,7 +33,7 @@ export async function runClaim(submitted: unknown): Promise<IssuedClaim> {
   const plan = planClaimChecks(claim);
   const maxCalls = plan.reduce((n, c) => n + (c.required ? 2 : 1), 0);
   const [outcomes, weather] = await Promise.all([
-    gather(plan, { telegraph: telegraphClient(maxCalls), directory: await directory(), sdn: await sdn() }),
+    gather(plan, { telegraph: await telegraphClient(maxCalls), directory: await directory(), sdn: await sdn() }),
     claim.claim.cause === 'heavy_weather' ? weatherRecord(claim.claim.lossPlace, claim.claim.lossDate).catch(() => null) : Promise.resolve(null),
   ]);
   const paid = outcomes.flatMap((o) => o.sources).flatMap((s) => (s.purchase ? [BigInt(s.purchase.amountUusdc)] : []));

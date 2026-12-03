@@ -13,7 +13,7 @@ import { releaseRails } from '@triad/settle';
 import { loadEvmAccount, loadSolanaSigner, secretsDir } from './keys.js';
 import { fundCommand, releaseCommand } from './settle.js';
 
-// triad decide <scenario.json> [--send] [--rail escrow|solana] [--key <file>]    plan a scenario's checks; with --send, buy them
+// triad decide <scenario.json> [--send] [--rail solana|escrow] [--key <file>]    plan a scenario's checks; with --send, buy them
 //   (Telegraph escrow or Solana x402) and decide
 // triad verify <evidence.json>                           recompute an evidence file's hash and check its receipts
 // triad fund <scenario.json> [--send]                    lock the shipment's payment in its escrow (the operator pays)
@@ -64,7 +64,7 @@ async function decideCommand(args: string[]) {
   if (!args.includes('--send')) { console.log('Dry run: add --send to buy the checks.'); return; }
 
   // "sepolia" is the escrow rail's earlier name.
-  const rail = option(args, '--rail') ?? 'escrow';
+  const rail = option(args, '--rail') ?? 'solana';
   const budget = BigInt(maxCalls) * PRICE_UUSDC;
   const profile = telegraphProfile(NETWORK);
   let telegraph: TelegraphClient;

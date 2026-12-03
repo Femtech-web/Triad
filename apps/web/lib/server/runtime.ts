@@ -2,6 +2,8 @@ import 'server-only';
 import { createHash, createHmac, timingSafeEqual } from 'node:crypto';
 import { existsSync, lstatSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { createKeyPairSignerFromBytes } from '@solana/kit';
+import type { KeyPairSigner } from '@solana/kit';
 import { privateKeyToAccount } from 'viem/accounts';
 import type { Hex } from 'viem';
 import { attestationMessage } from '@triad/evidence/canonical';
@@ -46,6 +48,28 @@ export function releaseOfficerAccount() {
 }
 
 export class LiveUnavailable extends Error {}
+
+// The Solana operator pays Telegraph per answer over x402. Its keypair is the Solana CLI's JSON array of 64 bytes:
+// TRIAD_SOLANA_OPERATOR_KEY when deployed, the .secrets file locally (testnet only, as for the EVM keys).
+function solanaKeyBytes(): Uint8Array | null {
+  const parse = (text: string, from: string) => {
+    let bytes: unknown = null;
+    try { bytes = JSON.parse(text); } catch { /* reported below */ }
+    if (!Array.isArray(bytes) || bytes.length !== 64 || !bytes.every((b) => Number.isInteger(b) && b >= 0 && b <= 255)) throw new Error(`${from} is not a Solana keypair.`);
+    return new Uint8Array(bytes as number[]);
+  };
+  const fromEnv = process.env.TRIAD_SOLANA_OPERATOR_KEY;
+  if (fromEnv && (onVercel || fromEnv.trim().startsWith('['))) return parse(fromEnv, 'TRIAD_SOLANA_OPERATOR_KEY');
+  const path = join(ROOT, '.secrets', 'solana-operator.json');
+  if (NETWORK === 'mainnet' || !existsSync(path)) return null;
+  if ((lstatSync(path).mode & 0o077) !== 0) throw new Error('solana-operator.json must be readable only by its owner.');
+  return parse(readFileSync(path, 'utf8'), 'solana-operator.json');
+}
+let solanaSigner: Promise<KeyPairSigner | null> | null = null;
+export function solanaOperatorSigner(): Promise<KeyPairSigner | null> {
+  solanaSigner ??= (async () => { const bytes = solanaKeyBytes(); return bytes ? createKeyPairSignerFromBytes(bytes) : null; })();
+  return solanaSigner;
+}
 
 // Signs every evidence file's hash so anyone can check it came from Triad; without a key, files go out unsigned.
 const issuerKey = () => evmKey('TRIAD_EVM_ISSUER_KEY', 'evm-issuer.json');
