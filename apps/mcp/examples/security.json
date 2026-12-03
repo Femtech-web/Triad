@@ -1,0 +1,24 @@
+{
+  "note": "The suppliers, domains, CVEs and Triad's installed versions are real. The pending payments, the phone numbers on record and the legacy supplier portal are simulated.",
+  "suppliers": [
+    { "legalName": "GLENCORE INTERNATIONAL AG", "domain": "glencore.com", "phone": "+41 41 000 10 05" },
+    { "legalName": "AURUBIS AG", "domain": "aurubis.com", "phone": "+49 40 0000 1002" },
+    { "legalName": "ANTOFAGASTA PLC", "domain": "antofagasta.co.uk", "phone": "+44 20 7946 0123" }
+  ],
+  "pending": [
+    { "supplier": "GLENCORE INTERNATIONAL AG", "reference": "INV-GL-4471", "amountUsd": 2740000, "due": "2026-12-08" },
+    { "supplier": "AURUBIS AG", "reference": "INV-AU-0932", "amountUsd": 1180000, "due": "2026-12-10" },
+    { "supplier": "ANTOFAGASTA PLC", "reference": "INV-AN-2207", "amountUsd": 3520000, "due": "2026-12-15" }
+  ],
+  "systems": [
+    { "name": "Triad web app (production)", "installed": ["next", "react", "react-dom", "viem", "zod", "undici", "@x402/core", "@x402/evm", "@x402/svm", "@solana/kit", "@modelcontextprotocol/sdk"] },
+    { "name": "Supplier portal (simulated legacy)", "packages": { "next": "15.1.0", "react": "19.0.0", "react-server-dom-webpack": "19.0.0" } }
+  ],
+  "alerts": [
+    { "id": "lookalike-glencor", "kind": "domain", "domain": "glencor.com", "seen": "Mail to accounts payable from treasury.desk@glencor.com asking to move Glencore's open invoice to a new bank account." },
+    { "id": "brand-aurubis", "kind": "domain", "domain": "aurubis-payments.com", "seen": "Mail to accounts payable from remittance@aurubis-payments.com with an updated remittance advice attached." },
+    { "id": "genuine-antofagasta", "kind": "domain", "domain": "antofagasta.co.uk", "seen": "Mail from logistics.desk@antofagasta.co.uk held by the gateway for an unusual attachment type." },
+    { "id": "react-rsc-rce", "kind": "cve", "cve": "CVE-2025-55182", "seen": "Advisory: remote code execution in React Server Components." },
+    { "id": "next-middleware-bypass", "kind": "cve", "cve": "CVE-2025-29927", "seen": "Advisory: authorization bypass in Next.js middleware." }
+  ]
+}

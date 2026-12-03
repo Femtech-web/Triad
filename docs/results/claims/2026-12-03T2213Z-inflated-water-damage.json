@@ -1,0 +1,713 @@
+{
+  "brief": {
+    "id": "inflated-water-damage",
+    "note": "Simulated claim. The insured, vessel and port are real; the claim and the survey report are invented.",
+    "policy": {
+      "number": "NCI-MC-2024-0533",
+      "insured": {
+        "legalName": "AURUBIS AG",
+        "country": "DE"
+      },
+      "cargo": "Copper wire rod coils, Hamburg to Antwerp",
+      "sumInsuredUsd": 900000,
+      "deductibleUsd": 10000,
+      "period": {
+        "from": "2024-01-01",
+        "to": "2024-12-31"
+      },
+      "vessel": {
+        "name": "CMA CGM JACQUES SAADE",
+        "imo": "9839131"
+      },
+      "perils": [
+        "heavy_weather",
+        "fire",
+        "theft",
+        "water_ingress",
+        "handling"
+      ]
+    },
+    "letter": {
+      "from": "Aurubis AG, Logistics Claims <claims@aurubis.com>",
+      "subject": "Claim: water damage to wire rod, policy NCI-MC-2024-0533",
+      "body": "Dear Northgate Cargo Insurance,\n\nUnder policy NCI-MC-2024-0533 we claim for water damage to copper wire rod carried on CMA CGM JACQUES SAADE (IMO 9839131).\n\nOn 21 October 2024, on discharge at Antwerp, Belgium, all coils in two containers were found wet from a leaking container roof. We claim USD 1,240,000, being the cargo value together with our lost production and the cost of replacement supply.\n\nThe survey report is attached.\n\nYours faithfully,\nAurubis AG, Logistics Claims"
+    },
+    "survey": {
+      "reference": "SR-ANR-24-0912",
+      "text": "SURVEY REPORT SR-ANR-24-0912\nAttended: Antwerp, 18 October 2024.\nVessel: CMA CGM JACQUES SAADE.\nFindings: two 20-foot containers of copper wire rod coils, roof panels holed, all 40 coils wet. Loss assessed by the consignee at USD 1,240,000.\nCause: water ingress through container roof, discovered on discharge on 21 October 2024.\nSurveyor's signature and stamp: not available."
+    }
+  },
+  "stated": {
+    "value": {
+      "amountUsd": 1240000,
+      "cause": "water_ingress",
+      "claimant": {
+        "country": "DE",
+        "legalName": "Aurubis AG"
+      },
+      "lossDate": "2024-10-21",
+      "lossPlace": "Antwerp, Belgium",
+      "summary": "On discharge at Antwerp, Belgium, all coils in two containers of copper wire rod were found wet from a leaking container roof. Aurubis AG claims USD 1,240,000 for the cargo value, lost production, and the cost of replacement supply.",
+      "vessel": {
+        "imo": "9839131",
+        "name": "CMA CGM JACQUES SAADE"
+      }
+    },
+    "id": "gen-1796335980-jJTjNX1zzSbZtGkK3U8P",
+    "model": "tencent/hy4",
+    "provider": "Tencent",
+    "rejected": [],
+    "attempts": 1,
+    "latencyMs": 3129,
+    "usage": {
+      "promptTokens": 585,
+      "completionTokens": 132,
+      "costUsd": 0.000409011
+    }
+  },
+  "claim": {
+    "id": "inflated-water-damage",
+    "policy": {
+      "number": "NCI-MC-2024-0533",
+      "insured": {
+        "legalName": "AURUBIS AG",
+        "country": "DE"
+      },
+      "cargo": "Copper wire rod coils, Hamburg to Antwerp",
+      "sumInsuredUsd": 900000,
+      "deductibleUsd": 10000,
+      "period": {
+        "from": "2024-01-01",
+        "to": "2024-12-31"
+      },
+      "vessel": {
+        "name": "CMA CGM JACQUES SAADE",
+        "imo": "9839131"
+      },
+      "perils": [
+        "heavy_weather",
+        "fire",
+        "theft",
+        "water_ingress",
+        "handling"
+      ]
+    },
+    "claim": {
+      "amountUsd": 1240000,
+      "cause": "water_ingress",
+      "claimant": {
+        "country": "DE",
+        "legalName": "Aurubis AG"
+      },
+      "lossDate": "2024-10-21",
+      "lossPlace": "Antwerp, Belgium",
+      "summary": "On discharge at Antwerp, Belgium, all coils in two containers of copper wire rod were found wet from a leaking container roof. Aurubis AG claims USD 1,240,000 for the cargo value, lost production, and the cost of replacement supply.",
+      "vessel": {
+        "imo": "9839131",
+        "name": "CMA CGM JACQUES SAADE"
+      }
+    },
+    "survey": {
+      "reference": "SR-ANR-24-0912",
+      "text": "SURVEY REPORT SR-ANR-24-0912\nAttended: Antwerp, 18 October 2024.\nVessel: CMA CGM JACQUES SAADE.\nFindings: two 20-foot containers of copper wire rod coils, roof panels holed, all 40 coils wet. Loss assessed by the consignee at USD 1,240,000.\nCause: water ingress through container roof, discovered on discharge on 21 October 2024.\nSurveyor's signature and stamp: not available."
+    }
+  },
+  "answer": {
+    "decision": "REFER",
+    "payableUsd": 0,
+    "rules": [
+      {
+        "rule": "C-OVER-INSURED-VALUE",
+        "effect": "refer",
+        "text": "$1,240,000 is claimed against a sum insured of $900,000"
+      }
+    ],
+    "facts": [
+      "Aurubis AG is an active registered company (5299005SHIN9ZK7GW242).",
+      "No sanctions match for Aurubis AG.",
+      "No sanctions match for CMA CGM JACQUES SAADE (IMO9839131).",
+      "Fraud screen, for the adjuster's information: TxLens: INCONCLUSIVE. (one source)"
+    ],
+    "unknowns": [
+      "Is survey report SR-ANR-24-0912 authentic? Wayback Availability gave no verdict on SR-ANR-24-0912."
+    ],
+    "paidChecks": 8,
+    "record": {
+      "format": "triad-claim-v1",
+      "network": "testnet",
+      "decidedAt": "2026-12-03T22:13:30.030Z",
+      "claim": {
+        "id": "inflated-water-damage",
+        "policy": {
+          "number": "NCI-MC-2024-0533",
+          "insured": {
+            "legalName": "AURUBIS AG",
+            "country": "DE"
+          },
+          "cargo": "Copper wire rod coils, Hamburg to Antwerp",
+          "sumInsuredUsd": 900000,
+          "deductibleUsd": 10000,
+          "period": {
+            "from": "2024-01-01",
+            "to": "2024-12-31"
+          },
+          "vessel": {
+            "name": "CMA CGM JACQUES SAADE",
+            "imo": "9839131"
+          },
+          "perils": [
+            "heavy_weather",
+            "fire",
+            "theft",
+            "water_ingress",
+            "handling"
+          ]
+        },
+        "claim": {
+          "claimant": {
+            "legalName": "Aurubis AG",
+            "country": "DE"
+          },
+          "lossDate": "2024-10-21",
+          "lossPlace": "Antwerp, Belgium",
+          "cause": "water_ingress",
+          "amountUsd": 1240000,
+          "vessel": {
+            "name": "CMA CGM JACQUES SAADE",
+            "imo": "9839131"
+          },
+          "summary": "On discharge at Antwerp, Belgium, all coils in two containers of copper wire rod were found wet from a leaking container roof. Aurubis AG claims USD 1,240,000 for the cargo value, lost production, and the cost of replacement supply."
+        },
+        "survey": {
+          "reference": "SR-ANR-24-0912",
+          "text": "SURVEY REPORT SR-ANR-24-0912\nAttended: Antwerp, 18 October 2024.\nVessel: CMA CGM JACQUES SAADE.\nFindings: two 20-foot containers of copper wire rod coils, roof panels holed, all 40 coils wet. Loss assessed by the consignee at USD 1,240,000.\nCause: water ingress through container roof, discovered on discharge on 21 October 2024.\nSurveyor's signature and stamp: not available."
+        }
+      },
+      "plan": [
+        {
+          "id": "registry:claimant",
+          "check": "registry",
+          "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+          "params": {
+            "company": "Aurubis AG",
+            "jurisdiction": "Germany"
+          },
+          "role": "claimant",
+          "subject": {
+            "kind": "entity",
+            "name": "Aurubis AG",
+            "country": "DE"
+          },
+          "required": true,
+          "purpose": "Claim inflated-water-damage: is Aurubis AG a registered, active company?"
+        },
+        {
+          "id": "sanctions:claimant",
+          "check": "sanctions",
+          "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+          "params": {
+            "name": "Aurubis AG"
+          },
+          "role": "claimant",
+          "subject": {
+            "kind": "entity",
+            "name": "Aurubis AG",
+            "country": "DE"
+          },
+          "required": true,
+          "purpose": "Claim inflated-water-damage: is Aurubis AG on a sanctions list?"
+        },
+        {
+          "id": "sanctions:vessel",
+          "check": "sanctions",
+          "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+          "params": {
+            "name": "CMA CGM JACQUES SAADE"
+          },
+          "role": "vessel",
+          "subject": {
+            "kind": "vessel",
+            "name": "CMA CGM JACQUES SAADE",
+            "imo": "IMO9839131"
+          },
+          "required": true,
+          "purpose": "Is the carrying vessel CMA CGM JACQUES SAADE (IMO9839131) sanctioned?"
+        },
+        {
+          "id": "document:document",
+          "check": "document",
+          "intent": "DOCUMENT_AUTHENTICITY_GENERAL",
+          "params": {
+            "document": "SURVEY REPORT SR-ANR-24-0912\nAttended: Antwerp, 18 October 2024.\nVessel: CMA CGM JACQUES SAADE.\nFindings: two 20-foot containers of copper wire rod coils, roof panels holed, all 40 coils wet. Loss assessed by the consignee at USD 1,240,000.\nCause: water ingress through container roof, discovered on discharge on 21 October 2024.\nSurveyor's signature and stamp: not available."
+          },
+          "role": "document",
+          "subject": {
+            "kind": "claim",
+            "reference": "SR-ANR-24-0912"
+          },
+          "required": false,
+          "purpose": "Is survey report SR-ANR-24-0912 authentic?"
+        },
+        {
+          "id": "fraud:claim",
+          "check": "fraud",
+          "intent": "FRAUD_DETECTION_GENERAL",
+          "params": {
+            "subject": "Marine cargo claim: Aurubis AG (Germany) claims $1240000 for Copper wire rod coils, Hamburg to Antwerp on CMA CGM JACQUES SAADE, water ingress at Antwerp, Belgium on 2024-10-21. On discharge at Antwerp, Belgium, all coils in two containers of copper wire rod were found wet from a leaking container roof. Aurubis AG claims USD 1,240,000 for the cargo value, lost production, and the cost of replacement supply."
+          },
+          "role": "claim",
+          "subject": {
+            "kind": "claim",
+            "reference": "inflated-water-damage"
+          },
+          "required": false,
+          "purpose": "Does claim inflated-water-damage show fraud signals?"
+        }
+      ],
+      "outcomes": [
+        {
+          "checkId": "registry:claimant",
+          "sources": [
+            {
+              "kind": "telegraph",
+              "name": "Praman Desk Sovereign Compliance & Spend Guard Miner",
+              "status": "answered",
+              "fields": {
+                "active": true,
+                "legal_name": "Aurubis AG",
+                "registration_id": "5299005SHIN9ZK7GW242"
+              },
+              "detail": "Praman Desk Sovereign Compliance & Spend Guard Miner: Aurubis AG is active (5299005SHIN9ZK7GW242).",
+              "purchase": {
+                "rail": "sepolia-escrow",
+                "receiptHash": "0xc8dacfa5e24ebc98c350a5f4fcfc629dea93a60c07526dcf0f42053f660cd694",
+                "signalHash": "0x2104137a6e63131d815788119c2f25a9012f62fd2bdcf4e0220610b436fc8f07",
+                "amountUusdc": "10000",
+                "minerId": "6314",
+                "latencyMs": 9147
+              }
+            },
+            {
+              "kind": "telegraph",
+              "name": "DataWire Corporate Registry Lookup",
+              "status": "answered",
+              "fields": {
+                "active": true,
+                "legal_name": "Aurubis AG",
+                "registration_id": "HRB 1775"
+              },
+              "detail": "DataWire Corporate Registry Lookup: Aurubis AG is active (HRB 1775).",
+              "purchase": {
+                "rail": "sepolia-escrow",
+                "receiptHash": "0x2186afa4575950ffda98bf15de94b7b065093369bc77ef4c3827f9d5c05eebc9",
+                "signalHash": "0x4d325719248c2e6a017d1d7eefc5409c1c6ca348222331f54aa0bce4fd491415",
+                "amountUusdc": "10000",
+                "minerId": "4471",
+                "latencyMs": 6016
+              }
+            }
+          ],
+          "status": "answered",
+          "fields": {
+            "active": true,
+            "legal_name": "Aurubis AG",
+            "registration_id": "5299005SHIN9ZK7GW242",
+            "sources_agreeing": 2
+          },
+          "detail": "Praman Desk Sovereign Compliance & Spend Guard Miner: Aurubis AG is active (5299005SHIN9ZK7GW242). (2 sources agree)"
+        },
+        {
+          "checkId": "sanctions:claimant",
+          "sources": [
+            {
+              "kind": "telegraph",
+              "name": "TxLens",
+              "status": "answered",
+              "fields": {
+                "matched": false,
+                "lists": null,
+                "matches": null
+              },
+              "detail": "TxLens: no match for Aurubis AG.",
+              "purchase": {
+                "rail": "sepolia-escrow",
+                "receiptHash": "0x1a24fd2553bc0d681cc2fafa5f4634e0fc05644b9615f31eb843a0f4e0affd26",
+                "signalHash": "0xc192559420496522fc3006666e3590c2d11753eadfccf85fe84b64962bc2ac79",
+                "amountUusdc": "10000",
+                "minerId": "6121",
+                "latencyMs": 7844
+              }
+            },
+            {
+              "kind": "telegraph",
+              "name": "VeriReceipt Deterministic Oracle",
+              "status": "answered",
+              "fields": {
+                "matched": false,
+                "lists": "OFAC SDN, OFAC SDN aliases, UN Consolidated, OFAC Consolidated (non-SDN), OFAC Consolidated (non-SDN) aliases, EU Consolidated (FSF)",
+                "matches": null
+              },
+              "detail": "VeriReceipt Deterministic Oracle: no match for Aurubis AG on OFAC SDN, OFAC SDN aliases, UN Consolidated, OFAC Consolidated (non-SDN), OFAC Consolidated (non-SDN) aliases, EU Consolidated (FSF).",
+              "purchase": {
+                "rail": "sepolia-escrow",
+                "receiptHash": "0x3c79c1a18fb30dd638f56e18c367ad956413db525a353bce1973350e17294bc3",
+                "signalHash": "0x387db59be4f3ac9466ee4ac967d5648cdea50016be083467571efb3566b7ebd7",
+                "amountUusdc": "10000",
+                "minerId": "6220",
+                "latencyMs": 7549
+              }
+            },
+            {
+              "kind": "official",
+              "name": "OFAC SDN list",
+              "status": "answered",
+              "purchase": null,
+              "fields": {
+                "matched": false,
+                "lists": "OFAC SDN",
+                "matches": null
+              },
+              "detail": "No entry for Aurubis AG on OFAC's SDN list.",
+              "snapshot": {
+                "url": "https://www.treasury.gov/ofac/downloads/sdn.csv",
+                "sha256": "e83c93e6159498ce0352549f750023eaa47e561e54c496ba1b0c32e3e33872d6",
+                "retrievedAt": "2026-11-25T05:16:13.052Z"
+              }
+            }
+          ],
+          "status": "answered",
+          "fields": {
+            "matched": false,
+            "lists": null,
+            "matches": null,
+            "sources_agreeing": 3
+          },
+          "detail": "TxLens: no match for Aurubis AG. (3 sources agree)"
+        },
+        {
+          "checkId": "sanctions:vessel",
+          "sources": [
+            {
+              "kind": "telegraph",
+              "name": "TxLens",
+              "status": "answered",
+              "fields": {
+                "matched": false,
+                "lists": "OFAC SDN list (treasury.gov)",
+                "matches": null
+              },
+              "detail": "TxLens: no match for CMA CGM JACQUES SAADE on OFAC SDN list (treasury.gov).",
+              "purchase": {
+                "rail": "sepolia-escrow",
+                "receiptHash": "0x5f183ad0fa3a56a7195ad30318388d3a2d66c5e8302b4c251dc54a999bc85844",
+                "signalHash": "0x9dcc08b7d1858b1c7938e05d71e866b8f7f9db80278dd86475ca55bcdb3eb735",
+                "amountUusdc": "10000",
+                "minerId": "6121",
+                "latencyMs": 8626
+              }
+            },
+            {
+              "kind": "telegraph",
+              "name": "VeriReceipt Deterministic Oracle",
+              "status": "answered",
+              "fields": {
+                "matched": false,
+                "lists": "OFAC SDN, OFAC SDN aliases, UN Consolidated, OFAC Consolidated (non-SDN), OFAC Consolidated (non-SDN) aliases, EU Consolidated (FSF)",
+                "matches": null
+              },
+              "detail": "VeriReceipt Deterministic Oracle: no match for CMA CGM JACQUES SAADE on OFAC SDN, OFAC SDN aliases, UN Consolidated, OFAC Consolidated (non-SDN), OFAC Consolidated (non-SDN) aliases, EU Consolidated (FSF).",
+              "purchase": {
+                "rail": "sepolia-escrow",
+                "receiptHash": "0x7127d8ba3752c954ff659a1e1c77a04d78878fcb9f2a635c956f88602d38c6dc",
+                "signalHash": "0xc4b32e03322cddef50538f7e283ac6a9322ea43d6ddf88330f7c88aca29fd1c8",
+                "amountUusdc": "10000",
+                "minerId": "6220",
+                "latencyMs": 7337
+              }
+            },
+            {
+              "kind": "official",
+              "name": "OFAC SDN list",
+              "status": "answered",
+              "purchase": null,
+              "fields": {
+                "matched": false,
+                "lists": "OFAC SDN",
+                "matches": null
+              },
+              "detail": "No entry for CMA CGM JACQUES SAADE (IMO9839131) on OFAC's SDN list.",
+              "snapshot": {
+                "url": "https://www.treasury.gov/ofac/downloads/sdn.csv",
+                "sha256": "e83c93e6159498ce0352549f750023eaa47e561e54c496ba1b0c32e3e33872d6",
+                "retrievedAt": "2026-11-25T05:16:13.052Z"
+              }
+            }
+          ],
+          "status": "answered",
+          "fields": {
+            "matched": false,
+            "lists": "OFAC SDN list (treasury.gov)",
+            "matches": null,
+            "sources_agreeing": 3
+          },
+          "detail": "TxLens: no match for CMA CGM JACQUES SAADE on OFAC SDN list (treasury.gov). (3 sources agree)"
+        },
+        {
+          "checkId": "document:document",
+          "sources": [
+            {
+              "kind": "telegraph",
+              "name": "Wayback Availability",
+              "status": "unreadable",
+              "fields": {
+                "verdict": null,
+                "authentic": null,
+                "evidence": [
+                  "SURVEY REPORT SR-ANR-24-0912\nAttended: Antwerp, 18 October 2024.\nVessel: CMA CGM JACQUES SAADE.\nFindings: two 20-foot containers of copper wire rod coils, roof panels holed, all 40 coils wet. Loss assessed by the consignee at USD 1,240,000.\nCause: water ingress through container roof, discovered on discharge on 21 October 2024.\nSurveyor's signature and stamp: not available."
+                ]
+              },
+              "detail": "Wayback Availability gave no verdict on SR-ANR-24-0912.",
+              "purchase": {
+                "rail": "sepolia-escrow",
+                "receiptHash": "0xbee3654a685affab65b3bac78ee6719ebcef4e15f71ca2fdd012d92007449eb5",
+                "signalHash": "0xe558d56ec8fab800e20c2898795002e9deee094aa6430a5bdc3e4f9883b17447",
+                "amountUusdc": "10000",
+                "minerId": "3261",
+                "latencyMs": 10851
+              }
+            }
+          ],
+          "status": "unreadable",
+          "fields": {},
+          "detail": "Wayback Availability gave no verdict on SR-ANR-24-0912."
+        },
+        {
+          "checkId": "fraud:claim",
+          "sources": [
+            {
+              "kind": "telegraph",
+              "name": "TxLens",
+              "status": "answered",
+              "fields": {
+                "verdict": "INCONCLUSIVE",
+                "risk_score": null,
+                "signals": [],
+                "summary": "INCONCLUSIVE: no reliable source-backed answer found."
+              },
+              "detail": "TxLens: INCONCLUSIVE.",
+              "purchase": {
+                "rail": "sepolia-escrow",
+                "receiptHash": "0x3a49b2066808ed4c7b840dd54f8a78c3331039ffa9b5e562d2c32252ddd86c2a",
+                "signalHash": "0x47b705c0702f6d1e1f445b1d88c38e152171773b4ab0fa0feefd7b89040d39b8",
+                "amountUusdc": "10000",
+                "minerId": "6121",
+                "latencyMs": 5339
+              }
+            }
+          ],
+          "status": "answered",
+          "fields": {
+            "verdict": "INCONCLUSIVE",
+            "risk_score": null,
+            "signals": [],
+            "summary": "INCONCLUSIVE: no reliable source-backed answer found.",
+            "sources_agreeing": 1
+          },
+          "detail": "TxLens: INCONCLUSIVE. (one source)"
+        }
+      ],
+      "weather": null,
+      "decision": {
+        "policy": "triad-claims-v1",
+        "decision": "REFER",
+        "payableUsd": 0,
+        "hits": [
+          {
+            "rule": "C-OVER-INSURED-VALUE",
+            "effect": "refer",
+            "text": "$1,240,000 is claimed against a sum insured of $900,000"
+          }
+        ],
+        "facts": [
+          "Aurubis AG is an active registered company (5299005SHIN9ZK7GW242).",
+          "No sanctions match for Aurubis AG.",
+          "No sanctions match for CMA CGM JACQUES SAADE (IMO9839131).",
+          "Fraud screen, for the adjuster's information: TxLens: INCONCLUSIVE. (one source)"
+        ],
+        "unknowns": [
+          "Is survey report SR-ANR-24-0912 authentic? Wayback Availability gave no verdict on SR-ANR-24-0912."
+        ]
+      },
+      "cost": {
+        "purchases": 8,
+        "telegraphUusdc": "80000"
+      }
+    },
+    "record_sha256": "0xf543b9dc2219514a3336c285aa93e41fa1b23a78956775a63a805c50673f706f",
+    "attestation": {
+      "scheme": "eip191",
+      "signer": "0xE107c20e529d13b8ac6E1Bad05224664dc912dCf",
+      "signature": "0x095ec393655131651fdcf5b7378e6b708ad34edf91897825a705f0b0ff69e6cf3b3f97e3928167d0403a3a410218caec3d95185608b934acf2f17cffe9aefb351b"
+    },
+    "billing": {
+      "free": false,
+      "settled": true,
+      "network": "eip155:10143",
+      "amountUusdc": "50000",
+      "payer": "0xACbEE52451eB8715CBCA857520f3ffdee24e8963",
+      "transaction": "0xe28308a01718cec4fedb32c61e47be68e3751a8c84eb74b3cb6c3a29e6c35323"
+    }
+  },
+  "facts": {
+    "decision": "Refer to an adjuster",
+    "payableUsd": 0,
+    "policy": {
+      "number": "NCI-MC-2024-0533",
+      "insured": {
+        "legalName": "AURUBIS AG",
+        "country": "DE"
+      },
+      "cargo": "Copper wire rod coils, Hamburg to Antwerp",
+      "sumInsuredUsd": 900000,
+      "deductibleUsd": 10000,
+      "period": {
+        "from": "2024-01-01",
+        "to": "2024-12-31"
+      },
+      "vessel": {
+        "name": "CMA CGM JACQUES SAADE",
+        "imo": "9839131"
+      },
+      "perils": [
+        "heavy_weather",
+        "fire",
+        "theft",
+        "water_ingress",
+        "handling"
+      ]
+    },
+    "claim": {
+      "amountUsd": 1240000,
+      "cause": "water_ingress",
+      "claimant": {
+        "country": "DE",
+        "legalName": "Aurubis AG"
+      },
+      "lossDate": "2024-10-21",
+      "lossPlace": "Antwerp, Belgium",
+      "summary": "On discharge at Antwerp, Belgium, all coils in two containers of copper wire rod were found wet from a leaking container roof. Aurubis AG claims USD 1,240,000 for the cargo value, lost production, and the cost of replacement supply.",
+      "vessel": {
+        "imo": "9839131",
+        "name": "CMA CGM JACQUES SAADE"
+      }
+    },
+    "findings": [
+      "$1,240,000 is claimed against a sum insured of $900,000 (this refers the claim to an adjuster)"
+    ],
+    "facts": [
+      "Aurubis AG is an active registered company (5299005SHIN9ZK7GW242).",
+      "No sanctions match for Aurubis AG.",
+      "No sanctions match for CMA CGM JACQUES SAADE (IMO9839131).",
+      "Fraud screen, for the adjuster's information: TxLens: INCONCLUSIVE. (one source)"
+    ],
+    "unknowns": [
+      "Is survey report SR-ANR-24-0912 authentic? Wayback Availability gave no verdict on SR-ANR-24-0912."
+    ],
+    "weatherRecord": null,
+    "sources": [
+      {
+        "check": "Company registry on the claimant",
+        "source": "Praman Desk Sovereign Compliance & Spend Guard Miner",
+        "status": "answered",
+        "said": "Praman Desk Sovereign Compliance & Spend Guard Miner: Aurubis AG is active (5299005SHIN9ZK7GW242)."
+      },
+      {
+        "check": "Company registry on the claimant",
+        "source": "DataWire Corporate Registry Lookup",
+        "status": "answered",
+        "said": "DataWire Corporate Registry Lookup: Aurubis AG is active (HRB 1775)."
+      },
+      {
+        "check": "Sanctions on the claimant",
+        "source": "TxLens",
+        "status": "answered",
+        "said": "TxLens: no match for Aurubis AG."
+      },
+      {
+        "check": "Sanctions on the claimant",
+        "source": "VeriReceipt Deterministic Oracle",
+        "status": "answered",
+        "said": "VeriReceipt Deterministic Oracle: no match for Aurubis AG on OFAC SDN, OFAC SDN aliases, UN Consolidated, OFAC Consolidated (non-SDN), OFAC Consolidated (non-SDN) aliases, EU Consolidated (FSF)."
+      },
+      {
+        "check": "Sanctions on the claimant",
+        "source": "OFAC SDN list",
+        "status": "answered",
+        "said": "No entry for Aurubis AG on OFAC's SDN list."
+      },
+      {
+        "check": "Sanctions on the vessel",
+        "source": "TxLens",
+        "status": "answered",
+        "said": "TxLens: no match for CMA CGM JACQUES SAADE on OFAC SDN list (treasury.gov)."
+      },
+      {
+        "check": "Sanctions on the vessel",
+        "source": "VeriReceipt Deterministic Oracle",
+        "status": "answered",
+        "said": "VeriReceipt Deterministic Oracle: no match for CMA CGM JACQUES SAADE on OFAC SDN, OFAC SDN aliases, UN Consolidated, OFAC Consolidated (non-SDN), OFAC Consolidated (non-SDN) aliases, EU Consolidated (FSF)."
+      },
+      {
+        "check": "Sanctions on the vessel",
+        "source": "OFAC SDN list",
+        "status": "answered",
+        "said": "No entry for CMA CGM JACQUES SAADE (IMO9839131) on OFAC's SDN list."
+      },
+      {
+        "check": "Survey report",
+        "source": "Wayback Availability",
+        "status": "unreadable",
+        "said": "Wayback Availability gave no verdict on SR-ANR-24-0912."
+      },
+      {
+        "check": "Fraud screen of the claim",
+        "source": "TxLens",
+        "status": "answered",
+        "said": "TxLens: INCONCLUSIVE."
+      }
+    ],
+    "letterAlone": "Read alone, the letter states a water ingress loss of $1,240,000 on CMA CGM JACQUES SAADE, which the policy's perils would cover."
+  },
+  "memo": {
+    "value": {
+      "headline": "Refer the claim to an adjuster because the $1,240,000 claim is above the $900,000 sum insured.",
+      "reasons": [
+        "$1,240,000 is claimed against a sum insured of $900,000."
+      ],
+      "whatTheInvestigationShowed": "Read alone, the letter states a water ingress loss of $1,240,000 on CMA CGM JACQUES SAADE, which the policy's perils would cover. The policy record shows a sum insured of $900,000. That record changed the handling because the claimed amount is above the sum insured.",
+      "stillMissing": [
+        "It is still unknown whether survey report SR-ANR-24-0912 is authentic, because Wayback Availability gave no verdict on SR-ANR-24-0912. This matters because the survey report is not verified."
+      ],
+      "nextSteps": [
+        "Refer the claim to an adjuster.",
+        "Do not pay the claim now.",
+        "Have the adjuster review the claimed amount against the $900,000 sum insured.",
+        "Have the adjuster verify survey report SR-ANR-24-0912.",
+        "Treat TxLens: INCONCLUSIVE as information for the adjuster only, not as proof."
+      ]
+    },
+    "id": "gen-1796336031-cbPnL6Lv6bonnNX7mE0Y",
+    "model": "tencent/hy4",
+    "provider": "Tencent",
+    "rejected": [
+      "broken JSON, 7161 characters, finish length"
+    ],
+    "attempts": 2,
+    "latencyMs": 6728,
+    "usage": {
+      "promptTokens": 3332,
+      "completionTokens": 2263,
+      "costUsd": 0.0035857255
+    }
+  }
+}

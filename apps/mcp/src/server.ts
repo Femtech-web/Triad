@@ -84,4 +84,14 @@ server.registerTool('verify_agent_work', {
   });
 });
 
+server.registerTool('assess_cargo_claim', {
+  title: 'Decide a marine cargo claim on evidence',
+  description: 'Give the cargo policy and the claim as stated: claimant, date and port of the loss, cause, amount and the vessel carrying the cargo. Triad screens the claimant and the vessel through Telegraph and OFAC\'s list, reads the weather recorded there for a heavy-weather claim, checks the survey report, and returns PAY, REFER or DENY with the rules that decided it and a signed record. Priced like a check.',
+  inputSchema: { claim: z.string().describe('the claim as JSON text: { id, policy: { number, insured, cargo, sumInsuredUsd, deductibleUsd, period, vessel, perils }, claim: { claimant, lossDate, lossPlace, cause, amountUsd, vessel, summary }, survey? }; see apps/mcp/examples/claims.json') },
+}, async ({ claim }) => {
+  const a = await client.claim(JSON.parse(claim));
+  return json({ decision: a.decision, payableUsd: a.payableUsd, rules: a.rules, facts: a.facts, unknowns: a.unknowns, paidChecks: a.paidChecks,
+    record_sha256: a.record_sha256, signedBy: a.attestation?.signer ?? null, billing: a.billing });
+});
+
 await server.connect(new StdioServerTransport());

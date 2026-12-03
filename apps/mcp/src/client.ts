@@ -7,7 +7,7 @@ import { ExactSvmScheme } from '@x402/svm/exact/client';
 import { recoverMessageAddress } from 'viem';
 import { privateKeyToAccount } from 'viem/accounts';
 import { SELL_NETWORKS } from '@triad/core';
-import type { NetworkMode } from '@triad/core';
+import type { CheckOutcome, CheckRequest, Claim, ClaimDecision, NetworkMode, WeatherRecord } from '@triad/core';
 import { attestationMessage, contentProblems, evidenceHashWeb } from '@triad/evidence/canonical';
 import type { Attestation, EvidenceFile } from '@triad/evidence/canonical';
 
@@ -27,6 +27,12 @@ export interface CheckAnswer extends Issued {
   decision: 'CLEAR' | 'HOLD' | 'BLOCK'; headline: string; nextSteps: string[]; needs: string[];
   rules: { rule: string; effect: string; text: string }[]; callbackTarget: { name: string; channel: string; address: string } | null;
   paidChecks: number; billing: Record<string, unknown>;
+}
+
+export interface ClaimAnswer {
+  decision: ClaimDecision['decision']; payableUsd: number; rules: ClaimDecision['hits']; facts: string[]; unknowns: string[]; paidChecks: number;
+  record: { claim: Claim; plan: CheckRequest[]; outcomes: CheckOutcome[]; weather: WeatherRecord | null; decision: ClaimDecision; cost: { purchases: number; telegraphUusdc: string }; decidedAt: string; network: string };
+  record_sha256: string; attestation: Attestation | null; billing: Record<string, unknown>;
 }
 
 export interface TriadClientOptions { baseUrl: string; payerKeyFile?: string; rpcUrl?: string; network?: NetworkMode }
@@ -69,7 +75,7 @@ export function createTriadClient({ baseUrl, payerKeyFile, rpcUrl, network: mode
   };
 
   // payUpFront skips the free allowance: a request carrying no valid payment is answered with the 402 terms.
-  async function paid<T extends Issued>(path: string, input: unknown, payUpFront: boolean): Promise<T> {
+  async function pay<T>(path: string, input: unknown, payUpFront: boolean): Promise<T> {
     let reply = await post<T & { error?: string }>(path, input, payUpFront ? { 'payment-signature': 'terms' } : {});
     if (reply.status === 402) {
       const pay = loadPayer();
@@ -80,15 +86,18 @@ export function createTriadClient({ baseUrl, payerKeyFile, rpcUrl, network: mode
       reply = await post<T & { error?: string }>(path, input, http.encodePaymentSignatureHeader(payload));
     }
     if (reply.status >= 400) throw new Error(reply.data.error ?? `Triad answered HTTP ${reply.status}.`);
-    remember(reply.data);
     return reply.data;
   }
+  const paid = async <T extends Issued>(path: string, input: unknown, payUpFront: boolean): Promise<T> => { const answer = await pay<T>(path, input, payUpFront); remember(answer); return answer; };
 
   return {
     check: (input: unknown, { payUpFront = false } = {}): Promise<CheckAnswer> => paid<CheckAnswer>('/api/v1/check', input, payUpFront),
 
     // A scheduled screening of a supplier on record: registry and sanctions, with nothing changed.
     screen: (input: unknown, { payUpFront = false } = {}): Promise<ScreenAnswer> => paid<ScreenAnswer>('/api/v1/screen', input, payUpFront),
+
+    // A marine cargo claim under its policy: PAY, REFER or DENY, with the signed record.
+    claim: (input: unknown, { payUpFront = false } = {}): Promise<ClaimAnswer> => pay<ClaimAnswer>('/api/v1/claim', input, payUpFront),
 
     // Buys again only the required checks that came back unavailable or unreadable; Triad pays for these itself.
     async retryMissing(hash: string): Promise<Issued> {

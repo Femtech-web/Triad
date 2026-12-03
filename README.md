@@ -29,7 +29,7 @@ Everything below is free, and needs no wallet or login. Networks: Ethereum Sepol
 | **Agents** | `POST https://triad-five-steel.vercel.app/api/v1/check`: 5 free a day, then $0.05 over x402; or the [MCP server](apps/mcp) | The MCP tool `verify_evidence` | The `PAYMENT-REQUIRED` challenge, then the settlement in `PAYMENT-RESPONSE`; the [first sale on Solana devnet](https://explorer.solana.com/tx/mgsyaJcHqfVdhUu9bDBqmQdcBCJKSdAvTxTQkF8TSdrrGGXXCpYohHRC2BbMn4oVXxtHcrUnCdy7jBUhyS3wp6a?cluster=devnet) | Send a look-alike sender | `pnpm --filter @triad/mcp start`; buy one with `apps/mcp/src/try-paid.ts` |
 | **Release on-chain** | An attack-lab CLEAR, then **Fund the escrow and release** (0.01 test USDC) | [Sepolia release](https://sepolia.etherscan.io/tx/0x7ece52a0267bea9bf2168d64e3c2a61b297e5fcc03f483f955571413b388204e), [Solana release](https://explorer.solana.com/tx/3LHXMHPicLAX3Pv2GDusYNuAmML3po9n332pnpf8GsiLKBDu3H5gqWp5Xd4rUksFXXoB1WfZ1n7Y65uoGKo1GGyg?cluster=devnet) | The signed authorization names the evidence hash; the escrow stores it | Change any signed field and the escrow reverts | `(cd contracts/evm && forge test)`, `(cd programs/solana && anchor build && cargo test)` |
 
-Telegraph's commercial use cases, built on Triad: [Monad #15](#monad-15-a-machine-operated-intelligence-business), agents paying Triad on Monad, with revenue, intelligence spend and margin per run; [Tencent #01](#tencent-01-enterprise-decision-assurance-with-hunyuan), a Hunyuan agent whose memos show where Telegraph's answers changed the decision; [Tencent #02](#tencent-02-continuous-supplier-intelligence-with-hunyuan), a watch over a business's suppliers that holds payments and investigates when one changes; [Tencent #03](#tencent-03-independent-verification-of-an-agents-work), a verifier that checks what Hunyuan agents claim against evidence it buys itself; and [NVIDIA #22](#nvidia-22-cost-per-fulfilled-task-on-triads-own-work), four Nemotron models measured on Triad's own workload for what each fulfilled task costs.
+Telegraph's use cases, built on Triad: [Solana #4](#why-solana), Verified Global Trade & Autonomous Commerce, which is Triad end to end; [Monad #15](#monad-15-a-machine-operated-intelligence-business), agents paying Triad on Monad, with revenue, intelligence spend and margin per run; [Tencent #01](#tencent-01-enterprise-decision-assurance-with-hunyuan), a Hunyuan agent whose memos show where Telegraph's answers changed the decision; [Tencent #02](#tencent-02-continuous-supplier-intelligence-with-hunyuan), a watch over a business's suppliers that holds payments and investigates when one changes; [Tencent #03](#tencent-03-independent-verification-of-an-agents-work), a verifier that checks what Hunyuan agents claim against evidence it buys itself; [NVIDIA #22](#nvidia-22-cost-per-fulfilled-task-on-triads-own-work), four Nemotron models measured on Triad's own workload for what each fulfilled task costs; [#31](#31-marine-cargo-claims-decided-on-evidence), marine cargo claims decided pay, refer or deny on sanctions, registry and the recorded weather; [#33](#33-security-operations-tied-to-the-payments-at-risk), security alerts investigated through Telegraph and tied to the payments and systems they put at risk; [#54](#54-cross-chain-settlement-reconciled-against-the-books), every settlement on Triad's books reconciled across Monad, Solana and Sepolia; and [#56](#56-a-recurring-intelligence-business), the recurring business behind them, with every job's revenue, Telegraph cost and margin on record.
 
 ## The problem
 
@@ -69,7 +69,7 @@ Triad holds the payment in an escrow on either chain and releases it only agains
 | Selling checks to agents | | x402 `exact`, $0.05 per check through the public x402 facilitator ([first sale](https://explorer.solana.com/tx/mgsyaJcHqfVdhUu9bDBqmQdcBCJKSdAvTxTQkF8TSdrrGGXXCpYohHRC2BbMn4oVXxtHcrUnCdy7jBUhyS3wp6a?cluster=devnet)) |
 | Signing evidence | EIP-191 issuer key | |
 
-**Why Solana.** Triad answers use case 4 of Telegraph's Solana brief, *Verified Global Trade & Autonomous Commerce*: "a complete buyer-to-supplier workflow where independent intelligence identifies a material problem, correctly holds or escalates a payment, and verifies authorized settlement when conditions are satisfied." On Solana, Triad buys every Telegraph check over x402, holds and releases the trade in its own Anchor escrow, and sells its checks to other agents over x402. The benchmark's 208 paid answers all settled on Solana devnet.
+<a id="why-solana"></a>**Why Solana.** Triad answers use case 4 of Telegraph's Solana brief, *Verified Global Trade & Autonomous Commerce*: "a complete buyer-to-supplier workflow where independent intelligence identifies a material problem, correctly holds or escalates a payment, and verifies authorized settlement when conditions are satisfied." On Solana, Triad buys every Telegraph check over x402, holds and releases the trade in its own Anchor escrow, and sells its checks to other agents over x402. The benchmark's 208 paid answers all settled on Solana devnet.
 
 Both escrows pay exactly what was signed or revert, release a shipment once, and refund the buyer after the deadline. Each escrow belongs to one buyer and shipment, so nobody can block a buyer by funding their shipment id first. The signed message and the escrow address are pinned by cross-language test vectors in TypeScript, Solidity and Rust.
 
@@ -151,7 +151,7 @@ curl -s https://triad-five-steel.vercel.app/api/v1/check -H 'content-type: appli
 ```
 `POST /api/v1/screen` re-checks a supplier you already pay, with nothing changed: it takes `supplier` and, when you have one, the `contact` on file, buys registry and sanctions through Telegraph, and returns the decision, the evidence file and a `screening` summary (sanctions match, clear or unknown; registry active, inactive, about another entity or unknown). It is priced and paid like a check.
 
-The [MCP server](apps/mcp) (`pnpm --filter @triad/mcp start`) gives an agent five tools: `check_payment_change`, `record_callback_answer`, `share_decision`, `verify_evidence` and `verify_agent_work`. With `TRIAD_PAYER_KEYFILE` set to a Solana devnet keypair, or an EVM key file for Monad testnet, it pays the x402 price itself once the free allowance is used.
+The [MCP server](apps/mcp) (`pnpm --filter @triad/mcp start`) gives an agent six tools: `check_payment_change`, `record_callback_answer`, `share_decision`, `verify_evidence`, `verify_agent_work` and `assess_cargo_claim`. With `TRIAD_PAYER_KEYFILE` set to a Solana devnet keypair, or an EVM key file for Monad testnet, it pays the x402 price itself once the free allowance is used.
 
 **From your inbox.** The [browser extension](apps/extension), for Chrome and Firefox, reads the open email in Gmail or Outlook on the web, only when you click its icon. It matches the email to a supplier you saved, a list that stays in your browser, and opens the check filled in. The email travels in the URL fragment, which never reaches a server until you press "Check it".
 
@@ -272,6 +272,84 @@ Run of 2 Dec, 12:27 UTC ([summary](docs/results/economics/2026-12-02T1227Z.md), 
 
 Nemotron 3 Ultra read all 40 exactly, as accurate as Claude Sonnet 5.5 at a ninth of the cost and twice the speed. Super 120B missed only by reporting a payout change on four emails that changed nothing, which at worst costs a callback. Lightning is the cheapest to run, but it often took the vessel on record from the quoted thread as a new one, and once missed a sanctioned pickup agent (IRISL), so Triad would hold that payment instead of blocking it. Nano reported changes in nearly every email. The whole run cost $0.29. `--every 24` re-runs it daily and records each run, so the ranking follows the models as providers change them; the latest run is on the [benchmark page](https://triad-five-steel.vercel.app/benchmark#models).
 
+### #31: marine cargo claims, decided on evidence
+
+A cargo claim rests on facts an insurer can check: who is claiming, which vessel carried the cargo, whether it was covered, and whether the weather the letter blames was there. [`apps/mcp/src/claims.ts`](apps/mcp/src/claims.ts) checks them the way Triad checks a payment change:
+
+1. **Hunyuan reads the claim letter** and states the claim: claimant, date and port of the loss, cause, amount, and the vessel carrying the cargo when it happened.
+2. **Triad investigates through Telegraph** ([`POST /api/v1/claim`](apps/web/app/api/v1/claim/route.ts)). The claimant's registry and sanctions status and the vessel's sanctions status are each asked of two Miners and checked against OFAC's SDN list. For a heavy-weather claim it buys the recorded weather on the day (`WEATHER_FORECAST_VERIFY_GENERAL`) and reads the gusts from Open-Meteo's historical archive (ERA5) for the day before to the day after. The survey report goes to a document check (`DOCUMENT_AUTHENTICITY_GENERAL`) and the whole claim to a fraud screen (`FRAUD_DETECTION_GENERAL`), both for the adjuster's information.
+3. **Fixed rules decide** ([`packages/core/src/claims.ts`](packages/core/src/claims.ts), tested). **Deny** for a sanctioned claimant or vessel, a loss outside the policy period or an uninsured peril. **Refer** when the claimant is not the insured, the vessel is not the one insured, the amount is above the sum insured, a required check has no answer, or heavy weather is claimed on a day the record shows gusts below 50 km/h, or below gale force (75 km/h). Otherwise **pay**, less the deductible.
+4. **Hunyuan writes the adjuster's memo** from the signed record, without changing the decision.
+
+Run of 3 Dec, 22:09–22:15 UTC, four simulated claims ([`examples/claims.json`](apps/mcp/examples/claims.json)); the insureds, vessels, ports, dates and weather are real:
+
+| Claim | Decision | Why | Memo |
+| --- | --- | --- | --- |
+| Storm Ciarán, Le Havre, 2 Nov 2023 | **Pay $402,000** | Gusts of 126.7 km/h on record; claimant active, claimant and vessel clear on two Miners and OFAC | [memo](docs/results/claims/2026-12-03T2209Z-ciaran-deck-cargo.md) |
+| "Severe heavy weather", Rotterdam, 10 Jul 2024 | **Refer** | The strongest gust within a day was 45 km/h | [memo](docs/results/claims/2026-12-03T2215Z-rotterdam-calm-day.md) |
+| Cargo transhipped onto ARTABAZ (IMO 9283007) | **Deny** | Two Telegraph Miners and OFAC's list match it (SDN 25294, IRISL); also not the insured vessel | [memo](docs/results/claims/2026-12-03T2212Z-transhipped-sanctioned-feeder.md) |
+| Water damage, $1.24m on $900k insured | **Refer** | Above the sum insured | [memo](docs/results/claims/2026-12-03T2213Z-inflated-water-damage.md) |
+
+Triad bought 32 Telegraph answers ($0.32) and each claim paid Triad $0.05 over x402 on Monad testnet. Two things the run showed: Telegraph's fraud screen called the genuine Ciarán claim likely fraud and the sanctioned one legitimate, which is why it informs the adjuster and never decides; and the survey checks were routed to a Miner that gave no verdict, so the memos list the surveys as unverified.
+
+### #33: security operations, tied to the payments at risk
+
+A security alert matters to a trade desk when it touches a payment. [`apps/mcp/src/security.ts`](apps/mcp/src/security.ts) takes the day's alerts, investigates each through Telegraph, paid per answer over x402 on Solana devnet, and ties it to what it puts at risk:
+
+1. **A sender domain.** Telegraph answers whether it has mail records (`DNS_RECORD_LOOKUP_GENERAL`), what a URL scan says (`URL_SAFE_GENERAL`) and whether it serves a valid certificate (`SSL_VERIFICATION_CERT`). Triad compares it with every supplier's domain on record, so a lookalike (glencor.com) or a brand inside another domain (aurubis-payments.com) is named, with the pending payments to that supplier.
+2. **A CVE.** Two Miners give its severity (`CVE_LOOKUP_CVSS`, `VULNERABILITY_TRIAGE_GENERAL`). Triad asks [OSV](https://osv.dev) which installed versions it affects, in its own production app and in the other systems on the desk's list, and [CISA's Known Exploited Vulnerabilities catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) whether it is exploited. A package's own advisory for a flaw first published elsewhere counts too, such as Next.js's for the React Server Components RCE.
+3. **Fixed rules set the priority.** Critical for an affected version that is exploited or scores 9 or more, otherwise high; critical for a domain imitating a supplier that a scan flags, otherwise high; none for a supplier's own unflagged domain or a CVE no installed version has. Hunyuan writes the incident report from the findings and never changes a priority.
+
+Run of 3 Dec, 22:47 UTC ([report](docs/results/security/2026-12-03T2247Z.md), [record](docs/results/security/2026-12-03T2247Z.json)), 13 Telegraph answers ($0.13):
+
+| Alert | Priority | What the desk does |
+| --- | --- | --- |
+| CVE-2025-55182, React Server Components RCE (CVSS 10, on CISA's list, used in ransomware) | Critical | Patch the legacy portal: next 15.1.0 → 15.5.29, react-server-dom-webpack 19.0.0 → 19.0.9 |
+| CVE-2025-29927, Next.js middleware bypass (CVSS 9.1) | Critical | Same next upgrade |
+| glencor.com, one letter off glencore.com | High | Block the domain; hold INV-GL-4471, $2.74m to Glencore, until a call on the number on record confirms the bank details |
+| aurubis-payments.com, Aurubis's name in another domain | High | Block the domain; hold INV-AU-0932, $1.18m to Aurubis, the same way |
+| antofagasta.co.uk, the supplier's own domain | None | Release the held mail after checking the attachment |
+
+Neither CVE affects anything in Triad's production app (next 16.4.6, react 19.2.9 and nine more packages, all clear on OSV). The patch advice is the first release OSV lists no advisories for, because the release that fixes one CVE can leave others open: Next.js 15.2.3 fixes the middleware bypass, but OSV still lists 40 advisories for it. The URL scan called both lookalike domains safe, with no detections: what makes them dangerous is whom they imitate, which only the supplier record shows. The suppliers, domains, CVEs and Triad's versions are real; the pending payments, phone numbers and legacy portal are simulated.
+
+### #54: cross-chain settlement, reconciled against the books
+
+A settlement can be booked and never happen, happen for a different amount, or pay someone else. [`apps/mcp/src/settlement.ts`](apps/mcp/src/settlement.ts) checks Triad's own books across the three chains it settles on:
+
+1. **The book.** Every payment an agent made to Triad over x402 (Monad testnet, Solana devnet) and every escrow release (Sepolia, Solana devnet), as the runs in [`docs/results`](docs/results) recorded them: 32 settlements.
+2. **The chain.** Triad reads each transaction back itself: on EVM chains the receipt, its USDC transfer and, for a release, the escrow's `Released` event (including the escrow superseded on 1 Dec); on Solana the token balances and the release instruction. A public RPC that misses a transaction is asked again before anything is called missing.
+3. **Telegraph, independently.** Each transaction is looked up through `ONCHAIN_TX_LOOKUP_GENERAL`, a source that doesn't share Triad's RPC.
+4. **The verdict.** **Settled** when the transaction succeeded and moved the booked amount to the booked payee, with the booked evidence hash for a release; **incomplete** when there is no such successful transaction; **inconsistent** when it succeeded but differs from the book.
+
+Run of 3 Dec, 22:29 UTC ([report](docs/results/settlement/2026-12-03T2229Z.md), [record](docs/results/settlement/2026-12-03T2229Z.json)): all 32 settled, and three planted entries were caught (a sale booked at $0.50 that paid $0.05, a release booked to a payee it never paid, a transaction that doesn't exist). Telegraph's lookups agreed on all 5 Sepolia and Solana settlements. On Monad testnet the routed lookup Miners answered `not_found` for all 27, including ones the chain shows succeeded: they don't read Monad testnet yet, so there Triad's own read stands alone and the report marks it uncorroborated.
+
+The same settlements on mainnet routes, at Telegraph's gas and price answers at run time:
+
+| Settlement | Ethereum | Base | Solana |
+| --- | --- | --- | --- |
+| Escrow release (159,136 gas as used on Sepolia) | $0.088 | $0.0016 | $0.0007 |
+| Agent pays Triad over x402 | not measured (no Sepolia payment) | not measured | $0.0007 |
+
+Triad settles natively in Circle USDC on each chain, so no bridge sits between the parties; Base is for comparison, Triad doesn't settle there today. The run bought 39 Telegraph answers ($0.39). `--dry` reads the chains without buying anything.
+
+**Bought from other teams.** Triad also buys from other teams building on Telegraph, asking their Miners by routing ID (`--partners`, five answers, $0.05; [in the report](docs/results/settlement/2026-12-03T2229Z.md#other-teams-miners)): Truvian's on-chain lookup (Miner 6194) confirmed both Sepolia releases in the same blocks and to the same escrow as Triad's own read; Argus's prices from Strike's order books (Miner 6262) put ETH at $1,640.35 and SOL at $70.17, which keeps a release at $0.088 on Ethereum and $0.0007 on Solana; and MONEY OWED's SLA check (Miner 6198) put Vercel, where Triad's paid API runs, at 100% uptime over the last 30 days against a 99.99% target.
+
+### #56: a recurring intelligence business
+
+The use cases above are one business. Five agents buy Triad's checks and screenings job after job, and for each job Triad buys only the Telegraph intelligence it needs, so every job has a revenue, a cost and a margin on record. The customers are our own agents, paying test USDC on Monad testnet and Solana devnet.
+
+| Customer agent | Paid jobs | Earned | Telegraph intelligence | Records |
+| --- | --- | --- | --- | --- |
+| Accounts-payable agent ([`payment-run.ts`](apps/mcp/src/payment-run.ts)) | 8 checks in two payment runs | $0.40 | $0.04 | [runs](docs/results/payment-runs) |
+| Supplier watch ([`watch.ts`](apps/mcp/src/watch.ts)) | 6 screenings in two cycles | $0.30 | $0.23 | [cycles](docs/results/watch) |
+| Agent-work verifier ([`verify.ts`](apps/mcp/src/verify.ts)) | 5 screenings | $0.25 | $0.19 | [tasks](docs/results/verification) |
+| Decision assurance ([`assure.ts`](apps/mcp/src/assure.ts)) | 3 checks | $0.15 | $0.07 | [memos](docs/results/assurance) |
+| Cargo claims desk ([`claims.ts`](apps/mcp/src/claims.ts)) | 4 claims | $0.20 | $0.32 | [memos](docs/results/claims) |
+| First sale on production ([`try-paid.ts`](apps/mcp/src/try-paid.ts)) | 1 check | $0.05 | nothing to buy | [sale](docs/results/x402-sales) |
+| **Total** | **27** | **$1.35** | **$0.85** | margin **$0.50** |
+
+A job that changes nothing, or that the email alone settles, costs Triad nothing to answer; a supplier screening costs about $0.04 of Telegraph for $0.05. A claim buys about eight answers, so at a check's price it loses $0.03; it should sell at $0.15. The payment runs and the watch repeat on a schedule (`--every <hours>`).
+
 ## Commercial summary
 
 - **Who is it for?**
@@ -296,7 +374,7 @@ Nemotron 3 Ultra read all 40 exactly, as accurate as Claude Sonnet 5.5 at a nint
 - **How can someone try it?**
   - In a browser, at [https://triad-five-steel.vercel.app/check](https://triad-five-steel.vercel.app/check).
   - From an email, with the [extension](apps/extension).
-  - From an agent, through `POST /api/v1/check` or the [MCP server](apps/mcp).
+  - From an agent, through `POST /api/v1/check`, `POST /api/v1/claim` or the [MCP server](apps/mcp).
 
 ### Status and updates
 

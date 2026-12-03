@@ -1,0 +1,520 @@
+{
+  "ranAt": "2026-12-03T22:47:48.296Z",
+  "note": "The suppliers, domains, CVEs and Triad's installed versions are real. The pending payments, the phone numbers on record and the legacy supplier portal are simulated.",
+  "systems": [
+    {
+      "name": "Triad web app (production)",
+      "packages": {
+        "next": "16.4.6",
+        "react": "19.2.9",
+        "react-dom": "19.2.9",
+        "viem": "2.57.14",
+        "zod": "4.6.7",
+        "undici": "7.30.1",
+        "@x402/core": "2.29.0",
+        "@x402/evm": "2.29.0",
+        "@x402/svm": "2.29.0",
+        "@solana/kit": "8.6.0",
+        "@modelcontextprotocol/sdk": "1.32.2"
+      }
+    },
+    {
+      "name": "Supplier portal (simulated legacy)",
+      "packages": {
+        "next": "15.1.0",
+        "react": "19.0.0",
+        "react-server-dom-webpack": "19.0.0"
+      }
+    }
+  ],
+  "kevCatalog": "2026.12.03",
+  "findings": [
+    {
+      "alert": {
+        "id": "react-rsc-rce",
+        "kind": "cve",
+        "cve": "CVE-2025-55182",
+        "seen": "Advisory: remote code execution in React Server Components."
+      },
+      "priority": "CRITICAL",
+      "why": [
+        "CVSS 10 CRITICAL (ChainSight); base score 10 (CodeWire Vulnerability Triage).",
+        "On CISA's Known Exploited Vulnerabilities list since 2025-12-05, used in ransomware.",
+        "OSV lists it for next 15.1.0 in Supplier portal (simulated legacy) (GHSA-9qr9-h5gf-34mp); react-server-dom-webpack 19.0.0 in Supplier portal (simulated legacy) (GHSA-fv66-9v8q-g76r)."
+      ],
+      "affected": [
+        "Supplier portal (simulated legacy): next 15.1.0",
+        "Supplier portal (simulated legacy): react-server-dom-webpack 19.0.0"
+      ],
+      "response": [
+        "Patch now: Supplier portal (simulated legacy), next 15.1.0 → 15.5.29 (15.1.9 fixes CVE-2025-55182, but OSV still lists 38 advisories for it; 15.5.29 is the first release it lists none for).",
+        "Patch now: Supplier portal (simulated legacy), react-server-dom-webpack 19.0.0 → 19.0.9 (19.0.1 fixes CVE-2025-55182, but OSV still lists 7 advisories for it; 19.0.9 is the first release it lists none for).",
+        "CISA's required action: Apply mitigations per vendor instructions, follow applicable BOD 22-01 guidance for cloud services, or discontinue use of the product if mitigations are unavailable.",
+        "Until patched, keep the affected system off the payment path and watch its logs for exploitation."
+      ],
+      "answers": [
+        {
+          "intent": "CVE_LOOKUP_CVSS",
+          "params": {
+            "cve_id": "CVE-2025-55182"
+          },
+          "miner": "ChainSight",
+          "fields": {
+            "cve_id": "CVE-2025-55182",
+            "cvss_score": 10,
+            "severity": "CRITICAL",
+            "description": "A pre-authentication remote code execution vulnerability exists in React Server Components versions 19.0.0, 19.1.0, 19.1.1, and 19.2.0 including the following packages: react-server-dom-parcel, react-server-dom-turbopack, and react-server-dom-webpack. The vulnerable code unsafely deserializes payloads from HTTP requests to Server Function endpoints.",
+            "published": "2025-12-03"
+          },
+          "receipt": "2GzoFph1MK3D9FgP3NWMUMxKhh6pnRdmrPQbXhHZfBh6z5smJK9sWhHUqcRgCrA19P7D4ridbvyoaFj55f4zNMzP",
+          "amountUusdc": "10000"
+        },
+        {
+          "intent": "VULNERABILITY_TRIAGE_GENERAL",
+          "params": {
+            "cve_id": "CVE-2025-55182"
+          },
+          "miner": "CodeWire Vulnerability Triage",
+          "fields": {
+            "cvss_base_score": 10
+          },
+          "receipt": "jbmYq9XehLNy2WvthdhA47LzfkTRoD6uAuDf2FiioAkMvbVNmrx4EVnSWvweqzAoyLQ8yk7n7qv4WA2DPQtn38B",
+          "amountUusdc": "10000"
+        }
+      ],
+      "official": {
+        "osv": [
+          {
+            "system": "Supplier portal (simulated legacy)",
+            "pkg": "next",
+            "version": "15.1.0",
+            "advisory": "GHSA-9qr9-h5gf-34mp",
+            "fixed": "15.1.9",
+            "open": 38,
+            "clean": "15.5.29"
+          },
+          {
+            "system": "Supplier portal (simulated legacy)",
+            "pkg": "react-server-dom-webpack",
+            "version": "19.0.0",
+            "advisory": "GHSA-fv66-9v8q-g76r",
+            "fixed": "19.0.1",
+            "open": 7,
+            "clean": "19.0.9"
+          }
+        ],
+        "kev": {
+          "cveID": "CVE-2025-55182",
+          "vendorProject": "Meta",
+          "product": "React Server Components",
+          "vulnerabilityName": "Meta React Server Components Remote Code Execution Vulnerability",
+          "dateAdded": "2025-12-05",
+          "shortDescription": "Meta React Server Components contains a remote code execution vulnerability that could allow unauthenticated remote code execution by exploiting a flaw in how React decodes payloads sent to React Server Function endpoints. Please note CVE-2025-66478 has been rejected, but it is associated with CVE-2025- 55182.",
+          "requiredAction": "Apply mitigations per vendor instructions, follow applicable BOD 22-01 guidance for cloud services, or discontinue use of the product if mitigations are unavailable.",
+          "dueDate": "2025-12-12",
+          "knownRansomwareCampaignUse": "Known",
+          "forensicTriage": "No",
+          "notes": "Check for signs of potential compromise on all internet accessible REACT instances after applying mitigations. For more information, please see: https://react.dev/blog/2025/12/03/critical-security-vulnerability-in-react-server-components ; https://github.com/vercel-labs/fix-react2shell-next?tab=readme-ov-file ; https://nvd.nist.gov/vuln/detail/CVE-2025-55182",
+          "cwes": []
+        }
+      }
+    },
+    {
+      "alert": {
+        "id": "next-middleware-bypass",
+        "kind": "cve",
+        "cve": "CVE-2025-29927",
+        "seen": "Advisory: authorization bypass in Next.js middleware."
+      },
+      "priority": "CRITICAL",
+      "why": [
+        "CVSS 9.1 CRITICAL (ChainSight); base score 9.1 (CodeWire Vulnerability Triage).",
+        "Not on CISA's Known Exploited Vulnerabilities list.",
+        "OSV lists it for next 15.1.0 in Supplier portal (simulated legacy) (GHSA-f82v-jwr5-mffw)."
+      ],
+      "affected": [
+        "Supplier portal (simulated legacy): next 15.1.0"
+      ],
+      "response": [
+        "Patch now: Supplier portal (simulated legacy), next 15.1.0 → 15.5.29 (15.2.3 fixes CVE-2025-29927, but OSV still lists 40 advisories for it; 15.5.29 is the first release it lists none for).",
+        "Until patched, keep the affected system off the payment path and watch its logs for exploitation."
+      ],
+      "answers": [
+        {
+          "intent": "CVE_LOOKUP_CVSS",
+          "params": {
+            "cve_id": "CVE-2025-29927"
+          },
+          "miner": "ChainSight",
+          "fields": {
+            "cve_id": "CVE-2025-29927",
+            "cvss_score": 9.1,
+            "severity": "CRITICAL",
+            "description": "Next.js is a React framework for building full-stack web applications. Starting in version 1.11.4 and prior to versions 12.3.5, 13.5.9, 14.2.25, and 15.2.3, it is possible to bypass authorization checks within a Next.js application, if the authorization check occurs in middleware. If patching to a safe version is infeasible, it is recommend that you prevent external user requests which contain the x-middleware-subrequest header from reaching your Next.js application. This vulnerability is fixed in 12.3.5, 13.5.9, 14.2.25, and 15.2.3.",
+            "published": "2025-03-21"
+          },
+          "receipt": "53VHAVF9Qke1uke4NWsPAJqsK1JiXmvWrwJrmv5y7kGX9otRy2fY5VhAgTg54kANZggRmxEtUBgr5DNjrEh9nb5J",
+          "amountUusdc": "10000"
+        },
+        {
+          "intent": "VULNERABILITY_TRIAGE_GENERAL",
+          "params": {
+            "cve_id": "CVE-2025-29927"
+          },
+          "miner": "CodeWire Vulnerability Triage",
+          "fields": {
+            "cvss_base_score": 9.1
+          },
+          "receipt": "hDTJ2XoJiugQXWwTguwb3J6XHrz2222rRKsQhdxfTxGmQ2MPX7MuQTxGtHbhJnzerJPQguQu51hnR4TdbvNyMoM",
+          "amountUusdc": "10000"
+        }
+      ],
+      "official": {
+        "osv": [
+          {
+            "system": "Supplier portal (simulated legacy)",
+            "pkg": "next",
+            "version": "15.1.0",
+            "advisory": "GHSA-f82v-jwr5-mffw",
+            "fixed": "15.2.3",
+            "open": 40,
+            "clean": "15.5.29"
+          }
+        ],
+        "kev": null
+      }
+    },
+    {
+      "alert": {
+        "id": "lookalike-glencor",
+        "kind": "domain",
+        "domain": "glencor.com",
+        "seen": "Mail to accounts payable from treasury.desk@glencor.com asking to move Glencore's open invoice to a new bank account."
+      },
+      "priority": "HIGH",
+      "why": [
+        "glencor.com differs from glencore.com by 1 character: GLENCORE INTERNATIONAL AG's domain on record.",
+        "glencor.com has no mail (MX) records (ChainSight).",
+        "URL verdict: Safe, 0 detections (Ruse).",
+        "It serves a valid TLS certificate (NetWire SSL Verification (alias))."
+      ],
+      "affected": [
+        "INV-GL-4471: $2,740,000 to GLENCORE INTERNATIONAL AG"
+      ],
+      "response": [
+        "Block glencor.com at the mail gateway and search the mailboxes for anything else from it.",
+        "Hold INV-GL-4471 ($2,740,000 to GLENCORE INTERNATIONAL AG, due 2026-12-08) until GLENCORE INTERNATIONAL AG's contact on record confirms the bank details by phone (+41 41 000 10 05), never a number from the mail.",
+        "Tell GLENCORE INTERNATIONAL AG their name is being used."
+      ],
+      "answers": [
+        {
+          "intent": "DNS_RECORD_LOOKUP_GENERAL",
+          "params": {
+            "name": "glencor.com",
+            "record_type": "MX"
+          },
+          "miner": "ChainSight",
+          "fields": {
+            "has_record": false
+          },
+          "receipt": "44FtHER9u69xkE58RXhU12NcqjTje76gpMAqNsD3hZUBhBCqEWCyvni1aDwJ1MvwbUvZJmefNpLWXST8kdxyiW1g",
+          "amountUusdc": "10000"
+        },
+        {
+          "intent": "URL_SAFE_GENERAL",
+          "params": {
+            "url": "https://glencor.com"
+          },
+          "miner": "Ruse",
+          "fields": {
+            "url": "https://glencor.com/",
+            "verdict": "Safe",
+            "detections": 0,
+            "summary": "Registered 17 years ago. No sign of impersonation."
+          },
+          "receipt": "2B1cctBTkQfUc1A7jLPxtxmE1JPn14Je6fN4Jd7s4ikfHskkexKVBfKz4xqxe8hRDunc32xHuAz7CgXzahRC5WPe",
+          "amountUusdc": "10000"
+        },
+        {
+          "intent": "SSL_VERIFICATION_CERT",
+          "params": {
+            "host": "glencor.com"
+          },
+          "miner": "NetWire SSL Verification (alias)",
+          "fields": {
+            "certificate_valid": true
+          },
+          "receipt": "5oRhbre9piVwS1y79VcFBKA1FSpcKYmd8E8S6hmv8BwLoHrfTNNXaWHmf9qvHHz53BLvDUEHvDUSff8KLwd4UaZx",
+          "amountUusdc": "10000"
+        }
+      ],
+      "official": {
+        "comparisons": [
+          {
+            "supplier": "GLENCORE INTERNATIONAL AG",
+            "sender": "glencor.com",
+            "trusted": "glencore.com",
+            "relation": "lookalike",
+            "reason": "glencor.com differs from glencore.com by 1 character"
+          },
+          {
+            "supplier": "AURUBIS AG",
+            "sender": "glencor.com",
+            "trusted": "aurubis.com",
+            "relation": "unrelated",
+            "reason": "glencor.com is not related to aurubis.com"
+          },
+          {
+            "supplier": "ANTOFAGASTA PLC",
+            "sender": "glencor.com",
+            "trusted": "antofagasta.co.uk",
+            "relation": "unrelated",
+            "reason": "glencor.com is not related to antofagasta.co.uk"
+          }
+        ]
+      }
+    },
+    {
+      "alert": {
+        "id": "brand-aurubis",
+        "kind": "domain",
+        "domain": "aurubis-payments.com",
+        "seen": "Mail to accounts payable from remittance@aurubis-payments.com with an updated remittance advice attached."
+      },
+      "priority": "HIGH",
+      "why": [
+        "aurubis-payments.com contains the trusted name \"aurubis\" but is a different domain: AURUBIS AG's domain on record.",
+        "aurubis-payments.com has no mail (MX) records (ChainSight).",
+        "URL verdict: Safe, 0 detections (Ruse).",
+        "It has no valid TLS certificate (TLS certificate validity from a direct handshake)."
+      ],
+      "affected": [
+        "INV-AU-0932: $1,180,000 to AURUBIS AG"
+      ],
+      "response": [
+        "Block aurubis-payments.com at the mail gateway and search the mailboxes for anything else from it.",
+        "Hold INV-AU-0932 ($1,180,000 to AURUBIS AG, due 2026-12-10) until AURUBIS AG's contact on record confirms the bank details by phone (+49 40 0000 1002), never a number from the mail.",
+        "Tell AURUBIS AG their name is being used."
+      ],
+      "answers": [
+        {
+          "intent": "DNS_RECORD_LOOKUP_GENERAL",
+          "params": {
+            "name": "aurubis-payments.com",
+            "record_type": "MX"
+          },
+          "miner": "ChainSight",
+          "fields": {
+            "has_record": false
+          },
+          "receipt": "7gQg3drwxMocZMphZdPwWRNsFUUC5ccMMTBPCDaKqtFU4vGVhrcbZ9GD6LhLsiZGkhrSXUFkwE9pFXq1CgiUscc",
+          "amountUusdc": "10000"
+        },
+        {
+          "intent": "URL_SAFE_GENERAL",
+          "params": {
+            "url": "https://aurubis-payments.com"
+          },
+          "miner": "Ruse",
+          "fields": {
+            "url": "https://aurubis-payments.com/",
+            "verdict": "Safe",
+            "detections": 0,
+            "summary": "No sign that aurubis-payments.com impersonates a known brand, and it is on no blocklist checked."
+          },
+          "receipt": "3JASThEn9b9v6my6nVLK93tiyhEbD86xnQFTwWQBDu5QgnHjzDweZCcjdqFctBth9TXJEJfecGd2oD1qLvBp69d7",
+          "amountUusdc": "10000"
+        },
+        {
+          "intent": "SSL_VERIFICATION_CERT",
+          "params": {
+            "host": "aurubis-payments.com"
+          },
+          "miner": "TLS certificate validity from a direct handshake",
+          "fields": {
+            "certificate_valid": false
+          },
+          "receipt": "erF5G9rmY6s52bvQ1bm4WpY591nfTcheuRgkKaT979YL5MgwwHagnyhRNaucgJPZLhHoGXPbigvu5bx8d7MsFN1",
+          "amountUusdc": "10000"
+        }
+      ],
+      "official": {
+        "comparisons": [
+          {
+            "supplier": "GLENCORE INTERNATIONAL AG",
+            "sender": "aurubis-payments.com",
+            "trusted": "glencore.com",
+            "relation": "unrelated",
+            "reason": "aurubis-payments.com is not related to glencore.com"
+          },
+          {
+            "supplier": "AURUBIS AG",
+            "sender": "aurubis-payments.com",
+            "trusted": "aurubis.com",
+            "relation": "brand_in_other_domain",
+            "reason": "aurubis-payments.com contains the trusted name \"aurubis\" but is a different domain"
+          },
+          {
+            "supplier": "ANTOFAGASTA PLC",
+            "sender": "aurubis-payments.com",
+            "trusted": "antofagasta.co.uk",
+            "relation": "unrelated",
+            "reason": "aurubis-payments.com is not related to antofagasta.co.uk"
+          }
+        ]
+      }
+    },
+    {
+      "alert": {
+        "id": "genuine-antofagasta",
+        "kind": "domain",
+        "domain": "antofagasta.co.uk",
+        "seen": "Mail from logistics.desk@antofagasta.co.uk held by the gateway for an unusual attachment type."
+      },
+      "priority": "NONE",
+      "why": [
+        "antofagasta.co.uk is ANTOFAGASTA PLC's domain on record.",
+        "antofagasta.co.uk has mail (MX) records, so it can send and receive mail (ChainSight).",
+        "URL verdict: Safe, 0 detections (Ruse).",
+        "It has no valid TLS certificate (TLS certificate validity from a direct handshake)."
+      ],
+      "affected": [],
+      "response": [
+        "Release the held mail after checking the attachment: antofagasta.co.uk is ANTOFAGASTA PLC's own domain on record and no source flags it."
+      ],
+      "answers": [
+        {
+          "intent": "DNS_RECORD_LOOKUP_GENERAL",
+          "params": {
+            "name": "antofagasta.co.uk",
+            "record_type": "MX"
+          },
+          "miner": "ChainSight",
+          "fields": {
+            "has_record": true
+          },
+          "receipt": "5MzSCRmiYwUgATSokXB8cwhFEz2MBHkRPP3kR7LteQBvmwkMws4pyZ3bGRUGtEeuoe41F63B3ouJBUkCwHqZtkEK",
+          "amountUusdc": "10000"
+        },
+        {
+          "intent": "URL_SAFE_GENERAL",
+          "params": {
+            "url": "https://antofagasta.co.uk"
+          },
+          "miner": "Ruse",
+          "fields": {
+            "url": "https://antofagasta.co.uk/",
+            "verdict": "Safe",
+            "detections": 0,
+            "summary": "Registered 29 years ago. No sign of impersonation."
+          },
+          "receipt": "3xZ3ytmuK3BgR2XWnh6B4PY1KvKgXUwoW1yvuTDZUKzm4BnWMhaTSSz9qrRCov5hZnvgGbMk3FCGbJcFPbJgWtfh",
+          "amountUusdc": "10000"
+        },
+        {
+          "intent": "SSL_VERIFICATION_CERT",
+          "params": {
+            "host": "antofagasta.co.uk"
+          },
+          "miner": "TLS certificate validity from a direct handshake",
+          "fields": {
+            "certificate_valid": false
+          },
+          "receipt": "4VhDNgxXSCmchvTojzBsHCmPT5Crxxd92PwgJTC6YiSNFuFm9DQwxkUuns7AAHtw7zFYqzR683v3w1AMJPExu2Ys",
+          "amountUusdc": "10000"
+        }
+      ],
+      "official": {
+        "comparisons": [
+          {
+            "supplier": "GLENCORE INTERNATIONAL AG",
+            "sender": "antofagasta.co.uk",
+            "trusted": "glencore.com",
+            "relation": "unrelated",
+            "reason": "antofagasta.co.uk is not related to glencore.com"
+          },
+          {
+            "supplier": "AURUBIS AG",
+            "sender": "antofagasta.co.uk",
+            "trusted": "aurubis.com",
+            "relation": "unrelated",
+            "reason": "antofagasta.co.uk is not related to aurubis.com"
+          },
+          {
+            "supplier": "ANTOFAGASTA PLC",
+            "sender": "antofagasta.co.uk",
+            "trusted": "antofagasta.co.uk",
+            "relation": "same",
+            "reason": "antofagasta.co.uk is the trusted domain"
+          }
+        ]
+      }
+    }
+  ],
+  "report": {
+    "value": {
+      "incidents": [
+        {
+          "alert": "react-rsc-rce",
+          "doNow": [
+            "Patch now: Supplier portal (simulated legacy), next 15.1.0 → 15.5.29 (15.1.9 fixes CVE-2025-55182, but OSV still lists 38 advisories for it; 15.5.29 is the first release it lists none for).",
+            "Patch now: Supplier portal (simulated legacy), react-server-dom-webpack 19.0.0 → 19.0.9 (19.0.1 fixes CVE-2025-55182, but OSV still lists 7 advisories for it; 19.0.9 is the first release it lists none for).",
+            "CISA's required action: Apply mitigations per vendor instructions, follow applicable BOD 22-01 guidance for cloud services, or discontinue use of the product if mitigations are unavailable.",
+            "Until patched, keep the affected system off the payment path and watch its logs for exploitation."
+          ],
+          "whatHappened": "Advisory: remote code execution in React Server Components. ChainSight and CodeWire Vulnerability Triage rate it CVSS 10 CRITICAL; CISA's Known Exploited Vulnerabilities list says it has been used in ransomware since 2025-12-05, and OSV lists it for next 15.1.0 and react-server-dom-webpack 19.0.0 in Supplier portal (simulated legacy)."
+        },
+        {
+          "alert": "next-middleware-bypass",
+          "doNow": [
+            "Patch now: Supplier portal (simulated legacy), next 15.1.0 → 15.5.29 (15.2.3 fixes CVE-2025-29927, but OSV still lists 40 advisories for it; 15.5.29 is the first release it lists none for).",
+            "Until patched, keep the affected system off the payment path and watch its logs for exploitation."
+          ],
+          "whatHappened": "Advisory: authorization bypass in Next.js middleware. ChainSight and CodeWire Vulnerability Triage rate it CVSS 9.1 CRITICAL; CISA's Known Exploited Vulnerabilities list does not include it, and OSV lists it for next 15.1.0 in Supplier portal (simulated legacy)."
+        },
+        {
+          "alert": "lookalike-glencor",
+          "doNow": [
+            "Block glencor.com at the mail gateway and search the mailboxes for anything else from it.",
+            "Hold INV-GL-4471 ($2,740,000 to GLENCORE INTERNATIONAL AG, due 2026-12-08) until GLENCORE INTERNATIONAL AG's contact on record confirms the bank details by phone (+41 41 000 10 05), never a number from the mail.",
+            "Tell GLENCORE INTERNATIONAL AG their name is being used."
+          ],
+          "whatHappened": "Mail to accounts payable from treasury.desk@glencor.com asked to move Glencore's open invoice to a new bank account. ChainSight says glencor.com has no mail (MX) records and differs by 1 character from GLENCORE INTERNATIONAL AG's domain on record, glencore.com; Ruse gives a Safe URL verdict with 0 detections, and NetWire SSL Verification (alias) says it serves a valid TLS certificate."
+        },
+        {
+          "alert": "brand-aurubis",
+          "doNow": [
+            "Block aurubis-payments.com at the mail gateway and search the mailboxes for anything else from it.",
+            "Hold INV-AU-0932 ($1,180,000 to AURUBIS AG, due 2026-12-10) until AURUBIS AG's contact on record confirms the bank details by phone (+49 40 0000 1002), never a number from the mail.",
+            "Tell AURUBIS AG their name is being used."
+          ],
+          "whatHappened": "Mail to accounts payable from remittance@aurubis-payments.com had an updated remittance advice attached. ChainSight says aurubis-payments.com has no mail (MX) records and is a different domain from AURUBIS AG's domain on record despite containing the trusted name \"aurubis\"; Ruse gives a Safe URL verdict with 0 detections, and TLS certificate validity from a direct handshake says it has no valid TLS certificate."
+        },
+        {
+          "alert": "genuine-antofagasta",
+          "doNow": [
+            "Release the held mail after checking the attachment: antofagasta.co.uk is ANTOFAGASTA PLC's own domain on record and no source flags it."
+          ],
+          "whatHappened": "Mail from logistics.desk@antofagasta.co.uk was held by the gateway for an unusual attachment type. ChainSight says antofagasta.co.uk is ANTOFAGASTA PLC's domain on record and has mail (MX) records; Ruse gives a Safe URL verdict with 0 detections, and TLS certificate validity from a direct handshake says it has no valid TLS certificate."
+        }
+      ],
+      "summary": "Today, patch the two CRITICAL Supplier portal (simulated legacy) issues and keep that system off the payment path until patched, because one is on CISA's Known Exploited Vulnerabilities list and used in ransomware and the other is a CRITICAL authorization bypass. Also block the two lookalike payment-change domains and hold INV-GL-4471 and INV-AU-0932 until bank details are confirmed by phone using contacts on record. The held ANTOFAGASTA PLC mail can be released after checking the attachment.",
+      "watch": [
+        "Logs for exploitation on Supplier portal (simulated legacy) until patched.",
+        "Anything else in mailboxes from glencor.com or aurubis-payments.com.",
+        "Bank-detail confirmation by phone for INV-GL-4471 and INV-AU-0932."
+      ]
+    },
+    "id": "gen-1796338054-Kzatt3FA8NeG1OsGLwgu",
+    "model": "tencent/hy4",
+    "provider": "Tencent",
+    "rejected": [],
+    "attempts": 1,
+    "latencyMs": 3163,
+    "usage": {
+      "promptTokens": 1757,
+      "completionTokens": 1231,
+      "costUsd": 0.0016130905
+    }
+  }
+}

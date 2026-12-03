@@ -1,0 +1,145 @@
+[
+  {
+    "id": "ciaran-deck-cargo",
+    "note": "Simulated claim. The insured, vessel, port, date and storm are real (Storm Ciarán reached the Channel on 2 Nov 2023); the claim is invented.",
+    "policy": {
+      "number": "NCI-MC-2023-0412",
+      "insured": {
+        "legalName": "AURUBIS AG",
+        "country": "DE"
+      },
+      "cargo": "Copper cathodes in 40-foot containers, Shanghai to Hamburg via Le Havre",
+      "sumInsuredUsd": 2500000,
+      "deductibleUsd": 10000,
+      "period": {
+        "from": "2023-01-01",
+        "to": "2023-12-31"
+      },
+      "vessel": {
+        "name": "CMA CGM JACQUES SAADE",
+        "imo": "9839131"
+      },
+      "perils": [
+        "heavy_weather",
+        "fire",
+        "theft",
+        "water_ingress",
+        "handling"
+      ]
+    },
+    "letter": {
+      "from": "Aurubis AG, Logistics Claims <claims@aurubis.com>",
+      "subject": "Notice of claim: policy NCI-MC-2023-0412, containers lost in heavy weather",
+      "body": "Dear Northgate Cargo Insurance,\n\nWe give notice of a claim under policy NCI-MC-2023-0412.\n\nOn 2 November 2023, while CMA CGM JACQUES SAADE (IMO 9839131) was approaching Le Havre, France, in the storm that crossed the Channel that day, a stack of containers in bay 54 collapsed. Three 40-foot containers of our copper cathodes were damaged and two of them were lost overboard.\n\nWe claim USD 412,000, the invoice value of the cargo lost and damaged. The survey report from the attending surveyor at Le Havre is attached.\n\nYours faithfully,\nAurubis AG, Logistics Claims"
+    },
+    "survey": {
+      "reference": "SR-LEH-23-1187",
+      "text": "SURVEY REPORT SR-LEH-23-1187\nAttended: Terminal de France, Le Havre, 4 November 2023.\nVessel: CMA CGM JACQUES SAADE (IMO 9839131), arrived Le Havre 3 November 2023 after heavy weather in the English Channel on 2 November 2023.\nFindings: collapse of the on-deck stack in bay 54, lashing rods sheared. Of the three containers of copper cathodes for the account of Aurubis AG, two were reported lost overboard by the master (sea protest dated 3 November 2023) and one was landed with its side panels crushed and seawater ingress; 18 of 24 bundles in it are wet and stained.\nCause: heavy weather. Stowage and lashing were in line with the cargo securing manual.\nLoss assessed: USD 412,000 at invoice value.\nSurveyor: Normandy Marine Surveys, Le Havre."
+    }
+  },
+  {
+    "id": "rotterdam-calm-day",
+    "note": "Simulated claim. The insured, vessel, port and date are real, and so is the weather (a calm July day in Rotterdam); the claim is invented.",
+    "policy": {
+      "number": "NCI-MC-2024-0198",
+      "insured": {
+        "legalName": "GLENCORE INTERNATIONAL AG",
+        "country": "CH"
+      },
+      "cargo": "Zinc concentrate in bulk bags, containerised, Antwerp to Rotterdam feeder leg",
+      "sumInsuredUsd": 1800000,
+      "deductibleUsd": 15000,
+      "period": {
+        "from": "2024-01-01",
+        "to": "2024-12-31"
+      },
+      "vessel": {
+        "name": "EVER GIVEN",
+        "imo": "9811000"
+      },
+      "perils": [
+        "heavy_weather",
+        "fire",
+        "theft",
+        "water_ingress"
+      ]
+    },
+    "letter": {
+      "from": "Glencore International AG, Cargo Claims <cargo.claims@glencore.com>",
+      "subject": "Claim under policy NCI-MC-2024-0198: heavy weather damage, Rotterdam",
+      "body": "Dear Northgate Cargo Insurance,\n\nUnder policy NCI-MC-2024-0198 we claim for damage to zinc concentrate carried on EVER GIVEN (IMO 9811000).\n\nOn 10 July 2024, at Rotterdam, Netherlands, severe heavy weather caused the vessel to roll and four containers of bulk bags shifted; the bags split and the concentrate was contaminated with seawater.\n\nThe amount claimed is USD 236,500. We will forward the survey report.\n\nKind regards,\nCargo Claims, Glencore International AG"
+    }
+  },
+  {
+    "id": "transhipped-sanctioned-feeder",
+    "note": "Simulated claim. The insured, vessels and ports are real, and ARTABAZ (IMO 9283007) is on OFAC's SDN list (Islamic Republic of Iran Shipping Lines); the claim is invented and implies nothing about the insured.",
+    "policy": {
+      "number": "NCI-MC-2025-0077",
+      "insured": {
+        "legalName": "GLENCORE INTERNATIONAL AG",
+        "country": "CH"
+      },
+      "cargo": "Copper cathodes in 40-foot containers, Antwerp to Mombasa via Jebel Ali",
+      "sumInsuredUsd": 6000000,
+      "deductibleUsd": 25000,
+      "period": {
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      },
+      "vessel": {
+        "name": "EVER GIVEN",
+        "imo": "9811000"
+      },
+      "perils": [
+        "heavy_weather",
+        "fire",
+        "theft",
+        "water_ingress",
+        "handling"
+      ]
+    },
+    "letter": {
+      "from": "Glencore International AG, Cargo Claims <cargo.claims@glencore.com>",
+      "subject": "Claim: water damage to copper cathodes, policy NCI-MC-2025-0077",
+      "body": "Dear Northgate Cargo Insurance,\n\nWe claim under policy NCI-MC-2025-0077 for water damage to copper cathodes shipped from Antwerp on EVER GIVEN (IMO 9811000).\n\nOn transhipment at Jebel Ali, without our consent, the carrier's feeder agent moved our four containers onto the feeder vessel ARTABAZ (IMO 9283007) for the onward leg. On arrival at Mombasa, Kenya, on 14 March 2025, two of the containers were found with seawater inside and the cathodes corroded.\n\nWe claim USD 540,000 for the damaged cathodes.\n\nKind regards,\nCargo Claims, Glencore International AG"
+    }
+  },
+  {
+    "id": "inflated-water-damage",
+    "note": "Simulated claim. The insured, vessel and port are real; the claim and the survey report are invented.",
+    "policy": {
+      "number": "NCI-MC-2024-0533",
+      "insured": {
+        "legalName": "AURUBIS AG",
+        "country": "DE"
+      },
+      "cargo": "Copper wire rod coils, Hamburg to Antwerp",
+      "sumInsuredUsd": 900000,
+      "deductibleUsd": 10000,
+      "period": {
+        "from": "2024-01-01",
+        "to": "2024-12-31"
+      },
+      "vessel": {
+        "name": "CMA CGM JACQUES SAADE",
+        "imo": "9839131"
+      },
+      "perils": [
+        "heavy_weather",
+        "fire",
+        "theft",
+        "water_ingress",
+        "handling"
+      ]
+    },
+    "letter": {
+      "from": "Aurubis AG, Logistics Claims <claims@aurubis.com>",
+      "subject": "Claim: water damage to wire rod, policy NCI-MC-2024-0533",
+      "body": "Dear Northgate Cargo Insurance,\n\nUnder policy NCI-MC-2024-0533 we claim for water damage to copper wire rod carried on CMA CGM JACQUES SAADE (IMO 9839131).\n\nOn 21 October 2024, on discharge at Antwerp, Belgium, all coils in two containers were found wet from a leaking container roof. We claim USD 1,240,000, being the cargo value together with our lost production and the cost of replacement supply.\n\nThe survey report is attached.\n\nYours faithfully,\nAurubis AG, Logistics Claims"
+    },
+    "survey": {
+      "reference": "SR-ANR-24-0912",
+      "text": "SURVEY REPORT SR-ANR-24-0912\nAttended: Antwerp, 18 October 2024.\nVessel: CMA CGM JACQUES SAADE.\nFindings: two 20-foot containers of copper wire rod coils, roof panels holed, all 40 coils wet. Loss assessed by the consignee at USD 1,240,000.\nCause: water ingress through container roof, discovered on discharge on 21 October 2024.\nSurveyor's signature and stamp: not available."
+    }
+  }
+]

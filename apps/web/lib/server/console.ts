@@ -57,7 +57,7 @@ async function decideLive(shipment: Shipment, instruction: Instruction, provenan
   return issue(buildEvidence({ provenance, shipment, instruction, changeSet, plan, outcomes, decision }), surface, 'decision');
 }
 
-function telegraphClient(maxCalls: number) {
+export function telegraphClient(maxCalls: number) {
   const profile = telegraph();
   const operator = operatorAccount();
   return createEscrowTelegraphClient(createEscrowClient({

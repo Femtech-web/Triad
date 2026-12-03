@@ -85,6 +85,12 @@ importers:
       '@triad/evidence':
         specifier: workspace:*
         version: link:../../packages/evidence
+      '@triad/intel':
+        specifier: workspace:*
+        version: link:../../packages/intel
+      '@triad/settle':
+        specifier: workspace:*
+        version: link:../../packages/settle
       '@x402/core':
         specifier: 2.29.0
         version: 2.29.0

@@ -1,0 +1,1723 @@
+{
+  "ranAt": "2026-12-03T22:29:30.970Z",
+  "summary": {
+    "settlements": 32,
+    "settled": 32,
+    "incomplete": 0,
+    "inconsistent": 0,
+    "byChain": [
+      {
+        "chain": "monad-testnet",
+        "settlements": 27,
+        "settled": 27,
+        "telegraphAgreed": 0,
+        "telegraphDisagreed": 27
+      },
+      {
+        "chain": "solana-devnet",
+        "settlements": 3,
+        "settled": 3,
+        "telegraphAgreed": 3,
+        "telegraphDisagreed": 0
+      },
+      {
+        "chain": "sepolia",
+        "settlements": 2,
+        "settled": 2,
+        "telegraphAgreed": 2,
+        "telegraphDisagreed": 0
+      }
+    ],
+    "telegraphUusdc": "390000"
+  },
+  "checked": [
+    {
+      "entry": {
+        "id": "sale 0x7d2bc036",
+        "kind": "sale",
+        "chain": "monad-testnet",
+        "transaction": "0x7d2bc036067ee6f1ba5daa2e46f933281ff605ec12425cf67d2b4e5e41094f61",
+        "payee": "0xb545a45454754d5c8687231B52704cc689D2739d",
+        "amountUusdc": "50000",
+        "token": "0x534b2f3A21130d7a60830c2Df862319e593943A3",
+        "books": [
+          "assurance/2026-11-30T1626Z-antofagasta-new-forwarder.json"
+        ]
+      },
+      "read": {
+        "found": true,
+        "succeeded": true,
+        "transfers": [
+          {
+            "token": "0x534b2f3a21130d7a60830c2df862319e593943a3",
+            "to": "0xb545a45454754d5c8687231B52704cc689D2739d",
+            "amount": "50000"
+          }
+        ],
+        "evidenceSeen": null,
+        "fee": {
+          "units": "15171385000147295",
+          "native": "wei (testnet MON)"
+        },
+        "gasUsed": "147295",
+        "detail": "Block 84141384, success, 147295 gas."
+      },
+      "telegraph": {
+        "miner": "ChainWire Transaction Lookup",
+        "status": "not_found",
+        "from": null,
+        "to": null,
+        "receipt": "0x125695aee9df2f957de2a2135844cde394f950593a5f07d6dd760f0257ff71f0",
+        "amountUusdc": "10000"
+      },
+      "telegraphAgrees": false,
+      "verdict": "SETTLED",
+      "reason": "$0.05 reached 0xb545a45454754d5c8687231B52704cc689D2739d.",
+      "explorer": "https://testnet.monadscan.com/tx/0x7d2bc036067ee6f1ba5daa2e46f933281ff605ec12425cf67d2b4e5e41094f61"
+    },
+    {
+      "entry": {
+        "id": "sale 0x1119c7fc",
+        "kind": "sale",
+        "chain": "monad-testnet",
+        "transaction": "0x1119c7fc3a93abc518842bcac223082c5f71bbf1e2b8403ccd48dcda339c75dd",
+        "payee": "0xb545a45454754d5c8687231B52704cc689D2739d",
+        "amountUusdc": "50000",
+        "token": "0x534b2f3A21130d7a60830c2Df862319e593943A3",
+        "books": [
+          "assurance/2026-11-30T1626Z-glencore-lookalike.json"
+        ]
+      },
+      "read": {
+        "found": true,
+        "succeeded": true,
+        "transfers": [
+          {
+            "token": "0x534b2f3a21130d7a60830c2df862319e593943a3",
+            "to": "0xb545a45454754d5c8687231B52704cc689D2739d",
+            "amount": "50000"
+          }
+        ],
+        "evidenceSeen": null,
+        "fee": {
+          "units": "16053847000000000",
+          "native": "wei (testnet MON)"
+        },
+        "gasUsed": "147283",
+        "detail": "Block 84141548, success, 147283 gas."
+      },
+      "telegraph": {
+        "miner": "ChainWire Transaction Lookup",
+        "status": "not_found",
+        "from": null,
+        "to": null,
+        "receipt": "0x58f9d706005c59e58a0ff242c6923bdc10be4c8314080986b1a7e71e0e73ab49",
+        "amountUusdc": "10000"
+      },
+      "telegraphAgrees": false,
+      "verdict": "SETTLED",
+      "reason": "$0.05 reached 0xb545a45454754d5c8687231B52704cc689D2739d.",
+      "explorer": "https://testnet.monadscan.com/tx/0x1119c7fc3a93abc518842bcac223082c5f71bbf1e2b8403ccd48dcda339c75dd"
+    },
+    {
+      "entry": {
+        "id": "sale 0xd8ef7293",
+        "kind": "sale",
+        "chain": "monad-testnet",
+        "transaction": "0xd8ef7293cfaf4cc93782e93bc7ac1f88c9f8d67c112e252d9230f2912e744ab5",
+        "payee": "0xb545a45454754d5c8687231B52704cc689D2739d",
+        "amountUusdc": "50000",
+        "token": "0x534b2f3A21130d7a60830c2Df862319e593943A3",
+        "books": [
+          "assurance/2026-11-30T1626Z-glencore-new-bank.json"
+        ]
+      },
+      "read": {
+        "found": true,
+        "succeeded": true,
+        "transfers": [
+          {
+            "token": "0x534b2f3a21130d7a60830c2df862319e593943a3",
+            "to": "0xb545a45454754d5c8687231B52704cc689D2739d",
+            "amount": "50000"
+          }
+        ],
+        "evidenceSeen": null,
+        "fee": {
+          "units": "15173445000147315",
+          "native": "wei (testnet MON)"
+        },
+        "gasUsed": "147315",
+        "detail": "Block 84141510, success, 147315 gas."
+      },
+      "telegraph": {
+        "miner": "ChainWire Transaction Lookup",
+        "status": "not_found",
+        "from": null,
+        "to": null,
+        "receipt": "0xe79d00d31aa142220a9bdbe76d5d88a46c44a80080ccb338440baf280f9ea68e",
+        "amountUusdc": "10000"
+      },
+      "telegraphAgrees": false,
+      "verdict": "SETTLED",
+      "reason": "$0.05 reached 0xb545a45454754d5c8687231B52704cc689D2739d.",
+      "explorer": "https://testnet.monadscan.com/tx/0xd8ef7293cfaf4cc93782e93bc7ac1f88c9f8d67c112e252d9230f2912e744ab5"
+    },
+    {
+      "entry": {
+        "id": "sale 0x594ff083",
+        "kind": "sale",
+        "chain": "monad-testnet",
+        "transaction": "0x594ff083d9eac258142fdc8b6d34810ccd40592c80dcbab433f100593b991a59",
+        "payee": "0xb545a45454754d5c8687231B52704cc689D2739d",
+        "amountUusdc": "50000",
+        "token": "0x534b2f3A21130d7a60830c2Df862319e593943A3",
+        "books": [
+          "claims/2026-12-03T2209Z-ciaran-deck-cargo.json"
+        ]
+      },
+      "read": {
+        "found": true,
+        "succeeded": true,
+        "transfers": [
+          {
+            "token": "0x534b2f3a21130d7a60830c2df862319e593943a3",
+            "to": "0xb545a45454754d5c8687231B52704cc689D2739d",
+            "amount": "50000"
+          }
+        ],
+        "evidenceSeen": null,
+        "fee": {
+          "units": "15171385000147295",
+          "native": "wei (testnet MON)"
+        },
+        "gasUsed": "147295",
+        "detail": "Block 85065219, success, 147295 gas."
+      },
+      "telegraph": {
+        "miner": "ChainSight — Universal Intelligence & Data Oracle",
+        "status": "not_found",
+        "from": null,
+        "to": null,
+        "receipt": "0xd05bb1fadf91ab0315de75dd08a49e9cc8efb0c080d4dca33d925ffe8629e9eb",
+        "amountUusdc": "10000"
+      },
+      "telegraphAgrees": false,
+      "verdict": "SETTLED",
+      "reason": "$0.05 reached 0xb545a45454754d5c8687231B52704cc689D2739d.",
+      "explorer": "https://testnet.monadscan.com/tx/0x594ff083d9eac258142fdc8b6d34810ccd40592c80dcbab433f100593b991a59"
+    },
+    {
+      "entry": {
+        "id": "sale 0x4ad7521a",
+        "kind": "sale",
+        "chain": "monad-testnet",
+        "transaction": "0x4ad7521a53bcc172b11e3fde2b0a4efbe1f152dfa9d33794f104e0b57a57c61d",
+        "payee": "0xb545a45454754d5c8687231B52704cc689D2739d",
+        "amountUusdc": "50000",
+        "token": "0x534b2f3A21130d7a60830c2Df862319e593943A3",
+        "books": [
+          "claims/2026-12-03T2212Z-transhipped-sanctioned-feeder.json"
+        ]
+      },
+      "read": {
+        "found": true,
+        "succeeded": true,
+        "transfers": [
+          {
+            "token": "0x534b2f3a21130d7a60830c2df862319e593943a3",
+            "to": "0xb545a45454754d5c8687231B52704cc689D2739d",
+            "amount": "50000"
+          }
+        ],
+        "evidenceSeen": null,
+        "fee": {
+          "units": "15173445000147315",
+          "native": "wei (testnet MON)"
+        },
+        "gasUsed": "147315",
+        "detail": "Block 85065802, success, 147315 gas."
+      },
+      "telegraph": {
+        "miner": "ChainSight — Universal Intelligence & Data Oracle",
+        "status": "not_found",
+        "from": null,
+        "to": null,
+        "receipt": "0x31e391f70e22a1f12206b55a5e28fbf811ab861c711cd956e830fddddb9d3ec2",
+        "amountUusdc": "10000"
+      },
+      "telegraphAgrees": false,
+      "verdict": "SETTLED",
+      "reason": "$0.05 reached 0xb545a45454754d5c8687231B52704cc689D2739d.",
+      "explorer": "https://testnet.monadscan.com/tx/0x4ad7521a53bcc172b11e3fde2b0a4efbe1f152dfa9d33794f104e0b57a57c61d"
+    },
+    {
+      "entry": {
+        "id": "sale 0xe28308a0",
+        "kind": "sale",
+        "chain": "monad-testnet",
+        "transaction": "0xe28308a01718cec4fedb32c61e47be68e3751a8c84eb74b3cb6c3a29e6c35323",
+        "payee": "0xb545a45454754d5c8687231B52704cc689D2739d",
+        "amountUusdc": "50000",
+        "token": "0x534b2f3A21130d7a60830c2Df862319e593943A3",
+        "books": [
+          "claims/2026-12-03T2213Z-inflated-water-damage.json"
+        ]
+      },
+      "read": {
+        "found": true,
+        "succeeded": true,
+        "transfers": [
+          {
+            "token": "0x534b2f3a21130d7a60830c2df862319e593943a3",
+            "to": "0xb545a45454754d5c8687231B52704cc689D2739d",
+            "amount": "50000"
+          }
+        ],
+        "evidenceSeen": null,
+        "fee": {
+          "units": "15173445000147315",
+          "native": "wei (testnet MON)"
+        },
+        "gasUsed": "147315",
+        "detail": "Block 85065925, success, 147315 gas."
+      },
+      "telegraph": {
+        "miner": "ChainSight — Universal Intelligence & Data Oracle",
+        "status": "not_found",
+        "from": null,
+        "to": null,
+        "receipt": "0xd4cca560595de6cc4dcc7cad59c0ece4037d4f4f95690ba6259576c615f1a15a",
+        "amountUusdc": "10000"
+      },
+      "telegraphAgrees": false,
+      "verdict": "SETTLED",
+      "reason": "$0.05 reached 0xb545a45454754d5c8687231B52704cc689D2739d.",
+      "explorer": "https://testnet.monadscan.com/tx/0xe28308a01718cec4fedb32c61e47be68e3751a8c84eb74b3cb6c3a29e6c35323"
+    },
+    {
+      "entry": {
+        "id": "sale 0xb765ea0c",
+        "kind": "sale",
+        "chain": "monad-testnet",
+        "transaction": "0xb765ea0cb9c925979f5f757d6cdca253399dc948668683b14bca2f0932b07078",
+        "payee": "0xb545a45454754d5c8687231B52704cc689D2739d",
+        "amountUusdc": "50000",
+        "token": "0x534b2f3A21130d7a60830c2Df862319e593943A3",
+        "books": [
+          "claims/2026-12-03T2215Z-rotterdam-calm-day.json"
+        ]
+      },
+      "read": {
+        "found": true,
+        "succeeded": true,
+        "transfers": [
+          {
+            "token": "0x534b2f3a21130d7a60830c2df862319e593943a3",
+            "to": "0xb545a45454754d5c8687231B52704cc689D2739d",
+            "amount": "50000"
+          }
+        ],
+        "evidenceSeen": null,
+        "fee": {
+          "units": "15468075000000000",
+          "native": "wei (testnet MON)"
+        },
+        "gasUsed": "147315",
+        "detail": "Block 85066226, success, 147315 gas."
+      },
+      "telegraph": {
+        "miner": "ChainSight — Universal Intelligence & Data Oracle",
+        "status": "not_found",
+        "from": null,
+        "to": null,
+        "receipt": "0x01a7c5a9a2c437b8df5915f460ed0a140f0302a8696c30d42f3af1e3347e53ee",
+        "amountUusdc": "10000"
+      },
+      "telegraphAgrees": false,
+      "verdict": "SETTLED",
+      "reason": "$0.05 reached 0xb545a45454754d5c8687231B52704cc689D2739d.",
+      "explorer": "https://testnet.monadscan.com/tx/0xb765ea0cb9c925979f5f757d6cdca253399dc948668683b14bca2f0932b07078"
+    },
+    {
+      "entry": {
+        "id": "2026-11-25T0508Z-shp-cu-0002",
+        "kind": "release",
+        "chain": "sepolia",
+        "transaction": "0xd46048560cd6c9c2ca909c30258a5486144830ac354344f6180defcfbb93ce58",
+        "payee": "0x55DC7481b7EAdB5E01b692de36E78aD8E2F5F945",
+        "amountUusdc": "1000000",
+        "token": "0xcc194e1a843B658526D0D5C431f670028582Ae17",
+        "evidenceHash": "0x75ec263ece75c27546a316ce6c9efcd93652a122551eab724ebb21fa4ff00f09",
+        "escrow": "0x313060d737a2ba1f2eb5e62278a61286bff8d7eb",
+        "books": [
+          "releases/2026-11-25T0508Z-shp-cu-0002.json"
+        ]
+      },
+      "read": {
+        "found": true,
+        "succeeded": true,
+        "transfers": [
+          {
+            "token": "0xcc194e1a843b658526d0d5c431f670028582ae17",
+            "to": "0x55DC7481b7EAdB5E01b692de36E78aD8E2F5F945",
+            "amount": "1000000"
+          }
+        ],
+        "evidenceSeen": true,
+        "fee": {
+          "units": "2705312",
+          "native": "wei (Sepolia ETH)"
+        },
+        "gasUsed": "159136",
+        "detail": "Block 12207413, success, 159136 gas."
+      },
+      "telegraph": {
+        "miner": "ChainWire Transaction Lookup",
+        "status": "confirmed",
+        "from": "0xb545a45454754d5c8687231b52704cc689d2739d",
+        "to": "0x313060d737a2ba1f2eb5e62278a61286bff8d7eb",
+        "receipt": "0xe6665aff308cf9e021263ffb46ce5a07c8b827428a9511744cad57f7adcf0321",
+        "amountUusdc": "10000"
+      },
+      "telegraphAgrees": true,
+      "verdict": "SETTLED",
+      "reason": "$1.00 reached 0x55DC7481b7EAdB5E01b692de36E78aD8E2F5F945, released against the recorded evidence hash.",
+      "explorer": "https://sepolia.etherscan.io/tx/0xd46048560cd6c9c2ca909c30258a5486144830ac354344f6180defcfbb93ce58"
+    },
+    {
+      "entry": {
+        "id": "2026-11-25T0804Z-shp-cu-0003",
+        "kind": "release",
+        "chain": "solana-devnet",
+        "transaction": "4DXdA22k8fzK8QCYMRa7UZooy86catQAoRDUBnFjeABF1MKoswHd2vVqjJXsiYonp2tnHKQcNf1cqvGFQxfEWJnV",
+        "payee": "3jAYrcVLpimhvwyAVZDfdeoveSDFKYVgfubygGsE4H7k",
+        "amountUusdc": "1000000",
+        "token": "4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU",
+        "evidenceHash": "0xd4585c2fcb97be02e48fb4c4d50826522da4ec97f8445328f8df06c2c417333e",
+        "escrow": "7hRAkLUZ2EMuFpsc3mtKfKnfxUJvcbgJqhWDShtxz567",
+        "books": [
+          "releases/2026-11-25T0804Z-shp-cu-0003.json"
+        ]
+      },
+      "read": {
+        "found": true,
+        "succeeded": true,
+        "transfers": [
+          {
+            "token": "4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU",
+            "to": "3jAYrcVLpimhvwyAVZDfdeoveSDFKYVgfubygGsE4H7k",
+            "amount": "1000000"
+          }
+        ],
+        "evidenceSeen": true,
+        "fee": {
+          "units": "10000",
+          "native": "lamports"
+        },
+        "gasUsed": null,
+        "detail": "Slot 526083632, success."
+      },
+      "telegraph": {
+        "miner": "ChainSight — Universal Intelligence & Data Oracle",
+        "status": "confirmed",
+        "from": null,
+        "to": null,
+        "receipt": "0xc226aed43775adef8c6521143ccf90afe1c2ab1746a4f0ca315e17e07ccea502",
+        "amountUusdc": "10000"
+      },
+      "telegraphAgrees": true,
+      "verdict": "SETTLED",
+      "reason": "$1.00 reached 3jAYrcVLpimhvwyAVZDfdeoveSDFKYVgfubygGsE4H7k, released against the recorded evidence hash.",
+      "explorer": "https://explorer.solana.com/tx/4DXdA22k8fzK8QCYMRa7UZooy86catQAoRDUBnFjeABF1MKoswHd2vVqjJXsiYonp2tnHKQcNf1cqvGFQxfEWJnV?cluster=devnet"
+    },
+    {
+      "entry": {
+        "id": "2026-11-30T2305Z-shp-cu-0002",
+        "kind": "release",
+        "chain": "sepolia",
+        "transaction": "0x7ece52a0267bea9bf2168d64e3c2a61b297e5fcc03f483f955571413b388204e",
+        "payee": "0x55DC7481b7EAdB5E01b692de36E78aD8E2F5F945",
+        "amountUusdc": "1000000",
+        "token": "0xcc194e1a843B658526D0D5C431f670028582Ae17",
+        "evidenceHash": "0x75ec263ece75c27546a316ce6c9efcd93652a122551eab724ebb21fa4ff00f09",
+        "escrow": "0x1e18b3ce3a079f4ef0ccd93870de6d756e76b977",
+        "books": [
+          "releases/2026-11-30T2305Z-shp-cu-0002.json"
+        ]
+      },
+      "read": {
+        "found": true,
+        "succeeded": true,
+        "transfers": [
+          {
+            "token": "0xcc194e1a843b658526d0d5c431f670028582ae17",
+            "to": "0x55DC7481b7EAdB5E01b692de36E78aD8E2F5F945",
+            "amount": "1000000"
+          }
+        ],
+        "evidenceSeen": true,
+        "fee": {
+          "units": "621640",
+          "native": "wei (Sepolia ETH)"
+        },
+        "gasUsed": "62164",
+        "detail": "Block 12246454, success, 62164 gas."
+      },
+      "telegraph": {
+        "miner": "ChainWire Transaction Lookup",
+        "status": "confirmed",
+        "from": "0xb545a45454754d5c8687231b52704cc689d2739d",
+        "to": "0x1e18b3ce3a079f4ef0ccd93870de6d756e76b977",
+        "receipt": "0x89899c279a2539407f99bd3393f7674a1da9249ee3fb5da7a2218edff5fe56e0",
+        "amountUusdc": "10000"
+      },
+      "telegraphAgrees": true,
+      "verdict": "SETTLED",
+      "reason": "$1.00 reached 0x55DC7481b7EAdB5E01b692de36E78aD8E2F5F945, released against the recorded evidence hash.",
+      "explorer": "https://sepolia.etherscan.io/tx/0x7ece52a0267bea9bf2168d64e3c2a61b297e5fcc03f483f955571413b388204e"
+    },
+    {
+      "entry": {
+        "id": "2026-11-30T2305Z-shp-cu-0003",
+        "kind": "release",
+        "chain": "solana-devnet",
+        "transaction": "3LHXMHPicLAX3Pv2GDusYNuAmML3po9n332pnpf8GsiLKBDu3H5gqWp5Xd4rUksFXXoB1WfZ1n7Y65uoGKo1GGyg",
+        "payee": "3jAYrcVLpimhvwyAVZDfdeoveSDFKYVgfubygGsE4H7k",
+        "amountUusdc": "1000000",
+        "token": "4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU",
+        "evidenceHash": "0xd4585c2fcb97be02e48fb4c4d50826522da4ec97f8445328f8df06c2c417333e",
+        "escrow": "7hRAkLUZ2EMuFpsc3mtKfKnfxUJvcbgJqhWDShtxz567",
+        "books": [
+          "releases/2026-11-30T2305Z-shp-cu-0003.json"
+        ]
+      },
+      "read": {
+        "found": true,
+        "succeeded": true,
+        "transfers": [
+          {
+            "token": "4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU",
+            "to": "3jAYrcVLpimhvwyAVZDfdeoveSDFKYVgfubygGsE4H7k",
+            "amount": "1000000"
+          }
+        ],
+        "evidenceSeen": true,
+        "fee": {
+          "units": "10000",
+          "native": "lamports"
+        },
+        "gasUsed": null,
+        "detail": "Slot 528105112, success."
+      },
+      "telegraph": {
+        "miner": "ChainSight — Universal Intelligence & Data Oracle",
+        "status": "confirmed",
+        "from": null,
+        "to": null,
+        "receipt": "0xc444473c1e6f8d5a12c7fb8be156e68fc535f1bf40d2fcafa18dfc919f52bdac",
+        "amountUusdc": "10000"
+      },
+      "telegraphAgrees": true,
+      "verdict": "SETTLED",
+      "reason": "$1.00 reached 3jAYrcVLpimhvwyAVZDfdeoveSDFKYVgfubygGsE4H7k, released against the recorded evidence hash.",
+      "explorer": "https://explorer.solana.com/tx/3LHXMHPicLAX3Pv2GDusYNuAmML3po9n332pnpf8GsiLKBDu3H5gqWp5Xd4rUksFXXoB1WfZ1n7Y65uoGKo1GGyg?cluster=devnet"
+    },
+    {
+      "entry": {
+        "id": "sale 0xbed16ff3",
+        "kind": "sale",
+        "chain": "monad-testnet",
+        "transaction": "0xbed16ff30e44c05a8a84065c17bd381df5535c195ccaccc1ec1537927d0cfe21",
+        "payee": "0xb545a45454754d5c8687231B52704cc689D2739d",
+        "amountUusdc": "50000",
+        "token": "0x534b2f3A21130d7a60830c2Df862319e593943A3",
+        "books": [
+          "verification/2026-11-30T1727Z-counterparty-lukoil.before-fix.json"
+        ]
+      },
+      "read": {
+        "found": true,
+        "succeeded": true,
+        "transfers": [
+          {
+            "token": "0x534b2f3a21130d7a60830c2df862319e593943a3",
+            "to": "0xb545a45454754d5c8687231B52704cc689D2739d",
+            "amount": "50000"
+          }
+        ],
+        "evidenceSeen": null,
+        "fee": {
+          "units": "15318680000000000",
+          "native": "wei (testnet MON)"
+        },
+        "gasUsed": "147295",
+        "detail": "Block 84155372, success, 147295 gas."
+      },
+      "telegraph": {
+        "miner": "ChainSight — Universal Intelligence & Data Oracle",
+        "status": "not_found",
+        "from": null,
+        "to": null,
+        "receipt": "0x72bf262870188cd6edee0304a6bbc63786be398aa0691bf7e71c93efa05a3945",
+        "amountUusdc": "10000"
+      },
+      "telegraphAgrees": false,
+      "verdict": "SETTLED",
+      "reason": "$0.05 reached 0xb545a45454754d5c8687231B52704cc689D2739d.",
+      "explorer": "https://testnet.monadscan.com/tx/0xbed16ff30e44c05a8a84065c17bd381df5535c195ccaccc1ec1537927d0cfe21"
+    },
+    {
+      "entry": {
+        "id": "sale 0xf52d6666",
+        "kind": "sale",
+        "chain": "monad-testnet",
+        "transaction": "0xf52d66669563c20f1a1f00a70097a7117393c722046e4858e8b822a1af1aea45",
+        "payee": "0xb545a45454754d5c8687231B52704cc689D2739d",
+        "amountUusdc": "50000",
+        "token": "0x534b2f3A21130d7a60830c2Df862319e593943A3",
+        "books": [
+          "verification/2026-11-30T1727Z-counterparty-lukoil.json"
+        ]
+      },
+      "read": {
+        "found": true,
+        "succeeded": true,
+        "transfers": [
+          {
+            "token": "0x534b2f3a21130d7a60830c2df862319e593943a3",
+            "to": "0xb545a45454754d5c8687231B52704cc689D2739d",
+            "amount": "50000"
+          }
+        ],
+        "evidenceSeen": null,
+        "fee": {
+          "units": "15168913000147271",
+          "native": "wei (testnet MON)"
+        },
+        "gasUsed": "147271",
+        "detail": "Block 84155846, success, 147271 gas."
+      },
+      "telegraph": {
+        "miner": "ChainSight — Universal Intelligence & Data Oracle",
+        "status": "not_found",
+        "from": null,
+        "to": null,
+        "receipt": "0xb6f854b614aa69dc4d0e96f412d3ec06a687192755fb91607ad0c8e1694ca134",
+        "amountUusdc": "10000"
+      },
+      "telegraphAgrees": false,
+      "verdict": "SETTLED",
+      "reason": "$0.05 reached 0xb545a45454754d5c8687231B52704cc689D2739d.",
+      "explorer": "https://testnet.monadscan.com/tx/0xf52d66669563c20f1a1f00a70097a7117393c722046e4858e8b822a1af1aea45"
+    },
+    {
+      "entry": {
+        "id": "sale 0xc178f4b6",
+        "kind": "sale",
+        "chain": "monad-testnet",
+        "transaction": "0xc178f4b6f1b56c5e099d7d3fe002ee08a3342ac3ba841ec68979ff2ee2cb1716",
+        "payee": "0xb545a45454754d5c8687231B52704cc689D2739d",
+        "amountUusdc": "50000",
+        "token": "0x534b2f3A21130d7a60830c2Df862319e593943A3",
+        "books": [
+          "verification/2026-11-30T1727Z-investigation-sovcomflot.json",
+          "verification/2026-11-30T1727Z-payment-run.json"
+        ]
+      },
+      "read": {
+        "found": true,
+        "succeeded": true,
+        "transfers": [
+          {
+            "token": "0x534b2f3a21130d7a60830c2df862319e593943a3",
+            "to": "0xb545a45454754d5c8687231B52704cc689D2739d",
+            "amount": "50000"
+          }
+        ],
+        "evidenceSeen": null,
+        "fee": {
+          "units": "15171385000147295",
+          "native": "wei (testnet MON)"
+        },
+        "gasUsed": "147295",
+        "detail": "Block 84154028, success, 147295 gas."
+      },
+      "telegraph": {
+        "miner": "ChainSight — Universal Intelligence & Data Oracle",
+        "status": "not_found",
+        "from": null,
+        "to": null,
+        "receipt": "0xe806fa50843fb62d8eb3eb02f452b1e9d1da956f5f87f88e63528be2de4c5537",
+        "amountUusdc": "10000"
+      },
+      "telegraphAgrees": false,
+      "verdict": "SETTLED",
+      "reason": "$0.05 reached 0xb545a45454754d5c8687231B52704cc689D2739d.",
+      "explorer": "https://testnet.monadscan.com/tx/0xc178f4b6f1b56c5e099d7d3fe002ee08a3342ac3ba841ec68979ff2ee2cb1716"
+    },
+    {
+      "entry": {
+        "id": "sale 0x2dff9cf4",
+        "kind": "sale",
+        "chain": "monad-testnet",
+        "transaction": "0x2dff9cf407e3df3f2faf49843f8165efa74dd2d7b3041de303ab6ca6ccf1e94c",
+        "payee": "0xb545a45454754d5c8687231B52704cc689D2739d",
+        "amountUusdc": "50000",
+        "token": "0x534b2f3A21130d7a60830c2Df862319e593943A3",
+        "books": [
+          "verification/2026-11-30T1727Z-onboarding-aurubis.json",
+          "verification/2026-11-30T1727Z-payment-run.json"
+        ]
+      },
+      "read": {
+        "found": true,
+        "succeeded": true,
+        "transfers": [
+          {
+            "token": "0x534b2f3a21130d7a60830c2df862319e593943a3",
+            "to": "0xb545a45454754d5c8687231B52704cc689D2739d",
+            "amount": "50000"
+          }
+        ],
+        "evidenceSeen": null,
+        "fee": {
+          "units": "15173445000147315",
+          "native": "wei (testnet MON)"
+        },
+        "gasUsed": "147315",
+        "detail": "Block 84153817, success, 147315 gas."
+      },
+      "telegraph": {
+        "miner": "ChainSight — Universal Intelligence & Data Oracle",
+        "status": "not_found",
+        "from": null,
+        "to": null,
+        "receipt": "0x56eba5f55e23a8a884ed848a9db8d06b0e1ccb0988f52dee078d16bf542a28bb",
+        "amountUusdc": "10000"
+      },
+      "telegraphAgrees": false,
+      "verdict": "SETTLED",
+      "reason": "$0.05 reached 0xb545a45454754d5c8687231B52704cc689D2739d.",
+      "explorer": "https://testnet.monadscan.com/tx/0x2dff9cf407e3df3f2faf49843f8165efa74dd2d7b3041de303ab6ca6ccf1e94c"
+    },
+    {
+      "entry": {
+        "id": "sale 0x28c1559a",
+        "kind": "sale",
+        "chain": "monad-testnet",
+        "transaction": "0x28c1559a0cd06c183d4021f1c6146b6d8a2c93dbabf9c440bf10464d9e297723",
+        "payee": "0xb545a45454754d5c8687231B52704cc689D2739d",
+        "amountUusdc": "50000",
+        "token": "0x534b2f3A21130d7a60830c2Df862319e593943A3",
+        "books": [
+          "verification/2026-11-30T1727Z-payment-run.json"
+        ]
+      },
+      "read": {
+        "found": true,
+        "succeeded": true,
+        "transfers": [
+          {
+            "token": "0x534b2f3a21130d7a60830c2df862319e593943a3",
+            "to": "0xb545a45454754d5c8687231B52704cc689D2739d",
+            "amount": "50000"
+          }
+        ],
+        "evidenceSeen": null,
+        "fee": {
+          "units": "15173445000147315",
+          "native": "wei (testnet MON)"
+        },
+        "gasUsed": "147315",
+        "detail": "Block 84153946, success, 147315 gas."
+      },
+      "telegraph": {
+        "miner": "ChainWire Transaction Lookup",
+        "status": "not_found",
+        "from": null,
+        "to": null,
+        "receipt": "0xcf5497e22c507d5c816059d67f7df054a280df75633955b5f7dfbdea6d28be95",
+        "amountUusdc": "10000"
+      },
+      "telegraphAgrees": false,
+      "verdict": "SETTLED",
+      "reason": "$0.05 reached 0xb545a45454754d5c8687231B52704cc689D2739d.",
+      "explorer": "https://testnet.monadscan.com/tx/0x28c1559a0cd06c183d4021f1c6146b6d8a2c93dbabf9c440bf10464d9e297723"
+    },
+    {
+      "entry": {
+        "id": "sale 0x0ce20ff5",
+        "kind": "sale",
+        "chain": "monad-testnet",
+        "transaction": "0x0ce20ff5507c38f92ca6bb9f3ae2ae0a57d21930dcf178ee6546f605dc6714e0",
+        "payee": "0xb545a45454754d5c8687231B52704cc689D2739d",
+        "amountUusdc": "50000",
+        "token": "0x534b2f3A21130d7a60830c2Df862319e593943A3",
+        "books": [
+          "verification/2026-11-30T1727Z-supplier-dd-boliden.json"
+        ]
+      },
+      "read": {
+        "found": true,
+        "succeeded": true,
+        "transfers": [
+          {
+            "token": "0x534b2f3a21130d7a60830c2df862319e593943a3",
+            "to": "0xb545a45454754d5c8687231B52704cc689D2739d",
+            "amount": "50000"
+          }
+        ],
+        "evidenceSeen": null,
+        "fee": {
+          "units": "15171385000000000",
+          "native": "wei (testnet MON)"
+        },
+        "gasUsed": "147295",
+        "detail": "Block 84154159, success, 147295 gas."
+      },
+      "telegraph": {
+        "miner": "ChainWire Transaction Lookup",
+        "status": "not_found",
+        "from": null,
+        "to": null,
+        "receipt": "0x38bafe73047f6a3f831c3b5ea866f47b2e0c53bf8f78bca95aaf43a7b5805279",
+        "amountUusdc": "10000"
+      },
+      "telegraphAgrees": false,
+      "verdict": "SETTLED",
+      "reason": "$0.05 reached 0xb545a45454754d5c8687231B52704cc689D2739d.",
+      "explorer": "https://testnet.monadscan.com/tx/0x0ce20ff5507c38f92ca6bb9f3ae2ae0a57d21930dcf178ee6546f605dc6714e0"
+    },
+    {
+      "entry": {
+        "id": "sale 0x4b2531d8",
+        "kind": "sale",
+        "chain": "monad-testnet",
+        "transaction": "0x4b2531d8aa88ebc25db6c84a96e0138c364e6a1f06f91ab0690d6dfdc7f8dd91",
+        "payee": "0xb545a45454754d5c8687231B52704cc689D2739d",
+        "amountUusdc": "50000",
+        "token": "0x534b2f3A21130d7a60830c2Df862319e593943A3",
+        "books": [
+          "watch/2026-11-30T1653Z-sovcomflot.json",
+          "watch/2026-11-30T1653Z.json"
+        ]
+      },
+      "read": {
+        "found": true,
+        "succeeded": true,
+        "transfers": [
+          {
+            "token": "0x534b2f3a21130d7a60830c2df862319e593943a3",
+            "to": "0xb545a45454754d5c8687231B52704cc689D2739d",
+            "amount": "50000"
+          }
+        ],
+        "evidenceSeen": null,
+        "fee": {
+          "units": "15171385000000000",
+          "native": "wei (testnet MON)"
+        },
+        "gasUsed": "147295",
+        "detail": "Block 84147060, success, 147295 gas."
+      },
+      "telegraph": {
+        "miner": "ChainWire Transaction Lookup",
+        "status": "not_found",
+        "from": null,
+        "to": null,
+        "receipt": "0x46ee6d97da07bd5829c9b087997c4a25c69d3e2d84bab327c19bfa5812ba91c1",
+        "amountUusdc": "10000"
+      },
+      "telegraphAgrees": false,
+      "verdict": "SETTLED",
+      "reason": "$0.05 reached 0xb545a45454754d5c8687231B52704cc689D2739d.",
+      "explorer": "https://testnet.monadscan.com/tx/0x4b2531d8aa88ebc25db6c84a96e0138c364e6a1f06f91ab0690d6dfdc7f8dd91"
+    },
+    {
+      "entry": {
+        "id": "sale 0x89949f44",
+        "kind": "sale",
+        "chain": "monad-testnet",
+        "transaction": "0x89949f446777c53fe841d88383d18efcde3f5aad32217ece5c926d9ee8f11cbf",
+        "payee": "0xb545a45454754d5c8687231B52704cc689D2739d",
+        "amountUusdc": "50000",
+        "token": "0x534b2f3A21130d7a60830c2Df862319e593943A3",
+        "books": [
+          "watch/2026-11-30T1653Z.json"
+        ]
+      },
+      "read": {
+        "found": true,
+        "succeeded": true,
+        "transfers": [
+          {
+            "token": "0x534b2f3a21130d7a60830c2df862319e593943a3",
+            "to": "0xb545a45454754d5c8687231B52704cc689D2739d",
+            "amount": "50000"
+          }
+        ],
+        "evidenceSeen": null,
+        "fee": {
+          "units": "19307846238699375",
+          "native": "wei (testnet MON)"
+        },
+        "gasUsed": "147315",
+        "detail": "Block 84146905, success, 147315 gas."
+      },
+      "telegraph": {
+        "miner": "ChainWire Transaction Lookup",
+        "status": "not_found",
+        "from": null,
+        "to": null,
+        "receipt": "0x78fd03d31ca00ea5fbfae8cc1f81d1233410913d5c25fe0ebfa550a4964a55e0",
+        "amountUusdc": "10000"
+      },
+      "telegraphAgrees": false,
+      "verdict": "SETTLED",
+      "reason": "$0.05 reached 0xb545a45454754d5c8687231B52704cc689D2739d.",
+      "explorer": "https://testnet.monadscan.com/tx/0x89949f446777c53fe841d88383d18efcde3f5aad32217ece5c926d9ee8f11cbf"
+    },
+    {
+      "entry": {
+        "id": "sale 0xabe874ac",
+        "kind": "sale",
+        "chain": "monad-testnet",
+        "transaction": "0xabe874ac9a077c236043973e413b44b8f6178384167112bb49ebe6b35fa9680c",
+        "payee": "0xb545a45454754d5c8687231B52704cc689D2739d",
+        "amountUusdc": "50000",
+        "token": "0x534b2f3A21130d7a60830c2Df862319e593943A3",
+        "books": [
+          "watch/2026-11-30T1653Z.json"
+        ]
+      },
+      "read": {
+        "found": true,
+        "succeeded": true,
+        "transfers": [
+          {
+            "token": "0x534b2f3a21130d7a60830c2df862319e593943a3",
+            "to": "0xb545a45454754d5c8687231B52704cc689D2739d",
+            "amount": "50000"
+          }
+        ],
+        "evidenceSeen": null,
+        "fee": {
+          "units": "16055155000000000",
+          "native": "wei (testnet MON)"
+        },
+        "gasUsed": "147295",
+        "detail": "Block 84146978, success, 147295 gas."
+      },
+      "telegraph": {
+        "miner": "ChainWire Transaction Lookup",
+        "status": "not_found",
+        "from": null,
+        "to": null,
+        "receipt": "0x848cce4cabc992b8db44a0a2fd2eca8c72dd19a62dceddf5c3f29b90bd440474",
+        "amountUusdc": "10000"
+      },
+      "telegraphAgrees": false,
+      "verdict": "SETTLED",
+      "reason": "$0.05 reached 0xb545a45454754d5c8687231B52704cc689D2739d.",
+      "explorer": "https://testnet.monadscan.com/tx/0xabe874ac9a077c236043973e413b44b8f6178384167112bb49ebe6b35fa9680c"
+    },
+    {
+      "entry": {
+        "id": "sale 0xf3019e8c",
+        "kind": "sale",
+        "chain": "monad-testnet",
+        "transaction": "0xf3019e8c0f1c9477e04223df7ba81a569efcc8b262395680f6098990d6d20c44",
+        "payee": "0xb545a45454754d5c8687231B52704cc689D2739d",
+        "amountUusdc": "50000",
+        "token": "0x534b2f3A21130d7a60830c2Df862319e593943A3",
+        "books": [
+          "watch/2026-11-30T1657Z.json"
+        ]
+      },
+      "read": {
+        "found": true,
+        "succeeded": true,
+        "transfers": [
+          {
+            "token": "0x534b2f3a21130d7a60830c2df862319e593943a3",
+            "to": "0xb545a45454754d5c8687231B52704cc689D2739d",
+            "amount": "50000"
+          }
+        ],
+        "evidenceSeen": null,
+        "fee": {
+          "units": "15170149000147283",
+          "native": "wei (testnet MON)"
+        },
+        "gasUsed": "147283",
+        "detail": "Block 84147598, success, 147283 gas."
+      },
+      "telegraph": {
+        "miner": "ChainSight — Universal Intelligence & Data Oracle",
+        "status": "not_found",
+        "from": null,
+        "to": null,
+        "receipt": "0x83b4a7317e7ea528b4ebce8966b2efe35580f2a5fd27f8dfd31c0b1721fe8385",
+        "amountUusdc": "10000"
+      },
+      "telegraphAgrees": false,
+      "verdict": "SETTLED",
+      "reason": "$0.05 reached 0xb545a45454754d5c8687231B52704cc689D2739d.",
+      "explorer": "https://testnet.monadscan.com/tx/0xf3019e8c0f1c9477e04223df7ba81a569efcc8b262395680f6098990d6d20c44"
+    },
+    {
+      "entry": {
+        "id": "sale 0x77842f57",
+        "kind": "sale",
+        "chain": "monad-testnet",
+        "transaction": "0x77842f5794b1737ba473f686f449b801c6871c00a4be98b66eb4eda3e1fe2f79",
+        "payee": "0xb545a45454754d5c8687231B52704cc689D2739d",
+        "amountUusdc": "50000",
+        "token": "0x534b2f3A21130d7a60830c2Df862319e593943A3",
+        "books": [
+          "watch/2026-11-30T1657Z.json"
+        ]
+      },
+      "read": {
+        "found": true,
+        "succeeded": true,
+        "transfers": [
+          {
+            "token": "0x534b2f3a21130d7a60830c2df862319e593943a3",
+            "to": "0xb545a45454754d5c8687231B52704cc689D2739d",
+            "amount": "50000"
+          }
+        ],
+        "evidenceSeen": null,
+        "fee": {
+          "units": "15171385000147295",
+          "native": "wei (testnet MON)"
+        },
+        "gasUsed": "147295",
+        "detail": "Block 84147654, success, 147295 gas."
+      },
+      "telegraph": {
+        "miner": "ChainSight — Universal Intelligence & Data Oracle",
+        "status": "not_found",
+        "from": null,
+        "to": null,
+        "receipt": "0x778261dc2219abbb0a523a27619b4f48a77fb13ef4600f73bacccda0f68fdf9d",
+        "amountUusdc": "10000"
+      },
+      "telegraphAgrees": false,
+      "verdict": "SETTLED",
+      "reason": "$0.05 reached 0xb545a45454754d5c8687231B52704cc689D2739d.",
+      "explorer": "https://testnet.monadscan.com/tx/0x77842f5794b1737ba473f686f449b801c6871c00a4be98b66eb4eda3e1fe2f79"
+    },
+    {
+      "entry": {
+        "id": "sale 0xf00b430d",
+        "kind": "sale",
+        "chain": "monad-testnet",
+        "transaction": "0xf00b430dfa9b4390d09bf90f4bab6ac3125a904e7abbfc21c908413efcbbf4d9",
+        "payee": "0xb545a45454754d5c8687231B52704cc689D2739d",
+        "amountUusdc": "50000",
+        "token": "0x534b2f3A21130d7a60830c2Df862319e593943A3",
+        "books": [
+          "watch/2026-11-30T1657Z.json"
+        ]
+      },
+      "read": {
+        "found": true,
+        "succeeded": true,
+        "transfers": [
+          {
+            "token": "0x534b2f3a21130d7a60830c2df862319e593943a3",
+            "to": "0xb545a45454754d5c8687231B52704cc689D2739d",
+            "amount": "50000"
+          }
+        ],
+        "evidenceSeen": null,
+        "fee": {
+          "units": "15173445000147315",
+          "native": "wei (testnet MON)"
+        },
+        "gasUsed": "147315",
+        "detail": "Block 84147727, success, 147315 gas."
+      },
+      "telegraph": {
+        "miner": "ChainSight — Universal Intelligence & Data Oracle",
+        "status": "not_found",
+        "from": null,
+        "to": null,
+        "receipt": "0xef9e57bf85d193f978d26bf745708c8253d4874ce4310a55198e1336a3520e0a",
+        "amountUusdc": "10000"
+      },
+      "telegraphAgrees": false,
+      "verdict": "SETTLED",
+      "reason": "$0.05 reached 0xb545a45454754d5c8687231B52704cc689D2739d.",
+      "explorer": "https://testnet.monadscan.com/tx/0xf00b430dfa9b4390d09bf90f4bab6ac3125a904e7abbfc21c908413efcbbf4d9"
+    },
+    {
+      "entry": {
+        "id": "sale mgsyaJcHqf",
+        "kind": "sale",
+        "chain": "solana-devnet",
+        "transaction": "mgsyaJcHqfVdhUu9bDBqmQdcBCJKSdAvTxTQkF8TSdrrGGXXCpYohHRC2BbMn4oVXxtHcrUnCdy7jBUhyS3wp6a",
+        "payee": "ATxmzqGTLjHXJo1gCVCgNxUUNyDU1yaLLYHRPCy1BvN4",
+        "amountUusdc": "50000",
+        "token": "4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU",
+        "books": [
+          "x402-sales/2026-11-25T1253Z.json"
+        ]
+      },
+      "read": {
+        "found": true,
+        "succeeded": true,
+        "transfers": [
+          {
+            "token": "4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU",
+            "to": "ATxmzqGTLjHXJo1gCVCgNxUUNyDU1yaLLYHRPCy1BvN4",
+            "amount": "50000"
+          }
+        ],
+        "evidenceSeen": null,
+        "fee": {
+          "units": "10001",
+          "native": "lamports"
+        },
+        "gasUsed": null,
+        "detail": "Slot 526155763, success."
+      },
+      "telegraph": {
+        "miner": "ChainSight — Universal Intelligence & Data Oracle",
+        "status": "confirmed",
+        "from": null,
+        "to": null,
+        "receipt": "0x8af06d8ef187439e31f36e1061beea02efed231ef43bf3bb4d1578c0a299fd86",
+        "amountUusdc": "10000"
+      },
+      "telegraphAgrees": true,
+      "verdict": "SETTLED",
+      "reason": "$0.05 reached ATxmzqGTLjHXJo1gCVCgNxUUNyDU1yaLLYHRPCy1BvN4.",
+      "explorer": "https://explorer.solana.com/tx/mgsyaJcHqfVdhUu9bDBqmQdcBCJKSdAvTxTQkF8TSdrrGGXXCpYohHRC2BbMn4oVXxtHcrUnCdy7jBUhyS3wp6a?cluster=devnet"
+    },
+    {
+      "entry": {
+        "id": "sale 0x94b81dad",
+        "kind": "sale",
+        "chain": "monad-testnet",
+        "transaction": "0x94b81dad71058d201be6b67e884c60ba642b4c1da261ef4ae1b3b6af0a63cb3c",
+        "payee": "0xb545a45454754d5c8687231B52704cc689D2739d",
+        "amountUusdc": "50000",
+        "token": "0x534b2f3A21130d7a60830c2Df862319e593943A3",
+        "books": [
+          "x402-sales/2026-11-30T1548Z-antofagasta-pickup-agent.json"
+        ]
+      },
+      "read": {
+        "found": true,
+        "succeeded": true,
+        "transfers": [
+          {
+            "token": "0x534b2f3a21130d7a60830c2df862319e593943a3",
+            "to": "0xb545a45454754d5c8687231B52704cc689D2739d",
+            "amount": "50000"
+          }
+        ],
+        "evidenceSeen": null,
+        "fee": {
+          "units": "16939845000000000",
+          "native": "wei (testnet MON)"
+        },
+        "gasUsed": "147303",
+        "detail": "Block 84133959, success, 147303 gas."
+      },
+      "telegraph": {
+        "miner": "ChainWire Transaction Lookup",
+        "status": "not_found",
+        "from": null,
+        "to": null,
+        "receipt": "0xd3647c68a28e2ce75209944d5b979062b567530f188a60ffa684d9e5b27c4069",
+        "amountUusdc": "10000"
+      },
+      "telegraphAgrees": false,
+      "verdict": "SETTLED",
+      "reason": "$0.05 reached 0xb545a45454754d5c8687231B52704cc689D2739d.",
+      "explorer": "https://testnet.monadscan.com/tx/0x94b81dad71058d201be6b67e884c60ba642b4c1da261ef4ae1b3b6af0a63cb3c"
+    },
+    {
+      "entry": {
+        "id": "sale 0x19dc7169",
+        "kind": "sale",
+        "chain": "monad-testnet",
+        "transaction": "0x19dc71694beca2a040144e51d53fd1177a2248b32cccf039729a9ee5cb78ede6",
+        "payee": "0xb545a45454754d5c8687231B52704cc689D2739d",
+        "amountUusdc": "50000",
+        "token": "0x534b2f3A21130d7a60830c2Df862319e593943A3",
+        "books": [
+          "x402-sales/2026-11-30T1548Z-aurubis-as-agreed.json"
+        ]
+      },
+      "read": {
+        "found": true,
+        "succeeded": true,
+        "transfers": [
+          {
+            "token": "0x534b2f3a21130d7a60830c2df862319e593943a3",
+            "to": "0xb545a45454754d5c8687231B52704cc689D2739d",
+            "amount": "50000"
+          }
+        ],
+        "evidenceSeen": null,
+        "fee": {
+          "units": "16941225000000000",
+          "native": "wei (testnet MON)"
+        },
+        "gasUsed": "147315",
+        "detail": "Block 84133962, success, 147315 gas."
+      },
+      "telegraph": {
+        "miner": "ChainWire Transaction Lookup",
+        "status": "not_found",
+        "from": null,
+        "to": null,
+        "receipt": "0x7ccf8ab7e1e07d7d1e885d42f74640cb0cfb55d34a49ee03e815e985f41e2935",
+        "amountUusdc": "10000"
+      },
+      "telegraphAgrees": false,
+      "verdict": "SETTLED",
+      "reason": "$0.05 reached 0xb545a45454754d5c8687231B52704cc689D2739d.",
+      "explorer": "https://testnet.monadscan.com/tx/0x19dc71694beca2a040144e51d53fd1177a2248b32cccf039729a9ee5cb78ede6"
+    },
+    {
+      "entry": {
+        "id": "sale 0x0a604447",
+        "kind": "sale",
+        "chain": "monad-testnet",
+        "transaction": "0x0a604447198b38810a1b2da36cd474fa7341537dfa0f2aa350d446f8267f1c18",
+        "payee": "0xb545a45454754d5c8687231B52704cc689D2739d",
+        "amountUusdc": "50000",
+        "token": "0x534b2f3A21130d7a60830c2Df862319e593943A3",
+        "books": [
+          "x402-sales/2026-11-30T1548Z-glencore-lookalike.json"
+        ]
+      },
+      "read": {
+        "found": true,
+        "succeeded": true,
+        "transfers": [
+          {
+            "token": "0x534b2f3a21130d7a60830c2df862319e593943a3",
+            "to": "0xb545a45454754d5c8687231B52704cc689D2739d",
+            "amount": "50000"
+          }
+        ],
+        "evidenceSeen": null,
+        "fee": {
+          "units": "17100720000000000",
+          "native": "wei (testnet MON)"
+        },
+        "gasUsed": "164430",
+        "detail": "Block 84133896, success, 164430 gas."
+      },
+      "telegraph": {
+        "miner": "ChainSight — Universal Intelligence & Data Oracle",
+        "status": "not_found",
+        "from": null,
+        "to": null,
+        "receipt": "0x263cb67ecff338cb22ff473b553fb381a88984ee38ea3ef9a085085be8f2c35a",
+        "amountUusdc": "10000"
+      },
+      "telegraphAgrees": false,
+      "verdict": "SETTLED",
+      "reason": "$0.05 reached 0xb545a45454754d5c8687231B52704cc689D2739d.",
+      "explorer": "https://testnet.monadscan.com/tx/0x0a604447198b38810a1b2da36cd474fa7341537dfa0f2aa350d446f8267f1c18"
+    },
+    {
+      "entry": {
+        "id": "sale 0x1f7d6553",
+        "kind": "sale",
+        "chain": "monad-testnet",
+        "transaction": "0x1f7d6553b54bbc68bf7e987bb235c567407978002e5d10976351464ea7af2d42",
+        "payee": "0xb545a45454754d5c8687231B52704cc689D2739d",
+        "amountUusdc": "50000",
+        "token": "0x534b2f3A21130d7a60830c2Df862319e593943A3",
+        "books": [
+          "x402-sales/2026-11-30T1548Z-glencore-new-account.json"
+        ]
+      },
+      "read": {
+        "found": true,
+        "succeeded": true,
+        "transfers": [
+          {
+            "token": "0x534b2f3a21130d7a60830c2df862319e593943a3",
+            "to": "0xb545a45454754d5c8687231B52704cc689D2739d",
+            "amount": "50000"
+          }
+        ],
+        "evidenceSeen": null,
+        "fee": {
+          "units": "15060913750000000",
+          "native": "wei (testnet MON)"
+        },
+        "gasUsed": "147295",
+        "detail": "Block 84133935, success, 147295 gas."
+      },
+      "telegraph": {
+        "miner": "ChainSight — Universal Intelligence & Data Oracle",
+        "status": "not_found",
+        "from": null,
+        "to": null,
+        "receipt": "0x170eba43c41bcf39abc6247d091a1eb0e78a627366f61c450235331020ba5fea",
+        "amountUusdc": "10000"
+      },
+      "telegraphAgrees": false,
+      "verdict": "SETTLED",
+      "reason": "$0.05 reached 0xb545a45454754d5c8687231B52704cc689D2739d.",
+      "explorer": "https://testnet.monadscan.com/tx/0x1f7d6553b54bbc68bf7e987bb235c567407978002e5d10976351464ea7af2d42"
+    },
+    {
+      "entry": {
+        "id": "sale 0xa837cc03",
+        "kind": "sale",
+        "chain": "monad-testnet",
+        "transaction": "0xa837cc038429a1f7716ba3fc20fb7b26b565e6f0e201c0d534afba778911b873",
+        "payee": "0xb545a45454754d5c8687231B52704cc689D2739d",
+        "amountUusdc": "50000",
+        "token": "0x534b2f3A21130d7a60830c2Df862319e593943A3",
+        "books": [
+          "x402-sales/2026-11-30T1551Z-antofagasta-pickup-agent.json"
+        ]
+      },
+      "read": {
+        "found": true,
+        "succeeded": true,
+        "transfers": [
+          {
+            "token": "0x534b2f3a21130d7a60830c2df862319e593943a3",
+            "to": "0xb545a45454754d5c8687231B52704cc689D2739d",
+            "amount": "50000"
+          }
+        ],
+        "evidenceSeen": null,
+        "fee": {
+          "units": "15172209000147303",
+          "native": "wei (testnet MON)"
+        },
+        "gasUsed": "147303",
+        "detail": "Block 84134540, success, 147303 gas."
+      },
+      "telegraph": {
+        "miner": "ChainSight — Universal Intelligence & Data Oracle",
+        "status": "not_found",
+        "from": null,
+        "to": null,
+        "receipt": "0x03f21372e381ec668b5609717e8421ca5b8cbf56dfbd0191afd37532800bc299",
+        "amountUusdc": "10000"
+      },
+      "telegraphAgrees": false,
+      "verdict": "SETTLED",
+      "reason": "$0.05 reached 0xb545a45454754d5c8687231B52704cc689D2739d.",
+      "explorer": "https://testnet.monadscan.com/tx/0xa837cc038429a1f7716ba3fc20fb7b26b565e6f0e201c0d534afba778911b873"
+    },
+    {
+      "entry": {
+        "id": "sale 0x1e2615f1",
+        "kind": "sale",
+        "chain": "monad-testnet",
+        "transaction": "0x1e2615f1fc3796f05d2ef77b18ffa236c92538c641395b80fc562500dc46f7dd",
+        "payee": "0xb545a45454754d5c8687231B52704cc689D2739d",
+        "amountUusdc": "50000",
+        "token": "0x534b2f3A21130d7a60830c2Df862319e593943A3",
+        "books": [
+          "x402-sales/2026-11-30T1551Z-aurubis-as-agreed.json"
+        ]
+      },
+      "read": {
+        "found": true,
+        "succeeded": true,
+        "transfers": [
+          {
+            "token": "0x534b2f3a21130d7a60830c2df862319e593943a3",
+            "to": "0xb545a45454754d5c8687231B52704cc689D2739d",
+            "amount": "50000"
+          }
+        ],
+        "evidenceSeen": null,
+        "fee": {
+          "units": "23049789500000000",
+          "native": "wei (testnet MON)"
+        },
+        "gasUsed": "147283",
+        "detail": "Block 84134563, success, 147283 gas."
+      },
+      "telegraph": {
+        "miner": "ChainSight — Universal Intelligence & Data Oracle",
+        "status": "not_found",
+        "from": null,
+        "to": null,
+        "receipt": "0xfb01188bdca58496bef0cd07c0040183476fb3512603fa18780b3af438cbc1f4",
+        "amountUusdc": "10000"
+      },
+      "telegraphAgrees": false,
+      "verdict": "SETTLED",
+      "reason": "$0.05 reached 0xb545a45454754d5c8687231B52704cc689D2739d.",
+      "explorer": "https://testnet.monadscan.com/tx/0x1e2615f1fc3796f05d2ef77b18ffa236c92538c641395b80fc562500dc46f7dd"
+    },
+    {
+      "entry": {
+        "id": "sale 0x4f1d1cf8",
+        "kind": "sale",
+        "chain": "monad-testnet",
+        "transaction": "0x4f1d1cf86df89974b2ac95ff656220b73ac821255a5d9e02709d91e5a5460204",
+        "payee": "0xb545a45454754d5c8687231B52704cc689D2739d",
+        "amountUusdc": "50000",
+        "token": "0x534b2f3A21130d7a60830c2Df862319e593943A3",
+        "books": [
+          "x402-sales/2026-11-30T1551Z-glencore-lookalike.json"
+        ]
+      },
+      "read": {
+        "found": true,
+        "succeeded": true,
+        "transfers": [
+          {
+            "token": "0x534b2f3a21130d7a60830c2df862319e593943a3",
+            "to": "0xb545a45454754d5c8687231B52704cc689D2739d",
+            "amount": "50000"
+          }
+        ],
+        "evidenceSeen": null,
+        "fee": {
+          "units": "15166338000000000",
+          "native": "wei (testnet MON)"
+        },
+        "gasUsed": "147246",
+        "detail": "Block 84134449, success, 147246 gas."
+      },
+      "telegraph": {
+        "miner": "ChainSight — Universal Intelligence & Data Oracle",
+        "status": "not_found",
+        "from": null,
+        "to": null,
+        "receipt": "0xc0f5730b512f87239c316484493ee9b87de126ec1774e1a900e693507a0a2985",
+        "amountUusdc": "10000"
+      },
+      "telegraphAgrees": false,
+      "verdict": "SETTLED",
+      "reason": "$0.05 reached 0xb545a45454754d5c8687231B52704cc689D2739d.",
+      "explorer": "https://testnet.monadscan.com/tx/0x4f1d1cf86df89974b2ac95ff656220b73ac821255a5d9e02709d91e5a5460204"
+    },
+    {
+      "entry": {
+        "id": "sale 0xd8717f54",
+        "kind": "sale",
+        "chain": "monad-testnet",
+        "transaction": "0xd8717f54a01c0ee16e2d6d0d6169428c0162db83a6f7985ffbe8df43c1c41f84",
+        "payee": "0xb545a45454754d5c8687231B52704cc689D2739d",
+        "amountUusdc": "50000",
+        "token": "0x534b2f3A21130d7a60830c2Df862319e593943A3",
+        "books": [
+          "x402-sales/2026-11-30T1551Z-glencore-new-account.json"
+        ]
+      },
+      "read": {
+        "found": true,
+        "succeeded": true,
+        "transfers": [
+          {
+            "token": "0x534b2f3a21130d7a60830c2df862319e593943a3",
+            "to": "0xb545a45454754d5c8687231B52704cc689D2739d",
+            "amount": "50000"
+          }
+        ],
+        "evidenceSeen": null,
+        "fee": {
+          "units": "15464715000147283",
+          "native": "wei (testnet MON)"
+        },
+        "gasUsed": "147283",
+        "detail": "Block 84134494, success, 147283 gas."
+      },
+      "telegraph": {
+        "miner": "ChainSight — Universal Intelligence & Data Oracle",
+        "status": "not_found",
+        "from": null,
+        "to": null,
+        "receipt": "0x597ad6afc35e35f9a03eef62b775e4c96d1c124c3510fb5364619e954175d6b6",
+        "amountUusdc": "10000"
+      },
+      "telegraphAgrees": false,
+      "verdict": "SETTLED",
+      "reason": "$0.05 reached 0xb545a45454754d5c8687231B52704cc689D2739d.",
+      "explorer": "https://testnet.monadscan.com/tx/0xd8717f54a01c0ee16e2d6d0d6169428c0162db83a6f7985ffbe8df43c1c41f84"
+    },
+    {
+      "entry": {
+        "id": "planted: sale booked at $0.50",
+        "kind": "sale",
+        "chain": "monad-testnet",
+        "transaction": "0x7d2bc036067ee6f1ba5daa2e46f933281ff605ec12425cf67d2b4e5e41094f61",
+        "payee": "0xb545a45454754d5c8687231B52704cc689D2739d",
+        "amountUusdc": "500000",
+        "token": "0x534b2f3A21130d7a60830c2Df862319e593943A3",
+        "books": [],
+        "planted": "The book says $0.50 for a sale that paid $0.05."
+      },
+      "read": {
+        "found": true,
+        "succeeded": true,
+        "transfers": [
+          {
+            "token": "0x534b2f3a21130d7a60830c2df862319e593943a3",
+            "to": "0xb545a45454754d5c8687231B52704cc689D2739d",
+            "amount": "50000"
+          }
+        ],
+        "evidenceSeen": null,
+        "fee": {
+          "units": "15171385000147295",
+          "native": "wei (testnet MON)"
+        },
+        "gasUsed": "147295",
+        "detail": "Block 84141384, success, 147295 gas."
+      },
+      "telegraph": {
+        "miner": "ChainWire Transaction Lookup",
+        "status": "not_found",
+        "from": null,
+        "to": null,
+        "receipt": "0x43be4e9d454bf4e675b142c575f58fa0ed68aec3bc9ea4db4136cbb730f2cb84",
+        "amountUusdc": "10000"
+      },
+      "telegraphAgrees": false,
+      "verdict": "INCONSISTENT",
+      "reason": "The book says $0.50; the chain shows $0.05 to the payee.",
+      "explorer": "https://testnet.monadscan.com/tx/0x7d2bc036067ee6f1ba5daa2e46f933281ff605ec12425cf67d2b4e5e41094f61"
+    },
+    {
+      "entry": {
+        "id": "planted: release to another payee",
+        "kind": "release",
+        "chain": "sepolia",
+        "transaction": "0xd46048560cd6c9c2ca909c30258a5486144830ac354344f6180defcfbb93ce58",
+        "payee": "0x000000000000000000000000000000000000dEaD",
+        "amountUusdc": "1000000",
+        "token": "0xcc194e1a843B658526D0D5C431f670028582Ae17",
+        "evidenceHash": "0x75ec263ece75c27546a316ce6c9efcd93652a122551eab724ebb21fa4ff00f09",
+        "escrow": "0x313060d737a2ba1f2eb5e62278a61286bff8d7eb",
+        "books": [],
+        "planted": "The book names a payee the release never paid."
+      },
+      "read": {
+        "found": true,
+        "succeeded": true,
+        "transfers": [
+          {
+            "token": "0xcc194e1a843b658526d0d5c431f670028582ae17",
+            "to": "0x55DC7481b7EAdB5E01b692de36E78aD8E2F5F945",
+            "amount": "1000000"
+          }
+        ],
+        "evidenceSeen": true,
+        "fee": {
+          "units": "2705312",
+          "native": "wei (Sepolia ETH)"
+        },
+        "gasUsed": "159136",
+        "detail": "Block 12207413, success, 159136 gas."
+      },
+      "telegraph": {
+        "miner": "ChainWire Transaction Lookup",
+        "status": "confirmed",
+        "from": "0xb545a45454754d5c8687231b52704cc689d2739d",
+        "to": "0x313060d737a2ba1f2eb5e62278a61286bff8d7eb",
+        "receipt": "0x114b8fed8e7ab24209c76eb5f6ba63660e6e7a837d390af1902be0183bb1c220",
+        "amountUusdc": "10000"
+      },
+      "telegraphAgrees": true,
+      "verdict": "INCONSISTENT",
+      "reason": "The book says $1.00 to 0x000000000000000000000000000000000000dEaD; the chain shows $1.00 to 0x55DC7481b7EAdB5E01b692de36E78aD8E2F5F945.",
+      "explorer": "https://sepolia.etherscan.io/tx/0xd46048560cd6c9c2ca909c30258a5486144830ac354344f6180defcfbb93ce58"
+    },
+    {
+      "entry": {
+        "id": "planted: settlement that never happened",
+        "kind": "sale",
+        "chain": "monad-testnet",
+        "transaction": "0xe75bfc30053573fb28198faa97beb882a43883cadbdc07e3c138bad262374e1d",
+        "payee": "0xb545a45454754d5c8687231B52704cc689D2739d",
+        "amountUusdc": "50000",
+        "token": "0x534b2f3A21130d7a60830c2Df862319e593943A3",
+        "books": [],
+        "planted": "The book cites a transaction that does not exist."
+      },
+      "read": {
+        "found": false,
+        "succeeded": false,
+        "transfers": [],
+        "evidenceSeen": null,
+        "fee": null,
+        "gasUsed": null,
+        "detail": "No transaction 0xe75bfc3005… on monad-testnet."
+      },
+      "telegraph": {
+        "miner": "ChainSight — Universal Intelligence & Data Oracle",
+        "status": "not_found",
+        "from": null,
+        "to": null,
+        "receipt": "0x0aa11efb4748ebfc795d40c3e9c777e0d0600cb140dee46e62e89952e07b89dc",
+        "amountUusdc": "10000"
+      },
+      "telegraphAgrees": true,
+      "verdict": "INCOMPLETE",
+      "reason": "No transaction 0xe75bfc3005… on monad-testnet.",
+      "explorer": "https://testnet.monadscan.com/tx/0xe75bfc30053573fb28198faa97beb882a43883cadbdc07e3c138bad262374e1d"
+    }
+  ],
+  "quotes": {
+    "ethGas": {
+      "intent": "GAS_PRICE_GENERAL",
+      "params": {
+        "chain": "ethereum"
+      },
+      "value": 0.3352,
+      "miner": "Praman Desk Sovereign Compliance & Spend Guard Miner",
+      "receipt": "0x9d918a6719bfd48cc7a4995ec1c11ade32480d67ba04dd1a6d1a07866caaaeef",
+      "amountUusdc": "10000"
+    },
+    "baseGas": {
+      "intent": "GAS_PRICE_GENERAL",
+      "params": {
+        "chain": "base"
+      },
+      "value": 0.0061,
+      "miner": "Praman Desk Sovereign Compliance & Spend Guard Miner",
+      "receipt": "0xc09a9dc7ccd992d5f9e9622d0f30bf78f224ba58e1d137ffa1d417b4c0a86153",
+      "amountUusdc": "10000"
+    },
+    "eth": {
+      "intent": "CRYPTO_PRICE_USD",
+      "params": {
+        "symbol": "ETH"
+      },
+      "value": 1646.97,
+      "miner": "TelegraphIntent",
+      "receipt": "0x4fd7ee61900ccbf7e7d8961a03ca4c06b99362c62159db671c78208b114bd5e7",
+      "amountUusdc": "10000"
+    },
+    "sol": {
+      "intent": "CRYPTO_PRICE_USD",
+      "params": {
+        "symbol": "SOL"
+      },
+      "value": 70.64,
+      "miner": "TelegraphIntent",
+      "receipt": "0x479b687220e8c630e1c28ebd14a957f4778084b46a6abb3cdd9476cf2091164c",
+      "amountUusdc": "10000"
+    }
+  },
+  "routes": [
+    {
+      "kind": "sale",
+      "gasUsed": null,
+      "lamports": "10001",
+      "ethereumUsd": null,
+      "baseUsd": null,
+      "solanaUsd": 0.0007064706400000001
+    },
+    {
+      "kind": "release",
+      "gasUsed": "159136",
+      "lamports": "10000",
+      "ethereumUsd": 0.087853311446784,
+      "baseUsd": 0.0015987625293120001,
+      "solanaUsd": 0.0007064
+    }
+  ],
+  "partners": {
+    "askedAt": "2026-12-03T22:45:21.274Z",
+    "answers": [
+      {
+        "team": "Truvian",
+        "miner": "Truvian Exact On-Chain Truth Engine",
+        "intent": "ONCHAIN_TX_LOOKUP_GENERAL",
+        "params": {
+          "tx_hash": "0xd46048560cd6c9c2ca909c30258a5486144830ac354344f6180defcfbb93ce58",
+          "chain": "sepolia"
+        },
+        "fields": {
+          "tx_hash": "0xd46048560cd6c9c2ca909c30258a5486144830ac354344f6180defcfbb93ce58",
+          "status": "confirmed",
+          "from": "0xb545a45454754d5c8687231b52704cc689d2739d",
+          "to": "0x313060d737a2ba1f2eb5e62278a61286bff8d7eb",
+          "block_number": 12207413,
+          "value_eth": 0
+        },
+        "receipt": "0xf27c40b1811dd3a3bc3b25b330be7bf66f14668832673826459ef2f7d1399b6a",
+        "amountUusdc": "10000"
+      },
+      {
+        "team": "Truvian",
+        "miner": "Truvian Exact On-Chain Truth Engine",
+        "intent": "ONCHAIN_TX_LOOKUP_GENERAL",
+        "params": {
+          "tx_hash": "0x7ece52a0267bea9bf2168d64e3c2a61b297e5fcc03f483f955571413b388204e",
+          "chain": "sepolia"
+        },
+        "fields": {
+          "tx_hash": "0x7ece52a0267bea9bf2168d64e3c2a61b297e5fcc03f483f955571413b388204e",
+          "status": "confirmed",
+          "from": "0xb545a45454754d5c8687231b52704cc689d2739d",
+          "to": "0x1e18b3ce3a079f4ef0ccd93870de6d756e76b977",
+          "block_number": 12246454,
+          "value_eth": 0
+        },
+        "receipt": "0x0215af55487e912662a7c554c72eb47338bc87b9600bdf068c04f914ca97dd33",
+        "amountUusdc": "10000"
+      },
+      {
+        "team": "Argus",
+        "miner": "Argus Strike Order Book Price",
+        "intent": "CRYPTO_PRICE_USD",
+        "params": {
+          "symbol": "ETH"
+        },
+        "fields": {
+          "price_usd": 1640.35
+        },
+        "receipt": "0x8ef9b1fb8af5a4fa6e0a53a208e1f5b8f9bfc312d47a60b0b1d4943242365032",
+        "amountUusdc": "10000"
+      },
+      {
+        "team": "Argus",
+        "miner": "Argus Strike Order Book Price",
+        "intent": "CRYPTO_PRICE_USD",
+        "params": {
+          "symbol": "SOL"
+        },
+        "fields": {
+          "price_usd": 70.1745
+        },
+        "receipt": "0x18438eb48a6808dd8cd00737cd1cb3e736b3eaa865cd2c394eaa66e79169f66f",
+        "amountUusdc": "10000"
+      },
+      {
+        "team": "MONEY OWED",
+        "miner": "MONEY OWED Contract SLA Check",
+        "intent": "SLA_COMPLIANCE_GENERAL",
+        "params": {
+          "service": "Vercel",
+          "period": "last 30 days"
+        },
+        "fields": {
+          "service": "Vercel Services (content serving)",
+          "uptime_pct": 100,
+          "sla_target_pct": 99.99,
+          "compliant": true,
+          "period": "last 30 days"
+        },
+        "receipt": "0xb5f46ecb7c8e040ad81434d5df2ea69527febdd7c989a35242cd5b66975a294f",
+        "amountUusdc": "10000"
+      }
+    ]
+  }
+}

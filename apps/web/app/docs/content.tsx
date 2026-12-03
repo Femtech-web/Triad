@@ -42,7 +42,7 @@ function Welcome() {
         <li><b>An agent</b> calls <Link href="/docs/agents"><code>POST /api/v1/check</code></Link>, <Link href="/docs/agents#screen"><code>POST /api/v1/screen</code></Link> to re-check a supplier on record, or the <Link href="/docs/mcp">MCP server</Link>, free for five calls a day and then $0.05 over x402 on Solana devnet or Monad testnet.</li>
         <li><b>A sceptic</b> opens the <Link href="/docs/attack-lab">attack lab</Link> and tries to get a payment past it, with a real escrow release when it says CLEAR.</li>
       </ul>
-      <p>Five of Telegraph’s commercial use cases run on Triad, with agents that pay for it on Monad, Tencent Hunyuan working alongside its rules, and NVIDIA Nemotron models measured on its work: see <Link href="/docs/use-cases">Use cases</Link>.</p>
+      <p>Ten of Telegraph’s use cases run on Triad: Solana’s verified global trade, agents that pay for it on Monad, Tencent Hunyuan working alongside its rules, NVIDIA Nemotron models measured on its work, marine cargo claims, security alerts tied to the payments they put at risk, its settlements reconciled across three chains, and a recurring business with its margins on record: see <Link href="/docs/use-cases">Use cases</Link>.</p>
       <h2 id="where">Where everything lives</h2>
       <KV rows={[
         ['The app', ext(APP, 'triad-five-steel.vercel.app')],
@@ -52,7 +52,7 @@ function Welcome() {
         ['Public ledger', <Link key="g" href="/ledger">/ledger</Link>],
         ['Verify a note', <Link key="e" href="/evidence">/evidence</Link>],
         ['Agent API', <><code key="a">POST /api/v1/check</code> · <code key="s">POST /api/v1/screen</code></>],
-        ['Use cases', <Link key="u" href="/docs/use-cases">Monad #15 · Tencent #01, #02, #03 · NVIDIA #22</Link>],
+        ['Use cases', <Link key="u" href="/docs/use-cases">Solana #4 · Monad #15 · Tencent #01, #02, #03 · NVIDIA #22 · #31 · #33 · #54 · #56</Link>],
         ['Policy', <Link key="p" href="/docs/policy"><code>{POLICY_VERSION}</code>, {Object.keys(RULES).length} rules</Link>],
         ['Escrow on Ethereum Sepolia', ext('https://sepolia.etherscan.io/address/0x1e18b3ce3a079f4ef0ccd93870de6d756e76b977', <code>ShipmentEscrow 0x1e18…b977</code>)],
         ['Escrow on Solana devnet', ext('https://explorer.solana.com/address/7hRAkLUZ2EMuFpsc3mtKfKnfxUJvcbgJqhWDShtxz567?cluster=devnet', <code>triad_escrow 7hRAkLUZ…xz567</code>)],
@@ -223,13 +223,14 @@ function Mcp() {
   return (
     <>
       <h1>MCP server</h1>
-      <p className={s.lead}>Gives any MCP client five tools over the same API, and pays the x402 price by itself once the free allowance is used.</p>
+      <p className={s.lead}>Gives any MCP client six tools over the same API, and pays the x402 price by itself once the free allowance is used.</p>
       <KV rows={[
         [<code key="1">check_payment_change</code>, 'Runs a check and returns the decision, next steps and evidence hash.'],
         [<code key="2">record_callback_answer</code>, 'Records whether the trusted contact confirmed or denied the change, and returns the new decision.'],
         [<code key="3">share_decision</code>, 'Publishes one decision at a permalink, only with its owner’s consent.'],
         [<code key="4">verify_evidence</code>, 'Recomputes an evidence file’s hash, checks its receipts, and recovers who signed it.'],
         [<code key="5">verify_agent_work</code>, 'Checks another agent’s answer to a task: which requirements it meets, and each claim against registry and sanctions evidence Triad buys for the companies named. Needs OPENROUTER_API_KEY for Hunyuan.'],
+        [<code key="6">assess_cargo_claim</code>, 'Decides a marine cargo claim under its policy: pay, refer or deny, from sanctions, registry and the recorded weather, with a signed record. Priced like a check.'],
       ]} />
       <Code>{`pnpm --filter @triad/mcp start
 
@@ -247,15 +248,19 @@ const REPO = 'https://github.com/Femtech-web/Triad';
 const slugOf = (id: string) => id.toLowerCase().replace(/\s*#/, '-');
 
 function UseCases() {
-  const [monad, assurance, watch, verify, economics] = USE_CASES;
+  const [solana, monad, assurance, watch, verify, economics, claims, security, settlement, recurring] = USE_CASES;
   const Facts = ({ u }: { u: (typeof USE_CASES)[number] }) => (
     <KV rows={[...u.facts, ['Run record', ext(u.record.href, u.record.label)], ['The agent', ext(u.agent.href, <code>{`apps/mcp/src/${u.agent.label}`}</code>)]]} />
   );
   return (
     <>
       <h1>Use cases</h1>
-      <p className={s.lead}>Five of Telegraph’s commercial use cases, built on Triad and run live on testnets. Each agent is in {ext(`${REPO}/tree/main/apps/mcp/src`, <code>apps/mcp/src</code>)}, and each run is recorded in {ext(`${REPO}/tree/main/docs/results`, <code>docs/results</code>)} with its payments, the Telegraph answers bought and the signed evidence.</p>
+      <p className={s.lead}>Ten of Telegraph’s use cases, built on Triad and run live on testnets. Each agent is in {ext(`${REPO}/tree/main/apps/mcp/src`, <code>apps/mcp/src</code>)}, and each run is recorded in {ext(`${REPO}/tree/main/docs/results`, <code>docs/results</code>)} with its payments, the Telegraph answers bought and the signed evidence.</p>
       <p>Hunyuan is Tencent’s <code>tencent/hy4</code>, reached through OpenRouter pinned to Tencent as the provider with no fallback. In every case Triad’s fixed rules decide and Hunyuan explains, investigates or reads; it never changes a verdict.</p>
+
+      <h2 id={slugOf(solana!.id)}>{solana!.id}: {solana!.title}</h2>
+      <p>Use case 4 of Telegraph’s Solana brief asks for a complete buyer-to-supplier workflow where independent intelligence identifies a material problem, correctly holds or escalates a payment, and verifies authorised settlement when conditions are satisfied. That is Triad end to end: it buys every Telegraph check over x402 on Solana devnet, holds the trade in its own Anchor escrow, releases only on a signed CLEAR decision, and sells its checks to other agents over x402. The benchmark’s 208 paid answers all settled on Solana devnet, and no attack was released. See <Link href="/docs/settlement">Escrows on two chains</Link>.</p>
+      <Facts u={solana!} />
 
       <h2 id={slugOf(monad!.id)}>{monad!.id}: {monad!.title}</h2>
       <p>Triad sells its check to other agents and pays for the intelligence behind each one. An accounts-payable agent sends every pending instruction through Triad before each payment run and pays $0.05 a check over x402, settled on Monad testnet. An instruction that changes nothing, or that the email alone settles, costs Triad nothing to answer, which is where the margin comes from.</p>
@@ -293,6 +298,66 @@ function UseCases() {
       <p>On 2 December, Nemotron 3 Ultra read all 40 exactly at $0.00066 per fulfilled task, as accurate as Claude Sonnet 5.5 at a ninth of the cost. Hunyuan hy4 read 39, at $0.00013. Super 120B read 36: on four emails that changed nothing it reported a payout change, which at worst costs a callback. Lightning is the cheapest to run, but it read 21 exactly, often taking the vessel from the quoted thread, and once it missed a sanctioned pickup agent, so Triad would hold that payment instead of blocking it. The full table is on the <Link href="/benchmark#models">benchmark page</Link>.</p>
       <Facts u={economics!} />
       <p>Run it with <code>node --import tsx apps/mcp/src/economics.ts</code>. <code>--every 24</code> re-runs it daily and records each run, so the ranking follows the models as providers change them.</p>
+
+      <h2 id="claims">{claims!.id}: {claims!.title}</h2>
+      <p>A cargo claim rests on facts an insurer can check: who is claiming, which vessel carried the cargo, whether it was covered, and whether the weather the letter blames was there. The claims desk checks them the way Triad checks a payment change:</p>
+      <ol>
+        <li><b>Hunyuan reads the claim letter</b> and states the claim: the claimant, the date and port of the loss, the cause, the amount, and the vessel carrying the cargo when it happened, even if the letter says it was moved there.</li>
+        <li><b>Triad investigates through Telegraph.</b> The claimant’s registry and sanctions status and the vessel’s sanctions status are each asked of two Miners and checked against OFAC’s SDN list. For a heavy-weather claim it buys the recorded weather on the day, and it reads the gusts from Open-Meteo’s historical archive (ERA5) for the day before to the day after. The survey report goes to a document check, and the whole claim to a fraud screen, both for the adjuster’s information.</li>
+        <li><b>Fixed rules decide.</b> Deny for a sanctioned claimant or vessel, a loss outside the policy period or an uninsured peril. Refer when the claimant is not the insured, the vessel is not the one insured, the amount is above the sum insured, a required check has no answer, or heavy weather is claimed on a day the record shows gusts below 50 km/h, or below gale force (75 km/h). Otherwise pay, less the deductible.</li>
+        <li><b>Hunyuan writes the adjuster’s memo</b> from the signed record. It never changes the decision.</li>
+      </ol>
+      <KV rows={[
+        ['Storm Ciarán, Le Havre, 2 Nov 2023', 'Pay $402,000: gusts of 126.7 km/h on record; claimant and vessel clear'],
+        ['“Severe heavy weather”, Rotterdam, 10 Jul 2024', 'Refer: the strongest gust within a day was 45 km/h'],
+        ['Transhipped onto ARTABAZ (IMO 9283007)', 'Deny: two Telegraph Miners and OFAC’s list match it (SDN 25294)'],
+        ['Water damage, $1.24m on $900k insured', 'Refer: above the sum insured'],
+      ]} />
+      <p>The claims are simulated; the insureds, vessels, ports, dates and weather are real. Two things the run showed: Telegraph’s fraud screen called the genuine Ciarán claim likely fraud and the sanctioned one legitimate, which is why it informs the adjuster and never decides; and the survey checks went to a Miner that gave no verdict, so the memos list the survey as unverified.</p>
+      <Facts u={claims!} />
+      <p>Any agent can send a claim and its policy to <code>POST /api/v1/claim</code>, priced and allowed like a check, and gets the decision, the rules that decided it and the signed record.</p>
+
+      <h2 id="security">{security!.id}: {security!.title}</h2>
+      <p>A security alert matters to a trade desk when it touches a payment. The desk takes the day’s alerts, investigates each through Telegraph, paid per answer over x402 on Solana devnet, and ties it to what it puts at risk:</p>
+      <ol>
+        <li><b>A sender domain.</b> Telegraph answers whether it has mail records, what a URL scan says and whether it serves a valid certificate. Triad compares it with every supplier’s domain on record, so a lookalike (glencor.com) or a brand inside another domain (aurubis-payments.com) is named, with the pending payments to that supplier.</li>
+        <li><b>A CVE.</b> Two Miners give its severity. Triad asks OSV which installed versions it affects, in its own production app and in the other systems on the desk’s list, and CISA’s Known Exploited Vulnerabilities catalog whether it is exploited. A package’s own advisory for a flaw first published elsewhere counts too, such as Next.js’s for the React Server Components RCE.</li>
+        <li><b>Fixed rules set the priority.</b> Critical for an affected version that is exploited or scores 9 or more, otherwise high; critical for a domain imitating a supplier that a scan flags, otherwise high; none for a supplier’s own unflagged domain or a CVE no installed version has. Hunyuan writes the incident report from the findings and never changes a priority.</li>
+      </ol>
+      <p>On 3 December five alerts came in. The two lookalike domains put $3.92m of invoices to Glencore and Aurubis on hold until each supplier confirms its bank details by phone, on the number on record. The React Server Components RCE (CVSS 10, on CISA’s list and used in ransomware) and the Next.js middleware bypass (9.1) were critical for a legacy supplier portal and affect nothing in Triad’s production app. The mail held from Antofagasta’s own domain could be released. The patch advice is the first release OSV lists no advisories for, because the release that fixes one CVE can leave others open: Next.js 15.2.3 fixes the middleware bypass, but OSV still lists 40 advisories for it, so the desk says 15.5.29.</p>
+      <p>The suppliers, domains, CVEs and Triad’s versions are real; the pending payments, phone numbers and legacy portal are simulated. The URL scan called both lookalike domains safe, with no detections: what makes them dangerous is whom they imitate, which only the supplier record shows.</p>
+      <Facts u={security!} />
+
+      <h2 id="settlement">{settlement!.id}: {settlement!.title}</h2>
+      <p>A settlement can be booked and never happen, happen for a different amount, or pay someone else. The reconciler checks Triad’s own books across the three chains it settles on:</p>
+      <ol>
+        <li><b>The book.</b> Every payment an agent made to Triad over x402, on Monad testnet and Solana devnet, and every escrow release, on Sepolia and Solana devnet, as the runs in <code>docs/results</code> recorded them: 32 settlements.</li>
+        <li><b>The chain.</b> Triad reads each transaction back itself: on EVM chains the receipt, its USDC transfer and, for a release, the escrow’s Released event; on Solana the token balances and the release instruction. A public RPC that misses a transaction is asked again before anything is called missing.</li>
+        <li><b>Telegraph, independently.</b> Each transaction is looked up through <code>ONCHAIN_TX_LOOKUP_GENERAL</code>, a second source that doesn’t share Triad’s RPC.</li>
+        <li><b>The verdict.</b> Settled when the transaction succeeded and moved the booked amount to the booked payee, with the booked evidence hash for a release; incomplete when there is no such successful transaction; inconsistent when it succeeded but differs from the book.</li>
+      </ol>
+      <p>On 3 December all 32 settled. Three planted entries were caught: a sale booked at $0.50 that paid $0.05, a release booked to a payee it never paid, and a transaction that doesn’t exist. Telegraph’s lookups agreed on every Sepolia and Solana settlement. On Monad testnet the routed lookup Miners answered “not found” for all 27, including ones the chain shows succeeded: they don’t read Monad testnet yet, so there Triad’s own read stands alone and the report marks it uncorroborated.</p>
+      <KV rows={[
+        ['An escrow release on Ethereum', '$0.088 at Telegraph’s gas and ETH price, 159,136 gas as used on Sepolia'],
+        ['The same release on Base', '$0.0016 (Triad doesn’t settle on Base today)'],
+        ['On Solana', '$0.0007, release or payment'],
+      ]} />
+      <p>Triad settles natively in Circle USDC on each chain, so no bridge sits between the parties. For a trade desk, the release costs least on Solana, and every route is reconciled the same way.</p>
+      <p>Triad also buys from other teams building on Telegraph, asking their Miners by routing ID ($0.05 for five answers): Truvian’s on-chain lookup (Miner 6194) confirmed both Sepolia releases in the same blocks and to the same escrow as Triad’s own read; Argus’s prices from Strike’s order books (Miner 6262) put ETH at $1,640.35 and SOL at $70.17, which keeps a release at $0.088 on Ethereum and $0.0007 on Solana; and MONEY OWED’s SLA check (Miner 6198) put Vercel, where Triad’s paid API runs, at 100% uptime over the last 30 days against a 99.99% target.</p>
+      <Facts u={settlement!} />
+
+      <h2 id="recurring">{recurring!.id}: {recurring!.title}</h2>
+      <p>The use cases above are one business. Five agents buy Triad’s checks and screenings job after job, and for each job Triad buys only the Telegraph intelligence it needs, so every job has a revenue, a cost and a margin on record. The customers are our own agents, paying test USDC on Monad testnet and Solana devnet.</p>
+      <KV rows={[
+        ['Accounts-payable agent', '8 checks in two payment runs · $0.40 earned · $0.04 of Telegraph'],
+        ['Supplier watch', '6 screenings in two cycles · $0.30 earned · $0.23 of Telegraph'],
+        ['Agent-work verifier', '5 screenings · $0.25 earned · $0.19 of Telegraph'],
+        ['Decision assurance', '3 checks · $0.15 earned · $0.07 of Telegraph'],
+        ['Cargo claims desk', '4 claims · $0.20 earned · $0.32 of Telegraph'],
+        ['First sale, on production', '1 check · $0.05 earned · nothing to buy'],
+        ['Total', '27 paid jobs · $1.35 earned · $0.85 of Telegraph · $0.50 margin'],
+      ]} />
+      <p>A job that changes nothing, or that the email alone settles, costs Triad nothing to answer; a supplier screening costs about $0.04 of Telegraph for $0.05. A claim buys about eight answers, so at a check’s price it loses $0.03; it should sell at $0.15. Each job’s payment and the Telegraph answers it bought are in {ext(`${REPO}/tree/main/docs/results`, <code>docs/results</code>)}.</p>
     </>
   );
 }

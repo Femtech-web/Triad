@@ -13,7 +13,7 @@ export const DOC_GROUPS: DocGroup[] = [
     { slug: 'extension', title: 'Gmail and Outlook', blurb: 'check an email where it arrives' },
     { slug: 'agents', title: 'Agent API', blurb: 'check and screen, free or paid over x402' },
     { slug: 'mcp', title: 'MCP server', blurb: 'five tools for any MCP client' },
-    { slug: 'use-cases', title: 'Use cases', blurb: 'Monad #15, Tencent #01, #02, #03 and NVIDIA #22, run live' },
+    { slug: 'use-cases', title: 'Use cases', blurb: 'Solana #4, Monad #15, Tencent #01–#03, NVIDIA #22, #31, #33, #54 and #56' },
   ] },
   { label: 'How it decides', items: [
     { slug: 'gates', title: 'Gates', blurb: 'one engine, a gate per kind of change' },

@@ -156,7 +156,7 @@ function evidenceRules(plan: CheckRequest[], outcomes: CheckOutcome[], facts: st
   const hits: RuleHit[] = [];
   for (const check of plan) {
     const outcome = outcomes.find((o) => o.checkId === check.id);
-    const who = check.subject.kind === 'entity' ? check.subject.name : check.subject.kind === 'domain' ? check.subject.domain : check.subject.kind === 'vessel' ? check.subject.imo : check.subject.reference;
+    const who = check.subject.kind === 'entity' || check.subject.kind === 'place' ? check.subject.name : check.subject.kind === 'domain' ? check.subject.domain : check.subject.kind === 'vessel' ? check.subject.imo : check.subject.reference;
     const missing = (why: string) => {
       unknowns.push(`${check.purpose} ${why}`);
       if (check.required) hits.push({ rule: 'R-EVIDENCE-MISSING', effect: 'hold_evidence', text: `${check.purpose} ${why}`, checkId: check.id });

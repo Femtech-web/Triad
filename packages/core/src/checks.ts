@@ -13,15 +13,19 @@ export const INTENTS = {
   mail: 'EMAIL_SECURITY_GENERAL',
   document: 'DOCUMENT_AUTHENTICITY_GENERAL',
   vessel: 'VESSEL_TELEMETRY_VERIFY_GENERAL',
+  weather: 'WEATHER_FORECAST_VERIFY_GENERAL',
+  fraud: 'FRAUD_DETECTION_GENERAL',
 } as const;
 export type CheckKind = keyof typeof INTENTS;
 
-export type Role = 'seller' | 'payee' | 'consignee' | 'pickup_party' | 'sender_domain' | 'vessel' | 'document';
+export type Role = 'seller' | 'payee' | 'consignee' | 'pickup_party' | 'sender_domain' | 'vessel' | 'document' | 'claimant' | 'loss' | 'claim';
 export type Subject =
   | { kind: 'entity'; name: string; country: string; registrationId?: string; vatNumber?: string }
   | { kind: 'domain'; domain: string }
   | { kind: 'vessel'; name: string; imo: string }
-  | { kind: 'document'; reference: string; sha256: string };
+  | { kind: 'document'; reference: string; sha256: string }
+  | { kind: 'place'; name: string; date: string }
+  | { kind: 'claim'; reference: string };
 
 export interface CheckRequest {
   id: string;
@@ -54,7 +58,9 @@ function request(check: CheckKind, role: Role, subject: Subject, params: Record<
   return { id: `${check}:${role}`, check, intent: INTENTS[check], params, role, subject, required, purpose };
 }
 
-function partyChecks(role: Role, party: Pick<Party, 'legalName' | 'country' | 'registrationId' | 'vatNumber'>, why: string): CheckRequest[] {
+export const checkRequest = request;
+
+export function partyChecks(role: Role, party: Pick<Party, 'legalName' | 'country' | 'registrationId' | 'vatNumber'>, why: string): CheckRequest[] {
   const subject = entity(party);
   return [
     // Asked by name, which every registry Miner understands; the identifier still binds the answer to the right company.

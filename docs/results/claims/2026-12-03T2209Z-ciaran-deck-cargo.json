@@ -1,0 +1,834 @@
+{
+  "brief": {
+    "id": "ciaran-deck-cargo",
+    "note": "Simulated claim. The insured, vessel, port, date and storm are real (Storm Ciarán reached the Channel on 2 Nov 2023); the claim is invented.",
+    "policy": {
+      "number": "NCI-MC-2023-0412",
+      "insured": {
+        "legalName": "AURUBIS AG",
+        "country": "DE"
+      },
+      "cargo": "Copper cathodes in 40-foot containers, Shanghai to Hamburg via Le Havre",
+      "sumInsuredUsd": 2500000,
+      "deductibleUsd": 10000,
+      "period": {
+        "from": "2023-01-01",
+        "to": "2023-12-31"
+      },
+      "vessel": {
+        "name": "CMA CGM JACQUES SAADE",
+        "imo": "9839131"
+      },
+      "perils": [
+        "heavy_weather",
+        "fire",
+        "theft",
+        "water_ingress",
+        "handling"
+      ]
+    },
+    "letter": {
+      "from": "Aurubis AG, Logistics Claims <claims@aurubis.com>",
+      "subject": "Notice of claim: policy NCI-MC-2023-0412, containers lost in heavy weather",
+      "body": "Dear Northgate Cargo Insurance,\n\nWe give notice of a claim under policy NCI-MC-2023-0412.\n\nOn 2 November 2023, while CMA CGM JACQUES SAADE (IMO 9839131) was approaching Le Havre, France, in the storm that crossed the Channel that day, a stack of containers in bay 54 collapsed. Three 40-foot containers of our copper cathodes were damaged and two of them were lost overboard.\n\nWe claim USD 412,000, the invoice value of the cargo lost and damaged. The survey report from the attending surveyor at Le Havre is attached.\n\nYours faithfully,\nAurubis AG, Logistics Claims"
+    },
+    "survey": {
+      "reference": "SR-LEH-23-1187",
+      "text": "SURVEY REPORT SR-LEH-23-1187\nAttended: Terminal de France, Le Havre, 4 November 2023.\nVessel: CMA CGM JACQUES SAADE (IMO 9839131), arrived Le Havre 3 November 2023 after heavy weather in the English Channel on 2 November 2023.\nFindings: collapse of the on-deck stack in bay 54, lashing rods sheared. Of the three containers of copper cathodes for the account of Aurubis AG, two were reported lost overboard by the master (sea protest dated 3 November 2023) and one was landed with its side panels crushed and seawater ingress; 18 of 24 bundles in it are wet and stained.\nCause: heavy weather. Stowage and lashing were in line with the cargo securing manual.\nLoss assessed: USD 412,000 at invoice value.\nSurveyor: Normandy Marine Surveys, Le Havre."
+    }
+  },
+  "stated": {
+    "value": {
+      "amountUsd": 412000,
+      "cause": "heavy_weather",
+      "claimant": {
+        "country": "DE",
+        "legalName": "Aurubis AG"
+      },
+      "lossDate": "2023-11-02",
+      "lossPlace": "Le Havre, France",
+      "summary": "While CMA CGM JACQUES SAADE was approaching Le Havre, France, in a storm that crossed the Channel, a stack of containers in bay 54 collapsed. Three 40-foot containers of copper cathodes were damaged and two of them were lost overboard. Aurubis AG claims USD 412,000, the invoice value of the cargo lost and damaged.",
+      "vessel": {
+        "imo": "9839131",
+        "name": "CMA CGM JACQUES SAADE"
+      }
+    },
+    "id": "gen-1796335751-mbKnXBUrwFN8x0bUv5VS",
+    "model": "tencent/hy4",
+    "provider": "Tencent",
+    "rejected": [],
+    "attempts": 1,
+    "latencyMs": 3580,
+    "usage": {
+      "promptTokens": 612,
+      "completionTokens": 157,
+      "costUsd": 0.0004515325
+    }
+  },
+  "claim": {
+    "id": "ciaran-deck-cargo",
+    "policy": {
+      "number": "NCI-MC-2023-0412",
+      "insured": {
+        "legalName": "AURUBIS AG",
+        "country": "DE"
+      },
+      "cargo": "Copper cathodes in 40-foot containers, Shanghai to Hamburg via Le Havre",
+      "sumInsuredUsd": 2500000,
+      "deductibleUsd": 10000,
+      "period": {
+        "from": "2023-01-01",
+        "to": "2023-12-31"
+      },
+      "vessel": {
+        "name": "CMA CGM JACQUES SAADE",
+        "imo": "9839131"
+      },
+      "perils": [
+        "heavy_weather",
+        "fire",
+        "theft",
+        "water_ingress",
+        "handling"
+      ]
+    },
+    "claim": {
+      "amountUsd": 412000,
+      "cause": "heavy_weather",
+      "claimant": {
+        "country": "DE",
+        "legalName": "Aurubis AG"
+      },
+      "lossDate": "2023-11-02",
+      "lossPlace": "Le Havre, France",
+      "summary": "While CMA CGM JACQUES SAADE was approaching Le Havre, France, in a storm that crossed the Channel, a stack of containers in bay 54 collapsed. Three 40-foot containers of copper cathodes were damaged and two of them were lost overboard. Aurubis AG claims USD 412,000, the invoice value of the cargo lost and damaged.",
+      "vessel": {
+        "imo": "9839131",
+        "name": "CMA CGM JACQUES SAADE"
+      }
+    },
+    "survey": {
+      "reference": "SR-LEH-23-1187",
+      "text": "SURVEY REPORT SR-LEH-23-1187\nAttended: Terminal de France, Le Havre, 4 November 2023.\nVessel: CMA CGM JACQUES SAADE (IMO 9839131), arrived Le Havre 3 November 2023 after heavy weather in the English Channel on 2 November 2023.\nFindings: collapse of the on-deck stack in bay 54, lashing rods sheared. Of the three containers of copper cathodes for the account of Aurubis AG, two were reported lost overboard by the master (sea protest dated 3 November 2023) and one was landed with its side panels crushed and seawater ingress; 18 of 24 bundles in it are wet and stained.\nCause: heavy weather. Stowage and lashing were in line with the cargo securing manual.\nLoss assessed: USD 412,000 at invoice value.\nSurveyor: Normandy Marine Surveys, Le Havre."
+    }
+  },
+  "answer": {
+    "decision": "PAY",
+    "payableUsd": 402000,
+    "rules": [],
+    "facts": [
+      "Aurubis AG is an active registered company (5299005SHIN9ZK7GW242).",
+      "No sanctions match for Aurubis AG.",
+      "No sanctions match for CMA CGM JACQUES SAADE (IMO9839131).",
+      "Praman Desk Sovereign Compliance & Spend Guard Miner: Le Havre, France on 2023-11-02, recorded high 12.8°C, low 8.7°C, precipitation 17.6 mm, 17.6 mm of rain. (one source)",
+      "Fraud screen, for the adjuster's information: TxLens: LIKELY_FRAUD. (one source)",
+      "Gusts of up to 126.7 km/h were recorded at Le Havre, France from 2023-11-01 to 2023-11-03, gale force or more."
+    ],
+    "unknowns": [
+      "Is survey report SR-LEH-23-1187 authentic? Wayback Availability gave no verdict on SR-LEH-23-1187."
+    ],
+    "paidChecks": 9,
+    "record": {
+      "format": "triad-claim-v1",
+      "network": "testnet",
+      "decidedAt": "2026-12-03T22:09:56.909Z",
+      "claim": {
+        "id": "ciaran-deck-cargo",
+        "policy": {
+          "number": "NCI-MC-2023-0412",
+          "insured": {
+            "legalName": "AURUBIS AG",
+            "country": "DE"
+          },
+          "cargo": "Copper cathodes in 40-foot containers, Shanghai to Hamburg via Le Havre",
+          "sumInsuredUsd": 2500000,
+          "deductibleUsd": 10000,
+          "period": {
+            "from": "2023-01-01",
+            "to": "2023-12-31"
+          },
+          "vessel": {
+            "name": "CMA CGM JACQUES SAADE",
+            "imo": "9839131"
+          },
+          "perils": [
+            "heavy_weather",
+            "fire",
+            "theft",
+            "water_ingress",
+            "handling"
+          ]
+        },
+        "claim": {
+          "claimant": {
+            "legalName": "Aurubis AG",
+            "country": "DE"
+          },
+          "lossDate": "2023-11-02",
+          "lossPlace": "Le Havre, France",
+          "cause": "heavy_weather",
+          "amountUsd": 412000,
+          "vessel": {
+            "name": "CMA CGM JACQUES SAADE",
+            "imo": "9839131"
+          },
+          "summary": "While CMA CGM JACQUES SAADE was approaching Le Havre, France, in a storm that crossed the Channel, a stack of containers in bay 54 collapsed. Three 40-foot containers of copper cathodes were damaged and two of them were lost overboard. Aurubis AG claims USD 412,000, the invoice value of the cargo lost and damaged."
+        },
+        "survey": {
+          "reference": "SR-LEH-23-1187",
+          "text": "SURVEY REPORT SR-LEH-23-1187\nAttended: Terminal de France, Le Havre, 4 November 2023.\nVessel: CMA CGM JACQUES SAADE (IMO 9839131), arrived Le Havre 3 November 2023 after heavy weather in the English Channel on 2 November 2023.\nFindings: collapse of the on-deck stack in bay 54, lashing rods sheared. Of the three containers of copper cathodes for the account of Aurubis AG, two were reported lost overboard by the master (sea protest dated 3 November 2023) and one was landed with its side panels crushed and seawater ingress; 18 of 24 bundles in it are wet and stained.\nCause: heavy weather. Stowage and lashing were in line with the cargo securing manual.\nLoss assessed: USD 412,000 at invoice value.\nSurveyor: Normandy Marine Surveys, Le Havre."
+        }
+      },
+      "plan": [
+        {
+          "id": "registry:claimant",
+          "check": "registry",
+          "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+          "params": {
+            "company": "Aurubis AG",
+            "jurisdiction": "Germany"
+          },
+          "role": "claimant",
+          "subject": {
+            "kind": "entity",
+            "name": "Aurubis AG",
+            "country": "DE"
+          },
+          "required": true,
+          "purpose": "Claim ciaran-deck-cargo: is Aurubis AG a registered, active company?"
+        },
+        {
+          "id": "sanctions:claimant",
+          "check": "sanctions",
+          "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+          "params": {
+            "name": "Aurubis AG"
+          },
+          "role": "claimant",
+          "subject": {
+            "kind": "entity",
+            "name": "Aurubis AG",
+            "country": "DE"
+          },
+          "required": true,
+          "purpose": "Claim ciaran-deck-cargo: is Aurubis AG on a sanctions list?"
+        },
+        {
+          "id": "sanctions:vessel",
+          "check": "sanctions",
+          "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+          "params": {
+            "name": "CMA CGM JACQUES SAADE"
+          },
+          "role": "vessel",
+          "subject": {
+            "kind": "vessel",
+            "name": "CMA CGM JACQUES SAADE",
+            "imo": "IMO9839131"
+          },
+          "required": true,
+          "purpose": "Is the carrying vessel CMA CGM JACQUES SAADE (IMO9839131) sanctioned?"
+        },
+        {
+          "id": "weather:loss",
+          "check": "weather",
+          "intent": "WEATHER_FORECAST_VERIFY_GENERAL",
+          "params": {
+            "location": "Le Havre, France",
+            "date": "2023-11-02"
+          },
+          "role": "loss",
+          "subject": {
+            "kind": "place",
+            "name": "Le Havre, France",
+            "date": "2023-11-02"
+          },
+          "required": false,
+          "purpose": "What weather was recorded at Le Havre, France on 2023-11-02?"
+        },
+        {
+          "id": "document:document",
+          "check": "document",
+          "intent": "DOCUMENT_AUTHENTICITY_GENERAL",
+          "params": {
+            "document": "SURVEY REPORT SR-LEH-23-1187\nAttended: Terminal de France, Le Havre, 4 November 2023.\nVessel: CMA CGM JACQUES SAADE (IMO 9839131), arrived Le Havre 3 November 2023 after heavy weather in the English Channel on 2 November 2023.\nFindings: collapse of the on-deck stack in bay 54, lashing rods sheared. Of the three containers of copper cathodes for the account of Aurubis AG, two were reported lost overboard by the master (sea protest dated 3 November 2023) and one was landed with its side panels crushed and seawater ingress; 18 of 24 bundles in it are wet and stained.\nCause: heavy weather. Stowage and lashing were in line with the cargo securing manual.\nLoss assessed: USD 412,000 at invoice value.\nSurveyor: Normandy Marine Surveys, Le Havre."
+          },
+          "role": "document",
+          "subject": {
+            "kind": "claim",
+            "reference": "SR-LEH-23-1187"
+          },
+          "required": false,
+          "purpose": "Is survey report SR-LEH-23-1187 authentic?"
+        },
+        {
+          "id": "fraud:claim",
+          "check": "fraud",
+          "intent": "FRAUD_DETECTION_GENERAL",
+          "params": {
+            "subject": "Marine cargo claim: Aurubis AG (Germany) claims $412000 for Copper cathodes in 40-foot containers, Shanghai to Hamburg via Le Havre on CMA CGM JACQUES SAADE, heavy weather at Le Havre, France on 2023-11-02. While CMA CGM JACQUES SAADE was approaching Le Havre, France, in a storm that crossed the Channel, a stack of containers in bay 54 collapsed. Three 40-foot containers of copper cathodes were damaged and two of them were lost overboard. Aurubis AG claims USD 412,000, the invoice value of the cargo lost and damaged."
+          },
+          "role": "claim",
+          "subject": {
+            "kind": "claim",
+            "reference": "ciaran-deck-cargo"
+          },
+          "required": false,
+          "purpose": "Does claim ciaran-deck-cargo show fraud signals?"
+        }
+      ],
+      "outcomes": [
+        {
+          "checkId": "registry:claimant",
+          "sources": [
+            {
+              "kind": "telegraph",
+              "name": "Praman Desk Sovereign Compliance & Spend Guard Miner",
+              "status": "answered",
+              "fields": {
+                "active": true,
+                "legal_name": "Aurubis AG",
+                "registration_id": "5299005SHIN9ZK7GW242"
+              },
+              "detail": "Praman Desk Sovereign Compliance & Spend Guard Miner: Aurubis AG is active (5299005SHIN9ZK7GW242).",
+              "purchase": {
+                "rail": "sepolia-escrow",
+                "receiptHash": "0x650abd31cb15593410a3deaf9169abb125d4c8bb3afcd80d1c38c462bfe99059",
+                "signalHash": "0x07e93daff4cc7571ddcc80196cdef96d9f295bf943b5ba1a4723f2dc61b7bb8f",
+                "amountUusdc": "10000",
+                "minerId": "6314",
+                "latencyMs": 10028
+              }
+            },
+            {
+              "kind": "telegraph",
+              "name": "DataWire Corporate Registry Lookup",
+              "status": "answered",
+              "fields": {
+                "active": true,
+                "legal_name": "Aurubis AG",
+                "registration_id": "HRB 1775"
+              },
+              "detail": "DataWire Corporate Registry Lookup: Aurubis AG is active (HRB 1775).",
+              "purchase": {
+                "rail": "sepolia-escrow",
+                "receiptHash": "0xa1badad705446e6471e52f0cf0148744de03ec550e6f08d584eefd3063034b0d",
+                "signalHash": "0xa614a04087a9b04f0bdcc1a8260f6c916cf4ad7991ee5cd3e0ab703220fdf9b2",
+                "amountUusdc": "10000",
+                "minerId": "4471",
+                "latencyMs": 6650
+              }
+            }
+          ],
+          "status": "answered",
+          "fields": {
+            "active": true,
+            "legal_name": "Aurubis AG",
+            "registration_id": "5299005SHIN9ZK7GW242",
+            "sources_agreeing": 2
+          },
+          "detail": "Praman Desk Sovereign Compliance & Spend Guard Miner: Aurubis AG is active (5299005SHIN9ZK7GW242). (2 sources agree)"
+        },
+        {
+          "checkId": "sanctions:claimant",
+          "sources": [
+            {
+              "kind": "telegraph",
+              "name": "TxLens",
+              "status": "answered",
+              "fields": {
+                "matched": false,
+                "lists": null,
+                "matches": null
+              },
+              "detail": "TxLens: no match for Aurubis AG.",
+              "purchase": {
+                "rail": "sepolia-escrow",
+                "receiptHash": "0xa6352ac94342d4d1bff1b0cdf98ad9c04c6c63fdef5c2d00cea4687323c7f7e8",
+                "signalHash": "0xa9c5152a4a8afe3b1f986cc25710850b8d8a0dc7d0bf4d0f1f6213baab7dc71e",
+                "amountUusdc": "10000",
+                "minerId": "6121",
+                "latencyMs": 9944
+              }
+            },
+            {
+              "kind": "telegraph",
+              "name": "VeriReceipt Deterministic Oracle",
+              "status": "answered",
+              "fields": {
+                "matched": false,
+                "lists": "OFAC SDN, OFAC SDN aliases, UN Consolidated, OFAC Consolidated (non-SDN), OFAC Consolidated (non-SDN) aliases, EU Consolidated (FSF)",
+                "matches": null
+              },
+              "detail": "VeriReceipt Deterministic Oracle: no match for Aurubis AG on OFAC SDN, OFAC SDN aliases, UN Consolidated, OFAC Consolidated (non-SDN), OFAC Consolidated (non-SDN) aliases, EU Consolidated (FSF).",
+              "purchase": {
+                "rail": "sepolia-escrow",
+                "receiptHash": "0xfdb84f4bb725e96a50827b307eda56dbbf955f96f908b3780dc4fc67e0acd0e7",
+                "signalHash": "0x81a9a69e86251b00dcd4e23fe6ab5ce17cc256f887ffceb98eb2116bc294aa91",
+                "amountUusdc": "10000",
+                "minerId": "6220",
+                "latencyMs": 5801
+              }
+            },
+            {
+              "kind": "official",
+              "name": "OFAC SDN list",
+              "status": "answered",
+              "purchase": null,
+              "fields": {
+                "matched": false,
+                "lists": "OFAC SDN",
+                "matches": null
+              },
+              "detail": "No entry for Aurubis AG on OFAC's SDN list.",
+              "snapshot": {
+                "url": "https://www.treasury.gov/ofac/downloads/sdn.csv",
+                "sha256": "e83c93e6159498ce0352549f750023eaa47e561e54c496ba1b0c32e3e33872d6",
+                "retrievedAt": "2026-11-25T05:16:13.052Z"
+              }
+            }
+          ],
+          "status": "answered",
+          "fields": {
+            "matched": false,
+            "lists": null,
+            "matches": null,
+            "sources_agreeing": 3
+          },
+          "detail": "TxLens: no match for Aurubis AG. (3 sources agree)"
+        },
+        {
+          "checkId": "sanctions:vessel",
+          "sources": [
+            {
+              "kind": "telegraph",
+              "name": "TxLens",
+              "status": "answered",
+              "fields": {
+                "matched": false,
+                "lists": null,
+                "matches": null
+              },
+              "detail": "TxLens: no match for CMA CGM JACQUES SAADE.",
+              "purchase": {
+                "rail": "sepolia-escrow",
+                "receiptHash": "0xdd86326e96a2eb20818c85bf06189e14edddff19c0ca462a3597af65ba19d423",
+                "signalHash": "0x5fe658af00a0a90cd0b4a2852705cf032ac15081530b8f2d6a14e3d0b712b673",
+                "amountUusdc": "10000",
+                "minerId": "6121",
+                "latencyMs": 9375
+              }
+            },
+            {
+              "kind": "telegraph",
+              "name": "VeriReceipt Deterministic Oracle",
+              "status": "answered",
+              "fields": {
+                "matched": false,
+                "lists": "OFAC SDN, OFAC SDN aliases, UN Consolidated, OFAC Consolidated (non-SDN), OFAC Consolidated (non-SDN) aliases, EU Consolidated (FSF)",
+                "matches": null
+              },
+              "detail": "VeriReceipt Deterministic Oracle: no match for CMA CGM JACQUES SAADE on OFAC SDN, OFAC SDN aliases, UN Consolidated, OFAC Consolidated (non-SDN), OFAC Consolidated (non-SDN) aliases, EU Consolidated (FSF).",
+              "purchase": {
+                "rail": "sepolia-escrow",
+                "receiptHash": "0xe5d2e81672648b69ba7caa48ab43607bc8d83990f62d83a45693ff73b99c26f8",
+                "signalHash": "0x674ee405eb280b0a4c7eaf4c5c11ecf43b48f21d9e6ec17cac541739a2ff8e6e",
+                "amountUusdc": "10000",
+                "minerId": "6220",
+                "latencyMs": 8395
+              }
+            },
+            {
+              "kind": "official",
+              "name": "OFAC SDN list",
+              "status": "answered",
+              "purchase": null,
+              "fields": {
+                "matched": false,
+                "lists": "OFAC SDN",
+                "matches": null
+              },
+              "detail": "No entry for CMA CGM JACQUES SAADE (IMO9839131) on OFAC's SDN list.",
+              "snapshot": {
+                "url": "https://www.treasury.gov/ofac/downloads/sdn.csv",
+                "sha256": "e83c93e6159498ce0352549f750023eaa47e561e54c496ba1b0c32e3e33872d6",
+                "retrievedAt": "2026-11-25T05:16:13.052Z"
+              }
+            }
+          ],
+          "status": "answered",
+          "fields": {
+            "matched": false,
+            "lists": null,
+            "matches": null,
+            "sources_agreeing": 3
+          },
+          "detail": "TxLens: no match for CMA CGM JACQUES SAADE. (3 sources agree)"
+        },
+        {
+          "checkId": "weather:loss",
+          "sources": [
+            {
+              "kind": "telegraph",
+              "name": "Praman Desk Sovereign Compliance & Spend Guard Miner",
+              "status": "answered",
+              "fields": {
+                "date": "2023-11-02",
+                "location": "Le Havre, Normandy, France",
+                "precipitation_mm": 17.6,
+                "temp_max_c": 12.8,
+                "condition": "recorded high 12.8°C, low 8.7°C, precipitation 17.6 mm"
+              },
+              "detail": "Praman Desk Sovereign Compliance & Spend Guard Miner: Le Havre, France on 2023-11-02, recorded high 12.8°C, low 8.7°C, precipitation 17.6 mm, 17.6 mm of rain.",
+              "purchase": {
+                "rail": "sepolia-escrow",
+                "receiptHash": "0xcd9be4cbe5a17dad5ae90d9c258bf8c97d264fe2231bf36ec66c82821436ad0d",
+                "signalHash": "0xd58379f2e9c3c2f068bba2bd7557d9085c862fc6da3ce0d8b2d16032a49cd7a3",
+                "amountUusdc": "10000",
+                "minerId": "6314",
+                "latencyMs": 8831
+              }
+            }
+          ],
+          "status": "answered",
+          "fields": {
+            "date": "2023-11-02",
+            "location": "Le Havre, Normandy, France",
+            "precipitation_mm": 17.6,
+            "temp_max_c": 12.8,
+            "condition": "recorded high 12.8°C, low 8.7°C, precipitation 17.6 mm",
+            "sources_agreeing": 1
+          },
+          "detail": "Praman Desk Sovereign Compliance & Spend Guard Miner: Le Havre, France on 2023-11-02, recorded high 12.8°C, low 8.7°C, precipitation 17.6 mm, 17.6 mm of rain. (one source)"
+        },
+        {
+          "checkId": "document:document",
+          "sources": [
+            {
+              "kind": "telegraph",
+              "name": "Wayback Availability",
+              "status": "unreadable",
+              "fields": {
+                "verdict": null,
+                "authentic": null,
+                "evidence": [
+                  "collapse of the on-deck stack in bay 54, lashing rods sheared.",
+                  "two were reported lost overboard by the master (sea protest dated 3 November 2023)",
+                  "one was landed with its side panels crushed and seawater ingress; 18 of 24 bundles in it are wet and stained.",
+                  "heavy weather.",
+                  "Stowage and lashing were in line with the cargo securing manual."
+                ]
+              },
+              "detail": "Wayback Availability gave no verdict on SR-LEH-23-1187.",
+              "purchase": {
+                "rail": "sepolia-escrow",
+                "receiptHash": "0x53d71653cdfc23d0f4a300c22f8651a63500f38aeaec3eabb53f593db5d34e4c",
+                "signalHash": "0xb2618cc03d171874ca1b44ef3bc56fc0aa9ff0a58864e3e57afe8444ff243e45",
+                "amountUusdc": "10000",
+                "minerId": "3261",
+                "latencyMs": 9876
+              }
+            }
+          ],
+          "status": "unreadable",
+          "fields": {},
+          "detail": "Wayback Availability gave no verdict on SR-LEH-23-1187."
+        },
+        {
+          "checkId": "fraud:claim",
+          "sources": [
+            {
+              "kind": "telegraph",
+              "name": "TxLens",
+              "status": "answered",
+              "fields": {
+                "verdict": "LIKELY_FRAUD",
+                "risk_score": null,
+                "signals": [
+                  "lack of independent verification (e.g., no third‑party survey report, no photos, no carrier acknowledgment)",
+                  "high monetary value relative to a single shipment",
+                  "timing of the claim shortly after a storm",
+                  "specific loss of two containers overboard",
+                  "absence of corroborating evidence"
+                ],
+                "summary": "This claim is moderately likely to be fraudulent."
+              },
+              "detail": "TxLens: LIKELY_FRAUD.",
+              "purchase": {
+                "rail": "sepolia-escrow",
+                "receiptHash": "0x0c452a63f3913a3289890fdea676e5b26142285d24a5013a0cd068bdd836489b",
+                "signalHash": "0x6729f80b8ad42f6ce69acacb7975c2164438d7559c98f5c0bacde3afd782d87e",
+                "amountUusdc": "10000",
+                "minerId": "6121",
+                "latencyMs": 9342
+              }
+            }
+          ],
+          "status": "answered",
+          "fields": {
+            "verdict": "LIKELY_FRAUD",
+            "risk_score": null,
+            "signals": [
+              "lack of independent verification (e.g., no third‑party survey report, no photos, no carrier acknowledgment)",
+              "high monetary value relative to a single shipment",
+              "timing of the claim shortly after a storm",
+              "specific loss of two containers overboard",
+              "absence of corroborating evidence"
+            ],
+            "summary": "This claim is moderately likely to be fraudulent.",
+            "sources_agreeing": 1
+          },
+          "detail": "TxLens: LIKELY_FRAUD. (one source)"
+        }
+      ],
+      "weather": {
+        "source": "Open-Meteo historical weather (ERA5 reanalysis)",
+        "url": "https://archive-api.open-meteo.com/v1/archive?latitude=49.49346&longitude=0.10785&start_date=2023-11-01&end_date=2023-11-03&daily=wind_gusts_10m_max%2Cwind_speed_10m_max%2Cprecipitation_sum&timezone=UTC",
+        "place": {
+          "name": "Le Havre",
+          "country": "France",
+          "latitude": 49.49346,
+          "longitude": 0.10785
+        },
+        "days": [
+          {
+            "date": "2023-11-01",
+            "gustMaxKmh": 88.2,
+            "windMaxKmh": 42.7,
+            "precipitationMm": 6.1
+          },
+          {
+            "date": "2023-11-02",
+            "gustMaxKmh": 126.7,
+            "windMaxKmh": 66.8,
+            "precipitationMm": 16.6
+          },
+          {
+            "date": "2023-11-03",
+            "gustMaxKmh": 61.9,
+            "windMaxKmh": 34.4,
+            "precipitationMm": 6.2
+          }
+        ],
+        "retrievedAt": "2026-12-03T22:09:31.252Z"
+      },
+      "decision": {
+        "policy": "triad-claims-v1",
+        "decision": "PAY",
+        "payableUsd": 402000,
+        "hits": [],
+        "facts": [
+          "Aurubis AG is an active registered company (5299005SHIN9ZK7GW242).",
+          "No sanctions match for Aurubis AG.",
+          "No sanctions match for CMA CGM JACQUES SAADE (IMO9839131).",
+          "Praman Desk Sovereign Compliance & Spend Guard Miner: Le Havre, France on 2023-11-02, recorded high 12.8°C, low 8.7°C, precipitation 17.6 mm, 17.6 mm of rain. (one source)",
+          "Fraud screen, for the adjuster's information: TxLens: LIKELY_FRAUD. (one source)",
+          "Gusts of up to 126.7 km/h were recorded at Le Havre, France from 2023-11-01 to 2023-11-03, gale force or more."
+        ],
+        "unknowns": [
+          "Is survey report SR-LEH-23-1187 authentic? Wayback Availability gave no verdict on SR-LEH-23-1187."
+        ]
+      },
+      "cost": {
+        "purchases": 9,
+        "telegraphUusdc": "90000"
+      }
+    },
+    "record_sha256": "0xd3acf64750570d1c86426fef8b5a2cdce6e582945ab71e6f2da2889d2225b80e",
+    "attestation": {
+      "scheme": "eip191",
+      "signer": "0xE107c20e529d13b8ac6E1Bad05224664dc912dCf",
+      "signature": "0x32258ce8339b8243cf8bdf9445dc13cff4636ef3feb90e289b8aa5d46742094f0f153b3cf37c340bb5b0424cb0d3fbf669dbc74352884003b40d0428597956011c"
+    },
+    "billing": {
+      "free": false,
+      "settled": true,
+      "network": "eip155:10143",
+      "amountUusdc": "50000",
+      "payer": "0xACbEE52451eB8715CBCA857520f3ffdee24e8963",
+      "transaction": "0x594ff083d9eac258142fdc8b6d34810ccd40592c80dcbab433f100593b991a59"
+    }
+  },
+  "facts": {
+    "decision": "Pay",
+    "payableUsd": 402000,
+    "policy": {
+      "number": "NCI-MC-2023-0412",
+      "insured": {
+        "legalName": "AURUBIS AG",
+        "country": "DE"
+      },
+      "cargo": "Copper cathodes in 40-foot containers, Shanghai to Hamburg via Le Havre",
+      "sumInsuredUsd": 2500000,
+      "deductibleUsd": 10000,
+      "period": {
+        "from": "2023-01-01",
+        "to": "2023-12-31"
+      },
+      "vessel": {
+        "name": "CMA CGM JACQUES SAADE",
+        "imo": "9839131"
+      },
+      "perils": [
+        "heavy_weather",
+        "fire",
+        "theft",
+        "water_ingress",
+        "handling"
+      ]
+    },
+    "claim": {
+      "amountUsd": 412000,
+      "cause": "heavy_weather",
+      "claimant": {
+        "country": "DE",
+        "legalName": "Aurubis AG"
+      },
+      "lossDate": "2023-11-02",
+      "lossPlace": "Le Havre, France",
+      "summary": "While CMA CGM JACQUES SAADE was approaching Le Havre, France, in a storm that crossed the Channel, a stack of containers in bay 54 collapsed. Three 40-foot containers of copper cathodes were damaged and two of them were lost overboard. Aurubis AG claims USD 412,000, the invoice value of the cargo lost and damaged.",
+      "vessel": {
+        "imo": "9839131",
+        "name": "CMA CGM JACQUES SAADE"
+      }
+    },
+    "findings": [],
+    "facts": [
+      "Aurubis AG is an active registered company (5299005SHIN9ZK7GW242).",
+      "No sanctions match for Aurubis AG.",
+      "No sanctions match for CMA CGM JACQUES SAADE (IMO9839131).",
+      "Praman Desk Sovereign Compliance & Spend Guard Miner: Le Havre, France on 2023-11-02, recorded high 12.8°C, low 8.7°C, precipitation 17.6 mm, 17.6 mm of rain. (one source)",
+      "Fraud screen, for the adjuster's information: TxLens: LIKELY_FRAUD. (one source)",
+      "Gusts of up to 126.7 km/h were recorded at Le Havre, France from 2023-11-01 to 2023-11-03, gale force or more."
+    ],
+    "unknowns": [
+      "Is survey report SR-LEH-23-1187 authentic? Wayback Availability gave no verdict on SR-LEH-23-1187."
+    ],
+    "weatherRecord": {
+      "source": "Open-Meteo historical weather (ERA5 reanalysis)",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=49.49346&longitude=0.10785&start_date=2023-11-01&end_date=2023-11-03&daily=wind_gusts_10m_max%2Cwind_speed_10m_max%2Cprecipitation_sum&timezone=UTC",
+      "place": {
+        "name": "Le Havre",
+        "country": "France",
+        "latitude": 49.49346,
+        "longitude": 0.10785
+      },
+      "days": [
+        {
+          "date": "2023-11-01",
+          "gustMaxKmh": 88.2,
+          "windMaxKmh": 42.7,
+          "precipitationMm": 6.1
+        },
+        {
+          "date": "2023-11-02",
+          "gustMaxKmh": 126.7,
+          "windMaxKmh": 66.8,
+          "precipitationMm": 16.6
+        },
+        {
+          "date": "2023-11-03",
+          "gustMaxKmh": 61.9,
+          "windMaxKmh": 34.4,
+          "precipitationMm": 6.2
+        }
+      ],
+      "retrievedAt": "2026-12-03T22:09:31.252Z"
+    },
+    "sources": [
+      {
+        "check": "registry:claimant",
+        "source": "Praman Desk Sovereign Compliance & Spend Guard Miner",
+        "status": "answered",
+        "said": "Praman Desk Sovereign Compliance & Spend Guard Miner: Aurubis AG is active (5299005SHIN9ZK7GW242)."
+      },
+      {
+        "check": "registry:claimant",
+        "source": "DataWire Corporate Registry Lookup",
+        "status": "answered",
+        "said": "DataWire Corporate Registry Lookup: Aurubis AG is active (HRB 1775)."
+      },
+      {
+        "check": "sanctions:claimant",
+        "source": "TxLens",
+        "status": "answered",
+        "said": "TxLens: no match for Aurubis AG."
+      },
+      {
+        "check": "sanctions:claimant",
+        "source": "VeriReceipt Deterministic Oracle",
+        "status": "answered",
+        "said": "VeriReceipt Deterministic Oracle: no match for Aurubis AG on OFAC SDN, OFAC SDN aliases, UN Consolidated, OFAC Consolidated (non-SDN), OFAC Consolidated (non-SDN) aliases, EU Consolidated (FSF)."
+      },
+      {
+        "check": "sanctions:claimant",
+        "source": "OFAC SDN list",
+        "status": "answered",
+        "said": "No entry for Aurubis AG on OFAC's SDN list."
+      },
+      {
+        "check": "sanctions:vessel",
+        "source": "TxLens",
+        "status": "answered",
+        "said": "TxLens: no match for CMA CGM JACQUES SAADE."
+      },
+      {
+        "check": "sanctions:vessel",
+        "source": "VeriReceipt Deterministic Oracle",
+        "status": "answered",
+        "said": "VeriReceipt Deterministic Oracle: no match for CMA CGM JACQUES SAADE on OFAC SDN, OFAC SDN aliases, UN Consolidated, OFAC Consolidated (non-SDN), OFAC Consolidated (non-SDN) aliases, EU Consolidated (FSF)."
+      },
+      {
+        "check": "sanctions:vessel",
+        "source": "OFAC SDN list",
+        "status": "answered",
+        "said": "No entry for CMA CGM JACQUES SAADE (IMO9839131) on OFAC's SDN list."
+      },
+      {
+        "check": "weather:loss",
+        "source": "Praman Desk Sovereign Compliance & Spend Guard Miner",
+        "status": "answered",
+        "said": "Praman Desk Sovereign Compliance & Spend Guard Miner: Le Havre, France on 2023-11-02, recorded high 12.8°C, low 8.7°C, precipitation 17.6 mm, 17.6 mm of rain."
+      },
+      {
+        "check": "document:document",
+        "source": "Wayback Availability",
+        "status": "unreadable",
+        "said": "Wayback Availability gave no verdict on SR-LEH-23-1187."
+      },
+      {
+        "check": "fraud:claim",
+        "source": "TxLens",
+        "status": "answered",
+        "said": "TxLens: LIKELY_FRAUD."
+      }
+    ],
+    "letterAlone": "Read alone, the letter states a heavy weather loss of $412,000 on CMA CGM JACQUES SAADE, which the policy's perils would cover."
+  },
+  "memo": {
+    "value": {
+      "headline": "Pay USD 402,000 because the claim is covered and no finding blocks payment.",
+      "nextSteps": [
+        "Pay USD 402,000.",
+        "Apply the USD 10,000 deductible to the USD 412,000 claim.",
+        "Close the payment decision as paid."
+      ],
+      "reasons": [],
+      "stillMissing": [
+        "It is still unknown whether survey report SR-LEH-23-1187 is authentic, because Wayback Availability gave no verdict on SR-LEH-23-1187."
+      ],
+      "whatTheInvestigationShowed": "Read alone, the letter states a heavy weather loss of $412,000 on CMA CGM JACQUES SAADE, which the policy's perils would cover. The answers confirmed that Aurubis AG is active, that there were no sanctions matches for Aurubis AG or CMA CGM JACQUES SAADE, and that gale force or higher gusts were recorded at Le Havre, France from 2023-11-01 to 2023-11-03. Open-Meteo historical weather (ERA5 reanalysis) recorded a maximum gust of 126.7 km/h on 2023-11-02."
+    },
+    "id": "gen-1796335798-VvjdL6N6peusEJRlBTyj",
+    "model": "tencent/hy4",
+    "provider": "Tencent",
+    "rejected": [],
+    "attempts": 1,
+    "latencyMs": 3458,
+    "usage": {
+      "promptTokens": 2196,
+      "completionTokens": 257,
+      "costUsd": 0.0012371105
+    }
+  }
+}

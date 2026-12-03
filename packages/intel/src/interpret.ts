@@ -8,6 +8,7 @@ import type { Delivery } from './telegraph/client.js';
 // The field each check's decision rests on; sources are compared on it.
 export const KEY_FIELD: Record<CheckKind, string> = {
   registry: 'active', sanctions: 'matched', vat: 'valid', identity: 'domain', mail: 'lookup_ok', document: 'verdict', vessel: 'latitude',
+  weather: 'precipitation_mm', fraud: 'verdict',
 };
 
 const asBool = (v: unknown): boolean | null => (typeof v === 'boolean' ? v : null);
@@ -18,7 +19,7 @@ const normalizeId = (id: string) => id.toUpperCase().replace(/[^A-Z0-9]/g, '');
 
 function subjectName(check: CheckRequest): string {
   const s = check.subject;
-  return s.kind === 'entity' || s.kind === 'vessel' ? s.name : s.kind === 'domain' ? s.domain : s.reference;
+  return s.kind === 'entity' || s.kind === 'vessel' || s.kind === 'place' ? s.name : s.kind === 'domain' ? s.domain : s.reference;
 }
 
 export function interpret(check: CheckRequest, delivery: Delivery): SourceAnswer {
@@ -85,6 +86,21 @@ export function interpret(check: CheckRequest, delivery: Delivery): SourceAnswer
       return fields.latitude === null || fields.longitude === null
         ? source('unreadable', fields, `${name} returned no position for ${asked}.`)
         : source('answered', fields, `${name}: ${asked} at ${fields.latitude}, ${fields.longitude}${fields.observed_at ? ` (${fields.observed_at})` : ''}.`);
+    }
+    case 'weather': {
+      const date = asString(read('date'));
+      const location = asString(read('location'));
+      const fields = { date, location, precipitation_mm: asNumber(read('precipitation_mm')), temp_max_c: asNumber(read('temp_max_c')), condition: asString(read('condition')) };
+      const town = (check.params.location ?? asked).split(',')[0]!.trim().toLowerCase();
+      if (date && date !== check.params.date) return source('wrong_entity', fields, `${name} reported the weather on ${date}, not ${check.params.date}.`);
+      if (location && !location.toLowerCase().includes(town)) return source('wrong_entity', fields, `${name} reported the weather at ${location}, not ${asked}.`);
+      if (fields.precipitation_mm === null && !fields.condition) return source('unreadable', fields, `${name} gave no weather for ${asked}.`);
+      return source('answered', fields, `${name}: ${asked} on ${check.params.date}, ${fields.condition ?? 'condition not given'}${fields.precipitation_mm !== null && !fields.condition?.includes('mm') ? `, ${fields.precipitation_mm} mm of rain` : ''}.`);
+    }
+    case 'fraud': {
+      const verdict = asString(read('verdict'));
+      const fields = { verdict, risk_score: asNumber(read('risk_score')), signals: Array.isArray(result.signals) ? result.signals.map(String).slice(0, 5) : [], summary: asString(read('summary')) };
+      return verdict ? source('answered', fields, `${name}: ${verdict}${fields.risk_score !== null ? ` (risk ${fields.risk_score})` : ''}.`) : source('unreadable', fields, `${name} gave no fraud verdict.`);
     }
   }
 }

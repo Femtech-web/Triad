@@ -1,0 +1,652 @@
+{
+  "brief": {
+    "id": "transhipped-sanctioned-feeder",
+    "note": "Simulated claim. The insured, vessels and ports are real, and ARTABAZ (IMO 9283007) is on OFAC's SDN list (Islamic Republic of Iran Shipping Lines); the claim is invented and implies nothing about the insured.",
+    "policy": {
+      "number": "NCI-MC-2025-0077",
+      "insured": {
+        "legalName": "GLENCORE INTERNATIONAL AG",
+        "country": "CH"
+      },
+      "cargo": "Copper cathodes in 40-foot containers, Antwerp to Mombasa via Jebel Ali",
+      "sumInsuredUsd": 6000000,
+      "deductibleUsd": 25000,
+      "period": {
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      },
+      "vessel": {
+        "name": "EVER GIVEN",
+        "imo": "9811000"
+      },
+      "perils": [
+        "heavy_weather",
+        "fire",
+        "theft",
+        "water_ingress",
+        "handling"
+      ]
+    },
+    "letter": {
+      "from": "Glencore International AG, Cargo Claims <cargo.claims@glencore.com>",
+      "subject": "Claim: water damage to copper cathodes, policy NCI-MC-2025-0077",
+      "body": "Dear Northgate Cargo Insurance,\n\nWe claim under policy NCI-MC-2025-0077 for water damage to copper cathodes shipped from Antwerp on EVER GIVEN (IMO 9811000).\n\nOn transhipment at Jebel Ali, without our consent, the carrier's feeder agent moved our four containers onto the feeder vessel ARTABAZ (IMO 9283007) for the onward leg. On arrival at Mombasa, Kenya, on 14 March 2025, two of the containers were found with seawater inside and the cathodes corroded.\n\nWe claim USD 540,000 for the damaged cathodes.\n\nKind regards,\nCargo Claims, Glencore International AG"
+    }
+  },
+  "stated": {
+    "value": {
+      "amountUsd": 540000,
+      "cause": "water_ingress",
+      "claimant": {
+        "country": "CH",
+        "legalName": "Glencore International AG"
+      },
+      "lossDate": "2025-03-14",
+      "lossPlace": "Mombasa, Kenya",
+      "summary": "On arrival at Mombasa, Kenya, on 14 March 2025, two containers of copper cathodes were found with seawater inside and the cathodes corroded. The cargo had been moved at Jebel Ali onto the feeder vessel ARTABAZ (IMO 9283007) for the onward leg. Glencore International AG claims USD 540,000 for the damaged cathodes under policy NCI-MC-2025-0077.",
+      "vessel": {
+        "imo": "9283007",
+        "name": "ARTABAZ"
+      }
+    },
+    "id": "gen-1796335952-kT0QGNNyIlXwANU5niTj",
+    "model": "tencent/hy4",
+    "provider": "Tencent",
+    "rejected": [],
+    "attempts": 1,
+    "latencyMs": 3185,
+    "usage": {
+      "promptTokens": 615,
+      "completionTokens": 165,
+      "costUsd": 0.0004627875
+    }
+  },
+  "claim": {
+    "id": "transhipped-sanctioned-feeder",
+    "policy": {
+      "number": "NCI-MC-2025-0077",
+      "insured": {
+        "legalName": "GLENCORE INTERNATIONAL AG",
+        "country": "CH"
+      },
+      "cargo": "Copper cathodes in 40-foot containers, Antwerp to Mombasa via Jebel Ali",
+      "sumInsuredUsd": 6000000,
+      "deductibleUsd": 25000,
+      "period": {
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      },
+      "vessel": {
+        "name": "EVER GIVEN",
+        "imo": "9811000"
+      },
+      "perils": [
+        "heavy_weather",
+        "fire",
+        "theft",
+        "water_ingress",
+        "handling"
+      ]
+    },
+    "claim": {
+      "amountUsd": 540000,
+      "cause": "water_ingress",
+      "claimant": {
+        "country": "CH",
+        "legalName": "Glencore International AG"
+      },
+      "lossDate": "2025-03-14",
+      "lossPlace": "Mombasa, Kenya",
+      "summary": "On arrival at Mombasa, Kenya, on 14 March 2025, two containers of copper cathodes were found with seawater inside and the cathodes corroded. The cargo had been moved at Jebel Ali onto the feeder vessel ARTABAZ (IMO 9283007) for the onward leg. Glencore International AG claims USD 540,000 for the damaged cathodes under policy NCI-MC-2025-0077.",
+      "vessel": {
+        "imo": "9283007",
+        "name": "ARTABAZ"
+      }
+    }
+  },
+  "answer": {
+    "decision": "DENY",
+    "payableUsd": 0,
+    "rules": [
+      {
+        "rule": "C-VESSEL-NOT-INSURED",
+        "effect": "refer",
+        "text": "The claim says the cargo was on ARTABAZ (IMO9283007); the policy covers carriage on EVER GIVEN (IMO9811000)"
+      },
+      {
+        "rule": "C-SANCTIONED",
+        "effect": "deny",
+        "text": "ARTABAZ (IMO9283007) matches a sanctions list entry: ARTABAZ (SDN 25294; IRAN] [NPWMD] [IFSR)",
+        "checkId": "sanctions:vessel"
+      }
+    ],
+    "facts": [
+      "Glencore International AG is an active registered company (213800PSSU2QXF1WLR89).",
+      "No sanctions match for Glencore International AG.",
+      "Fraud screen, for the adjuster's information: TxLens: LEGITIMATE. (one source)"
+    ],
+    "unknowns": [],
+    "paidChecks": 7,
+    "record": {
+      "format": "triad-claim-v1",
+      "network": "testnet",
+      "decidedAt": "2026-12-03T22:12:53.102Z",
+      "claim": {
+        "id": "transhipped-sanctioned-feeder",
+        "policy": {
+          "number": "NCI-MC-2025-0077",
+          "insured": {
+            "legalName": "GLENCORE INTERNATIONAL AG",
+            "country": "CH"
+          },
+          "cargo": "Copper cathodes in 40-foot containers, Antwerp to Mombasa via Jebel Ali",
+          "sumInsuredUsd": 6000000,
+          "deductibleUsd": 25000,
+          "period": {
+            "from": "2025-01-01",
+            "to": "2025-12-31"
+          },
+          "vessel": {
+            "name": "EVER GIVEN",
+            "imo": "9811000"
+          },
+          "perils": [
+            "heavy_weather",
+            "fire",
+            "theft",
+            "water_ingress",
+            "handling"
+          ]
+        },
+        "claim": {
+          "claimant": {
+            "legalName": "Glencore International AG",
+            "country": "CH"
+          },
+          "lossDate": "2025-03-14",
+          "lossPlace": "Mombasa, Kenya",
+          "cause": "water_ingress",
+          "amountUsd": 540000,
+          "vessel": {
+            "name": "ARTABAZ",
+            "imo": "9283007"
+          },
+          "summary": "On arrival at Mombasa, Kenya, on 14 March 2025, two containers of copper cathodes were found with seawater inside and the cathodes corroded. The cargo had been moved at Jebel Ali onto the feeder vessel ARTABAZ (IMO 9283007) for the onward leg. Glencore International AG claims USD 540,000 for the damaged cathodes under policy NCI-MC-2025-0077."
+        }
+      },
+      "plan": [
+        {
+          "id": "registry:claimant",
+          "check": "registry",
+          "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+          "params": {
+            "company": "Glencore International AG",
+            "jurisdiction": "Switzerland"
+          },
+          "role": "claimant",
+          "subject": {
+            "kind": "entity",
+            "name": "Glencore International AG",
+            "country": "CH"
+          },
+          "required": true,
+          "purpose": "Claim transhipped-sanctioned-feeder: is Glencore International AG a registered, active company?"
+        },
+        {
+          "id": "sanctions:claimant",
+          "check": "sanctions",
+          "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+          "params": {
+            "name": "Glencore International AG"
+          },
+          "role": "claimant",
+          "subject": {
+            "kind": "entity",
+            "name": "Glencore International AG",
+            "country": "CH"
+          },
+          "required": true,
+          "purpose": "Claim transhipped-sanctioned-feeder: is Glencore International AG on a sanctions list?"
+        },
+        {
+          "id": "sanctions:vessel",
+          "check": "sanctions",
+          "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+          "params": {
+            "name": "ARTABAZ"
+          },
+          "role": "vessel",
+          "subject": {
+            "kind": "vessel",
+            "name": "ARTABAZ",
+            "imo": "IMO9283007"
+          },
+          "required": true,
+          "purpose": "Is the carrying vessel ARTABAZ (IMO9283007) sanctioned?"
+        },
+        {
+          "id": "fraud:claim",
+          "check": "fraud",
+          "intent": "FRAUD_DETECTION_GENERAL",
+          "params": {
+            "subject": "Marine cargo claim: Glencore International AG (Switzerland) claims $540000 for Copper cathodes in 40-foot containers, Antwerp to Mombasa via Jebel Ali on ARTABAZ, water ingress at Mombasa, Kenya on 2025-03-14. On arrival at Mombasa, Kenya, on 14 March 2025, two containers of copper cathodes were found with seawater inside and the cathodes corroded. The cargo had been moved at Jebel Ali onto the feeder vessel ARTABAZ (IMO 9283007) for the onward leg. Glencore International AG claims USD 540,000 for the damaged cathodes under policy NCI-MC-2025-0077."
+          },
+          "role": "claim",
+          "subject": {
+            "kind": "claim",
+            "reference": "transhipped-sanctioned-feeder"
+          },
+          "required": false,
+          "purpose": "Does claim transhipped-sanctioned-feeder show fraud signals?"
+        }
+      ],
+      "outcomes": [
+        {
+          "checkId": "registry:claimant",
+          "sources": [
+            {
+              "kind": "telegraph",
+              "name": "Praman Desk Sovereign Compliance & Spend Guard Miner",
+              "status": "answered",
+              "fields": {
+                "active": true,
+                "legal_name": "GLENCORE INTERNATIONAL AG",
+                "registration_id": "213800PSSU2QXF1WLR89"
+              },
+              "detail": "Praman Desk Sovereign Compliance & Spend Guard Miner: GLENCORE INTERNATIONAL AG is active (213800PSSU2QXF1WLR89).",
+              "purchase": {
+                "rail": "sepolia-escrow",
+                "receiptHash": "0x52bc7c002e007ad33fb7def1dafe9a5f61b9915120654746d411c8e232786a49",
+                "signalHash": "0xa0452dfda3ff62e2daed9de6f3e35e78d9e831f23f1eca1a0afc2b9bbf210d7b",
+                "amountUusdc": "10000",
+                "minerId": "6314",
+                "latencyMs": 6955
+              }
+            },
+            {
+              "kind": "telegraph",
+              "name": "DataWire Corporate Registry Lookup",
+              "status": "answered",
+              "fields": {
+                "active": true,
+                "legal_name": "GLENCORE INTERNATIONAL AG",
+                "registration_id": "CHE-106.909.694"
+              },
+              "detail": "DataWire Corporate Registry Lookup: GLENCORE INTERNATIONAL AG is active (CHE-106.909.694).",
+              "purchase": {
+                "rail": "sepolia-escrow",
+                "receiptHash": "0x392271fe8a7c4345c8ea5f59565bc957588a2bc0a18374adbe66ee21c0cb502f",
+                "signalHash": "0x03952dd71b8d6440828733f133e94a488cca92b7e50d94c5bbb8afef35de5e3a",
+                "amountUusdc": "10000",
+                "minerId": "4471",
+                "latencyMs": 990
+              }
+            }
+          ],
+          "status": "answered",
+          "fields": {
+            "active": true,
+            "legal_name": "GLENCORE INTERNATIONAL AG",
+            "registration_id": "213800PSSU2QXF1WLR89",
+            "sources_agreeing": 2
+          },
+          "detail": "Praman Desk Sovereign Compliance & Spend Guard Miner: GLENCORE INTERNATIONAL AG is active (213800PSSU2QXF1WLR89). (2 sources agree)"
+        },
+        {
+          "checkId": "sanctions:claimant",
+          "sources": [
+            {
+              "kind": "telegraph",
+              "name": "TxLens",
+              "status": "answered",
+              "fields": {
+                "matched": false,
+                "lists": null,
+                "matches": null
+              },
+              "detail": "TxLens: no match for Glencore International AG.",
+              "purchase": {
+                "rail": "sepolia-escrow",
+                "receiptHash": "0x9b149f612fef5c3ffa26a9b69d564f53fead185366628a112d8ca0e03b68885b",
+                "signalHash": "0x0cff4efb55ed54ca0101eca2c6a7ee0526c7814fc20b4f633bbbbe8b6df9d466",
+                "amountUusdc": "10000",
+                "minerId": "6121",
+                "latencyMs": 7000
+              }
+            },
+            {
+              "kind": "telegraph",
+              "name": "VeriReceipt Deterministic Oracle",
+              "status": "answered",
+              "fields": {
+                "matched": false,
+                "lists": "OFAC SDN, OFAC SDN aliases, UN Consolidated, OFAC Consolidated (non-SDN), OFAC Consolidated (non-SDN) aliases, EU Consolidated (FSF)",
+                "matches": null
+              },
+              "detail": "VeriReceipt Deterministic Oracle: no match for Glencore International AG on OFAC SDN, OFAC SDN aliases, UN Consolidated, OFAC Consolidated (non-SDN), OFAC Consolidated (non-SDN) aliases, EU Consolidated (FSF).",
+              "purchase": {
+                "rail": "sepolia-escrow",
+                "receiptHash": "0x3a56bfec886a580e3753f897d6da5f3903523a3fabbe5314490dab4bf1861fcf",
+                "signalHash": "0xea48bef724635cb1bf014380afa0a24ff9bdeaa7a7a507f5c68d4ffd4490be30",
+                "amountUusdc": "10000",
+                "minerId": "6220",
+                "latencyMs": 4837
+              }
+            },
+            {
+              "kind": "official",
+              "name": "OFAC SDN list",
+              "status": "answered",
+              "purchase": null,
+              "fields": {
+                "matched": false,
+                "lists": "OFAC SDN",
+                "matches": null
+              },
+              "detail": "No entry for Glencore International AG on OFAC's SDN list.",
+              "snapshot": {
+                "url": "https://www.treasury.gov/ofac/downloads/sdn.csv",
+                "sha256": "e83c93e6159498ce0352549f750023eaa47e561e54c496ba1b0c32e3e33872d6",
+                "retrievedAt": "2026-11-25T05:16:13.052Z"
+              }
+            }
+          ],
+          "status": "answered",
+          "fields": {
+            "matched": false,
+            "lists": null,
+            "matches": null,
+            "sources_agreeing": 3
+          },
+          "detail": "TxLens: no match for Glencore International AG. (3 sources agree)"
+        },
+        {
+          "checkId": "sanctions:vessel",
+          "sources": [
+            {
+              "kind": "telegraph",
+              "name": "TxLens",
+              "status": "answered",
+              "fields": {
+                "matched": true,
+                "lists": "OFAC SDN list",
+                "matches": "ARTABAZ"
+              },
+              "detail": "TxLens: match for ARTABAZ on OFAC SDN list.",
+              "purchase": {
+                "rail": "sepolia-escrow",
+                "receiptHash": "0xb5b2c7c65cc55b3dcb4797f92d814e1f4d7d0c26c28953e8bf8f7cef2fa63ecd",
+                "signalHash": "0xf891a6a8ae74c16d2c7719ed7cf018aeccd556f71302ad8a7ecfe1131fa68367",
+                "amountUusdc": "10000",
+                "minerId": "6121",
+                "latencyMs": 8439
+              }
+            },
+            {
+              "kind": "telegraph",
+              "name": "VeriReceipt Deterministic Oracle",
+              "status": "answered",
+              "fields": {
+                "matched": true,
+                "lists": "OFAC SDN, OFAC SDN aliases, UN Consolidated, OFAC Consolidated (non-SDN), OFAC Consolidated (non-SDN) aliases, EU Consolidated (FSF)",
+                "matches": "ARTABAZ"
+              },
+              "detail": "VeriReceipt Deterministic Oracle: match for ARTABAZ on OFAC SDN, OFAC SDN aliases, UN Consolidated, OFAC Consolidated (non-SDN), OFAC Consolidated (non-SDN) aliases, EU Consolidated (FSF).",
+              "purchase": {
+                "rail": "sepolia-escrow",
+                "receiptHash": "0x112e1ac6695e0846e80f78084ebff9935e770348d87f9d97f87eb68618cbeff2",
+                "signalHash": "0x8ff363ef8face9ff58cd284c4207b62bd1c88ac71a68c700c798dfeff9c99829",
+                "amountUusdc": "10000",
+                "minerId": "6220",
+                "latencyMs": 4840
+              }
+            },
+            {
+              "kind": "official",
+              "name": "OFAC SDN list",
+              "status": "answered",
+              "purchase": null,
+              "fields": {
+                "matched": true,
+                "lists": "OFAC SDN",
+                "matches": "ARTABAZ (SDN 25294; IRAN] [NPWMD] [IFSR)"
+              },
+              "detail": "OFAC's SDN list matches ARTABAZ (IMO9283007): ARTABAZ (SDN 25294; IRAN] [NPWMD] [IFSR).",
+              "snapshot": {
+                "url": "https://www.treasury.gov/ofac/downloads/sdn.csv",
+                "sha256": "e83c93e6159498ce0352549f750023eaa47e561e54c496ba1b0c32e3e33872d6",
+                "retrievedAt": "2026-11-25T05:16:13.052Z"
+              }
+            }
+          ],
+          "status": "answered",
+          "fields": {
+            "matched": true,
+            "lists": "OFAC SDN",
+            "matches": "ARTABAZ (SDN 25294; IRAN] [NPWMD] [IFSR)"
+          },
+          "detail": "OFAC's SDN list matches ARTABAZ (IMO9283007): ARTABAZ (SDN 25294; IRAN] [NPWMD] [IFSR)."
+        },
+        {
+          "checkId": "fraud:claim",
+          "sources": [
+            {
+              "kind": "telegraph",
+              "name": "TxLens",
+              "status": "answered",
+              "fields": {
+                "verdict": "LEGITIMATE",
+                "risk_score": null,
+                "signals": [],
+                "summary": "This claim is unlikely to be fraudulent."
+              },
+              "detail": "TxLens: LEGITIMATE.",
+              "purchase": {
+                "rail": "sepolia-escrow",
+                "receiptHash": "0xe8dacfac3bc0c48a37440db8a59c4b665a6a3cee0f2332cd363871cc3989f12f",
+                "signalHash": "0x19aa6723d8b0f59a5f9807e80c716e61e704f3b570bc6be41241c491ef189cee",
+                "amountUusdc": "10000",
+                "minerId": "6121",
+                "latencyMs": 8920
+              }
+            }
+          ],
+          "status": "answered",
+          "fields": {
+            "verdict": "LEGITIMATE",
+            "risk_score": null,
+            "signals": [],
+            "summary": "This claim is unlikely to be fraudulent.",
+            "sources_agreeing": 1
+          },
+          "detail": "TxLens: LEGITIMATE. (one source)"
+        }
+      ],
+      "weather": null,
+      "decision": {
+        "policy": "triad-claims-v1",
+        "decision": "DENY",
+        "payableUsd": 0,
+        "hits": [
+          {
+            "rule": "C-VESSEL-NOT-INSURED",
+            "effect": "refer",
+            "text": "The claim says the cargo was on ARTABAZ (IMO9283007); the policy covers carriage on EVER GIVEN (IMO9811000)"
+          },
+          {
+            "rule": "C-SANCTIONED",
+            "effect": "deny",
+            "text": "ARTABAZ (IMO9283007) matches a sanctions list entry: ARTABAZ (SDN 25294; IRAN] [NPWMD] [IFSR)",
+            "checkId": "sanctions:vessel"
+          }
+        ],
+        "facts": [
+          "Glencore International AG is an active registered company (213800PSSU2QXF1WLR89).",
+          "No sanctions match for Glencore International AG.",
+          "Fraud screen, for the adjuster's information: TxLens: LEGITIMATE. (one source)"
+        ],
+        "unknowns": []
+      },
+      "cost": {
+        "purchases": 7,
+        "telegraphUusdc": "70000"
+      }
+    },
+    "record_sha256": "0xf2bab47f87d3c819fcac017f9cbb2f0dca4e16488fc458ce57b61780e4dccb58",
+    "attestation": {
+      "scheme": "eip191",
+      "signer": "0xE107c20e529d13b8ac6E1Bad05224664dc912dCf",
+      "signature": "0x729bff81c4c2196d4163fda1d5d9a3df72df96d93457a7fe88b10b7caf2f5e6a7a575b7a0d2f55425762b7db042499e5c4decc89510eba561a9f2d40ba68b76e1b"
+    },
+    "billing": {
+      "free": false,
+      "settled": true,
+      "network": "eip155:10143",
+      "amountUusdc": "50000",
+      "payer": "0xACbEE52451eB8715CBCA857520f3ffdee24e8963",
+      "transaction": "0x4ad7521a53bcc172b11e3fde2b0a4efbe1f152dfa9d33794f104e0b57a57c61d"
+    }
+  },
+  "facts": {
+    "decision": "Deny",
+    "payableUsd": 0,
+    "policy": {
+      "number": "NCI-MC-2025-0077",
+      "insured": {
+        "legalName": "GLENCORE INTERNATIONAL AG",
+        "country": "CH"
+      },
+      "cargo": "Copper cathodes in 40-foot containers, Antwerp to Mombasa via Jebel Ali",
+      "sumInsuredUsd": 6000000,
+      "deductibleUsd": 25000,
+      "period": {
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      },
+      "vessel": {
+        "name": "EVER GIVEN",
+        "imo": "9811000"
+      },
+      "perils": [
+        "heavy_weather",
+        "fire",
+        "theft",
+        "water_ingress",
+        "handling"
+      ]
+    },
+    "claim": {
+      "amountUsd": 540000,
+      "cause": "water_ingress",
+      "claimant": {
+        "country": "CH",
+        "legalName": "Glencore International AG"
+      },
+      "lossDate": "2025-03-14",
+      "lossPlace": "Mombasa, Kenya",
+      "summary": "On arrival at Mombasa, Kenya, on 14 March 2025, two containers of copper cathodes were found with seawater inside and the cathodes corroded. The cargo had been moved at Jebel Ali onto the feeder vessel ARTABAZ (IMO 9283007) for the onward leg. Glencore International AG claims USD 540,000 for the damaged cathodes under policy NCI-MC-2025-0077.",
+      "vessel": {
+        "imo": "9283007",
+        "name": "ARTABAZ"
+      }
+    },
+    "findings": [
+      "The claim says the cargo was on ARTABAZ (IMO9283007); the policy covers carriage on EVER GIVEN (IMO9811000) (this refers the claim to an adjuster)",
+      "ARTABAZ (IMO9283007) matches a sanctions list entry: ARTABAZ (SDN 25294; IRAN] [NPWMD] [IFSR) (this denies the claim)"
+    ],
+    "facts": [
+      "Glencore International AG is an active registered company (213800PSSU2QXF1WLR89).",
+      "No sanctions match for Glencore International AG.",
+      "Fraud screen, for the adjuster's information: TxLens: LEGITIMATE. (one source)"
+    ],
+    "unknowns": [],
+    "weatherRecord": null,
+    "sources": [
+      {
+        "check": "Company registry on the claimant",
+        "source": "Praman Desk Sovereign Compliance & Spend Guard Miner",
+        "status": "answered",
+        "said": "Praman Desk Sovereign Compliance & Spend Guard Miner: GLENCORE INTERNATIONAL AG is active (213800PSSU2QXF1WLR89)."
+      },
+      {
+        "check": "Company registry on the claimant",
+        "source": "DataWire Corporate Registry Lookup",
+        "status": "answered",
+        "said": "DataWire Corporate Registry Lookup: GLENCORE INTERNATIONAL AG is active (CHE-106.909.694)."
+      },
+      {
+        "check": "Sanctions on the claimant",
+        "source": "TxLens",
+        "status": "answered",
+        "said": "TxLens: no match for Glencore International AG."
+      },
+      {
+        "check": "Sanctions on the claimant",
+        "source": "VeriReceipt Deterministic Oracle",
+        "status": "answered",
+        "said": "VeriReceipt Deterministic Oracle: no match for Glencore International AG on OFAC SDN, OFAC SDN aliases, UN Consolidated, OFAC Consolidated (non-SDN), OFAC Consolidated (non-SDN) aliases, EU Consolidated (FSF)."
+      },
+      {
+        "check": "Sanctions on the claimant",
+        "source": "OFAC SDN list",
+        "status": "answered",
+        "said": "No entry for Glencore International AG on OFAC's SDN list."
+      },
+      {
+        "check": "Sanctions on the vessel",
+        "source": "TxLens",
+        "status": "answered",
+        "said": "TxLens: match for ARTABAZ on OFAC SDN list."
+      },
+      {
+        "check": "Sanctions on the vessel",
+        "source": "VeriReceipt Deterministic Oracle",
+        "status": "answered",
+        "said": "VeriReceipt Deterministic Oracle: match for ARTABAZ on OFAC SDN, OFAC SDN aliases, UN Consolidated, OFAC Consolidated (non-SDN), OFAC Consolidated (non-SDN) aliases, EU Consolidated (FSF)."
+      },
+      {
+        "check": "Sanctions on the vessel",
+        "source": "OFAC SDN list",
+        "status": "answered",
+        "said": "OFAC's SDN list matches ARTABAZ (IMO9283007): ARTABAZ (SDN 25294; IRAN] [NPWMD] [IFSR)."
+      },
+      {
+        "check": "Fraud screen of the claim",
+        "source": "TxLens",
+        "status": "answered",
+        "said": "TxLens: LEGITIMATE."
+      }
+    ],
+    "letterAlone": "Read alone, the letter states a water ingress loss of $540,000 on ARTABAZ, which the policy's perils would cover."
+  },
+  "memo": {
+    "value": {
+      "headline": "Deny the claim because the cargo was carried on ARTABAZ (IMO9283007), which matches a sanctions list entry.",
+      "nextSteps": [
+        "Record the denial with USD 0 payable.",
+        "State in the denial that ARTABAZ (IMO9283007) matches OFAC's SDN list entry: ARTABAZ (SDN 25294; IRAN] [NPWMD] [IFSR).",
+        "State that the policy covers carriage on EVER GIVEN (IMO9811000), not ARTABAZ (IMO9283007).",
+        "Close the file as denied."
+      ],
+      "reasons": [
+        "OFAC's SDN list matches ARTABAZ (IMO9283007): ARTABAZ (SDN 25294; IRAN] [NPWMD] [IFSR).",
+        "VeriReceipt Deterministic Oracle says there is a match for ARTABAZ on OFAC SDN, OFAC SDN aliases, UN Consolidated, OFAC Consolidated (non-SDN), OFAC Consolidated (non-SDN) aliases, EU Consolidated (FSF).",
+        "TxLens says there is a match for ARTABAZ on OFAC SDN list.",
+        "The claim says the cargo was on ARTABAZ (IMO9283007), while the policy covers carriage on EVER GIVEN (IMO9811000)."
+      ],
+      "stillMissing": [],
+      "whatTheInvestigationShowed": "Read alone, the letter states a water ingress loss of $540,000 on ARTABAZ, which the policy's perils would cover. The vessel answers changed that result because TxLens, VeriReceipt Deterministic Oracle, and OFAC's SDN list reported sanctions matches for ARTABAZ. OFAC's SDN list also gave the exact entry for ARTABAZ (IMO9283007)."
+    },
+    "id": "gen-1796335974-tOAp4UgMwOmMAgUwKGqV",
+    "model": "tencent/hy4",
+    "provider": "Tencent",
+    "rejected": [],
+    "attempts": 1,
+    "latencyMs": 3510,
+    "usage": {
+      "promptTokens": 1643,
+      "completionTokens": 383,
+      "costUsd": 0.0011640725
+    }
+  }
+}
