@@ -6,7 +6,7 @@
 
 ### A release gate for physical commodity trades: a supplier payment or a cargo release moves only when the record, independent checks bought through Telegraph, and the previously trusted contact agree.
 
-[**Live app**](https://triad-five-steel.vercel.app) · [Check a payment](https://triad-five-steel.vercel.app/check) · [Judges, start here](#judges-start-here) · [Benchmark](benchmark/triad-v1) · [Design](docs/design.md) · [Evidence on record](docs/results)
+[**Live app**](https://triad-five-steel.vercel.app) · [**Demo video**](https://youtu.be/62q-ujSMN-8) · [Check a payment](https://triad-five-steel.vercel.app/check) · [Judges, start here](#judges-start-here) · [Benchmark](benchmark/triad-v1) · [Design](docs/design.md) · [Evidence on record](docs/results)
 
 ![Tests](https://img.shields.io/badge/tests-45%20passing-2e9e6b)
 ![Benchmark](https://img.shields.io/badge/attacks%20released-0%2F20%20vs%20baseline%2011%2F20-c0392b)
@@ -15,11 +15,15 @@
 
 **Telegraph Hackathon Season II:** Apps & Agents · Mission 08
 
+<a href="https://youtu.be/62q-ujSMN-8"><img src="https://img.youtube.com/vi/62q-ujSMN-8/maxresdefault.jpg" alt="Triad demo video" width="720"></a>
+
+[Watch the demo (2:58)](https://youtu.be/62q-ujSMN-8)
+
 </div>
 
 ## Judges, start here
 
-Three steps, no wallet, no login:
+The [demo video](https://youtu.be/62q-ujSMN-8) shows Triad in three minutes. To try it yourself, three steps, no wallet, no login:
 
 1. **Try it.** Open [`/check`](https://triad-five-steel.vercel.app/check), pick **Look-alike domain** and press **Check it**. Triad stops the payment from the email alone, without buying anything.
 2. **Check our claims from a fresh clone.** Nothing is bought and no keys are needed (Node 22.18+ or 24, and pnpm: `corepack enable` provides it):
