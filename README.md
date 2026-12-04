@@ -19,6 +19,16 @@
 
 ## Judges, start here
 
+Three steps, no wallet, no login:
+
+1. **Try it.** Open [`/check`](https://triad-five-steel.vercel.app/check), pick **Look-alike domain** and press **Check it**. Triad stops the payment from the email alone, without buying anything.
+2. **Check our claims from a fresh clone.** Nothing is bought and no keys are needed (Node 22.18+ or 24, and pnpm: `corepack enable` provides it):
+   ```sh
+   git clone https://github.com/Femtech-web/Triad && cd Triad && pnpm install && pnpm judge
+   ```
+   Usually in under 30 seconds, it re-hashes the 40 benchmark evidence files and re-runs the policy on each from the recorded Telegraph answers, recomputes the benchmark's score, reads every settlement on Triad's books back from Monad, Solana and Sepolia, runs a free check on the live app and verifies Triad's signature on it, and reads each use case's headline numbers from its record. Each line names its source. `--offline` skips the chains and the live app; `--tests` also runs the unit and contract tests.
+3. **See the use cases.** [`/docs/use-cases`](https://triad-five-steel.vercel.app/docs/use-cases): ten of Telegraph's use cases, each with the agent that runs it and its recorded run.
+
 Everything below is free, and needs no wallet or login. Networks: Ethereum Sepolia and Solana devnet, test USDC; agents can also pay on Monad testnet. Mainnet is one setting, with a preflight that checks every address on-chain: see [Mainnet readiness](#mainnet-readiness).
 
 | What | Run it | Check it | Inspect the request and payment | Break it | Reproduce it |
@@ -495,6 +505,7 @@ Node 22 and pnpm 10.
 
 ```sh
 pnpm install
+pnpm judge                      # check the recorded claims against the files, the chains and the live app
 pnpm check                      # typecheck and test every package
 pnpm web                        # sync the public record into the app and start it on :3000
 (cd contracts/evm && forge test)

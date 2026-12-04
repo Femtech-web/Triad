@@ -96,13 +96,15 @@ function planted(book: Entry[]): Entry[] {
   ];
 }
 
+// Public RPCs are load-balanced and some stop indexing transactions after a few days, so "not found" must hold on
+// every attempt, across two providers on Sepolia.
+const EVM_RPCS = { sepolia: [rails.evm.rpc, 'https://sepolia.gateway.tenderly.co'], 'monad-testnet': [MONAD.rpc] } as const;
 async function readEvm(e: Entry): Promise<ChainRead> {
-  const client = createPublicClient({ transport: http(e.chain === 'sepolia' ? rails.evm.rpc : MONAD.rpc) });
-  // Public RPCs are load-balanced and sometimes miss a transaction they hold, so "not found" must hold on every attempt.
+  const clients = EVM_RPCS[e.chain as keyof typeof EVM_RPCS].map((url) => createPublicClient({ transport: http(url) }));
   let receipt = null;
   for (let attempt = 0; attempt < 4 && !receipt; attempt++) {
     if (attempt) await new Promise((r) => setTimeout(r, 1500 * attempt));
-    receipt = await client.getTransactionReceipt({ hash: e.transaction as Hex }).catch(() => null);
+    receipt = await clients[attempt % clients.length]!.getTransactionReceipt({ hash: e.transaction as Hex }).catch(() => null);
   }
   if (!receipt) return { found: false, succeeded: false, transfers: [], evidenceSeen: null, fee: null, gasUsed: null, detail: `No transaction ${e.transaction.slice(0, 12)}… on ${e.chain}.` };
   const transfers = parseEventLogs({ abi: transferAbi, logs: receipt.logs, eventName: 'Transfer' }).map((l) => ({ token: l.address, to: l.args.to, amount: l.args.value }));
@@ -155,8 +157,10 @@ async function loadOperator() {
   if (((await lstat(path)).mode & 0o077) !== 0) throw new Error('solana-operator.json must be readable only by its owner.');
   return createKeyPairSignerFromBytes(new Uint8Array(JSON.parse(await readFile(path, 'utf8')) as number[]));
 }
+const DRY = process.argv.includes('--dry');
 const calls = 60;
-const telegraph = createX402SolanaTelegraphClient({
+// A dry run reads the chains and buys nothing, so it needs no key: anyone can run it from a fresh clone.
+const telegraph = DRY ? null : createX402SolanaTelegraphClient({
   signer: await loadOperator(), rpcUrl: releaseRails('testnet').solana.rpc, maxTotalUusdc: BigInt(calls) * TELEGRAPH_TESTNET.maxCallUusdc,
 });
 const field = (d: Delivery, k: string) => {
@@ -164,10 +168,9 @@ const field = (d: Delivery, k: string) => {
   const v = d.body.result?.[k];
   return (status === undefined || status === 'ok') && (typeof v === 'string' || typeof v === 'number') ? String(v) : null;
 };
-const DRY = process.argv.includes('--dry');
 async function ask(intent: string, params: Record<string, string>, minerId?: string): Promise<{ delivery: Delivery | null; reason?: string }> {
   if (DRY) return { delivery: null, reason: 'dry run' };
-  const r = await telegraph.ask(intent, params, { ...(minerId ? { minerId } : {}), signal: AbortSignal.timeout(90_000) });
+  const r = await telegraph!.ask(intent, params, { ...(minerId ? { minerId } : {}), signal: AbortSignal.timeout(90_000) });
   return r.status === 'delivered' ? { delivery: r.delivery } : { delivery: null, reason: r.reason };
 }
 async function lookup(e: Entry): Promise<Lookup> {
@@ -334,7 +337,7 @@ if (process.argv[2] === '--partners') {
     quote('GAS_PRICE_GENERAL', { chain: 'ethereum' }, 'gas_price_gwei'), quote('GAS_PRICE_GENERAL', { chain: 'base' }, 'gas_price_gwei'),
     quote('CRYPTO_PRICE_USD', { symbol: 'ETH' }, 'price_usd'), quote('CRYPTO_PRICE_USD', { symbol: 'SOL' }, 'price_usd'),
   ]);
-  const run: Run = { ranAt: new Date().toISOString(), rail: telegraph.rail, checked, quotes: { ethGas, baseGas, eth, sol } };
+  const run: Run = { ranAt: new Date().toISOString(), ...(telegraph ? { rail: telegraph.rail } : {}), checked, quotes: { ethGas, baseGas, eth, sol } };
   const { summary, routes, count, spent } = summarize(run);
   const out = resolve(RESULTS, DRY ? '../../.cache/settlement-dry' : 'settlement');
   const stamp = run.ranAt.slice(0, 16).replace(/:/g, '');

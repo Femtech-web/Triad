@@ -65,6 +65,8 @@ function Welcome() {
       <Callout tone="warn" title="Testnet">Triad runs on Telegraph’s testnet. Checks are paid in test USDC; escrows hold test USDC on Ethereum Sepolia and devnet USDC on Solana. None of it has monetary value. The companies, sanctions lists and registries it checks are real.</Callout>
       <h2 id="reading">Reading order</h2>
       <p>New here? Read <Link href="/docs/how-it-works">How a decision is made</Link>, then try <Link href="/check">a check</Link>. Evaluating the build? Go to <Link href="/docs/evidence">Evidence files</Link>, <Link href="/docs/benchmark">Benchmark and results</Link> and <Link href="/docs/limits">Limits</Link>.</p>
+      <p>To check the recorded claims yourself, run one command from a fresh clone. It needs no wallet or keys and buys nothing. Usually in under 30 seconds, it re-hashes the benchmark’s evidence files, re-runs the policy on every case, recomputes the score, reads every settlement back from its chain, verifies a free check on this app and prints each use case’s numbers from its record.</p>
+      <Code>{'git clone https://github.com/Femtech-web/Triad && cd Triad && pnpm install && pnpm judge'}</Code>
     </>
   );
 }
